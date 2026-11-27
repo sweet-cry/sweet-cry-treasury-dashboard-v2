@@ -45,6 +45,7 @@ a{color:var(--blue);text-decoration:none}
 .cv{font-size:21px;font-weight:600;color:var(--tx);letter-spacing:-.02em;line-height:1.2}
 .cs{font-size:11px;color:var(--muted);margin-top:4px}
 .up{color:var(--green)}.dn{color:var(--red)}
+.cs.warn{color:var(--amber)}
 
 /* chart card */
 .cc{background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:16px;margin-bottom:14px}
@@ -306,7 +307,9 @@ tr:hover td{background:var(--surf2)}
       </div>
       <div class="chg-bd">
 
-        <div class="chg-day"><span class="chg-date">2026-11-27</span><span class="chg-cnt">1건</span></div>
+        <div class="chg-day"><span class="chg-date">2026-11-27</span><span class="chg-cnt">3건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">재무부 데이터 장애가 정상 화면처럼 보이던 것<span class="chg-why">일간 TGA를 못 받으면 연준 주간값으로 말없이 바꿔 '일간'으로 표기했고, 경매 조회 실패는 '예정 경매 없음'으로 보였다. 이제 주간 대체는 카드·표·상단 신호에 밝히고 NL 신호를 종합에서 뺀다. 조회 실패는 '조회 실패'로 적고 직전 값은 지운다. 종합 판정은 반영한 신호가 4개보다 적으면 그 수를 함께 적고, 2개 이하면 보류한다.</span></span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">지급준비금 3T$ 미만 경고가 켜지지 않던 것<span class="chg-why">백만$ 단위 값을 3000과 비교했다. 3,000,000으로 바로잡고 경고와 관측일을 함께 표시한다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">일간 재정 입금·출금·순수지가 실제의 2배로 표시되던 것<span class="chg-why">분류 열 없이 요청해 세부 항목과 합계 행이 함께 더해졌다. 합계 행만 읽도록 바꿨고, 최근 1년 248영업일에서 입금−출금이 TGA 잔액 증감과 오차 1백만$ 이내로 맞는 것을 확인했다. 국채 발행대금·상환액이 섞여 있어 '세수·지출' 표기는 '입금·출금'으로 바꿨다. 상단 재정 수급 신호의 기준은 단위가 틀려 사실상 부호만 보던 것을 당일 순수지 ±50B$로 바로잡았다.</span></span></div>
 
         <div class="chg-day"><span class="chg-date">2026-11-08</span><span class="chg-cnt">4건</span></div>
@@ -385,6 +388,7 @@ tr:hover td{background:var(--surf2)}
 
     <div class="sec">
       <div class="stitle">핵심 유동성 지표</div>
+      <div id="nl-fallback" style="display:none;font-size:11px;color:var(--amber);background:rgba(210,153,34,.1);border-left:3px solid var(--amber);border-radius:6px;padding:8px 10px;margin-bottom:10px;line-height:1.55"></div>
       <div class="cards">
         <div class="card">
           <div class="cl">Net Liquidity <button class="ib" onclick="tip('nl',this)">i</button></div>
@@ -436,9 +440,9 @@ tr:hover td{background:var(--surf2)}
       </div>
     </div>
     <div class="sec">
-      <div class="stitle">최근 30일 데이터</div>
+      <div class="stitle" id="nl-table-title">최근 30일 데이터</div>
       <div class="tw"><table>
-        <thead><tr><th>날짜</th><th>WALCL (B)<span style="font-size:9px;color:var(--muted)"> *주간</span><br><span id="th-walcl" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>TGA (B)<span style="font-size:9px;color:var(--muted)"> 일간</span><br><span id="th-tga" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>RRP (B)<span style="font-size:9px;color:var(--muted)"> 일간</span><br><span id="th-rrp" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>NL (B)</th><th>DoD</th></tr></thead>
+        <thead><tr><th>날짜</th><th>WALCL (B)<span style="font-size:9px;color:var(--muted)"> *주간</span><br><span id="th-walcl" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>TGA (B)<span id="th-tga-freq" style="font-size:9px;color:var(--muted)"> 일간</span><br><span id="th-tga" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>RRP (B)<span style="font-size:9px;color:var(--muted)"> 일간</span><br><span id="th-rrp" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>NL (B)</th><th id="th-nl-delta">DoD</th></tr></thead>
         <tbody id="nlTbody"><tr><td colspan="6" class="loading">로딩 중...</td></tr></tbody>
       </table></div>
       <div style="font-size:10px;color:var(--muted);margin-top:6px;padding:0 4px">* WALCL은 주간 발표(매주 수요일). 발표일 사이 행은 직전 주간값 유지.</div>
@@ -1005,11 +1009,79 @@ async function fred(s,n=90,f=''){
 }
 const last=a=>a&&a.length?a[a.length-1]:null;
 
+// ── 조회 실패 표시 ──────────────────────────────────────────────────────────
+// 실패를 조용히 넘기면 화면에 '로딩 중'이나 직전 새로고침의 값이 남고,
+// 빈 응답이 '예정 경매 없음' 같은 사실로 읽힌다. 실패는 실패라고 적고 옛 값은 지운다.
+
+// 서버리스 API 호출 — HTTP 오류·JSON 아님·error 필드를 모두 예외로 올린다.
+async function getApi(url){
+  const r=await fetch(url);
+  if(!r.ok)throw new Error(url+' HTTP '+r.status);
+  const d=await r.json();
+  if(d.error)throw new Error(url+' '+d.error);
+  return d;
+}
+function setText(id,text,cls){
+  const e=document.getElementById(id);if(!e)return;
+  e.textContent=text;
+  if(cls!==undefined)e.className=cls;
+}
+function dropChart(id){if(C[id]){C[id].destroy();delete C[id];}}
+function noteRow(id,cols,msg,warn=true){
+  const e=document.getElementById(id);
+  if(e)e.innerHTML=`<tr><td colspan="${cols}" style="color:var(--${warn?'amber':'muted'});text-align:center;white-space:normal">${warn?'⚠ ':''}${msg}</td></tr>`;
+}
+function nlNotice(msg){
+  const e=document.getElementById('nl-fallback');if(!e)return;
+  e.style.display=msg?'block':'none';
+  e.textContent=msg||'';
+}
+function nlFail(){
+  _sigData.nl={error:true};
+  delete _sigData.tga;
+  nlNotice(null);
+  ['c-nl','c-walcl','c-tga','c-rrp','c-res','th-walcl','th-tga','th-rrp'].forEach(id=>setText(id,'—'));
+  ['c-nl-dod','c-walcl-d','c-tga-d','c-rrp-d','c-res-d'].forEach(id=>setText(id,'⚠ 조회 실패','cs warn'));
+  ['nlChart','compChart','resChart'].forEach(dropChart);
+  noteRow('nlTbody',6,'유동성 데이터를 불러오지 못했다. 잠시 후 ↻ 새로고침.');
+}
+function dtsFail(){
+  _sigData.dts={error:true};
+  ['c-dts-dep','c-dts-wdl'].forEach(id=>setText(id,'—'));
+  setText('c-dts-net','—','cv');
+  ['c-dts-dep-d','c-dts-wdl-d'].forEach(id=>setText(id,'⚠ 조회 실패','cs warn'));
+  ['dtsChart','dtsNetChart'].forEach(dropChart);
+  noteRow('dtsTbody',4,'재무부 일간 데이터(DTS)를 불러오지 못했다. 잠시 후 ↻ 새로고침.');
+}
+function qraFail(){
+  _sigData.qra={error:true};
+  dropChart('qraQtrChart');
+  setText('qraQtrNote','— ⚠ 조회 실패');
+  setText('qraQtrLabel','⚠ 조회 실패');
+  setText('c-qra-total-cs','⚠ 조회 실패');
+  ['c-qra-total','c-qra-billpct','c-qra-notepct','c-qra-bondpct','c-qra-tipspct','c-qra-bill','c-qra-note',
+   'c-qra-qprog-label','c-qra-iprog-label','c-qra-qstart','c-qra-qend','c-qra-avg-label'].forEach(id=>setText(id,'—'));
+  ['qra-bar-bill','qra-bar-note','qra-bar-bond','qra-bar-tips','qra-prog-q','qra-prog-i'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.width='0%';});
+  const mkEl=document.getElementById('qra-prog-marker');if(mkEl)mkEl.style.left='0%';
+  const box=document.getElementById('c-qra-signal-box');if(box)box.style.borderLeftColor='#484f58';
+  setText('c-qra-signal-label','⚠ 조회 실패');
+  const sl=document.getElementById('c-qra-signal-label');if(sl)sl.style.color='var(--amber)';
+  setText('c-qra-signal-desc','발행 구성을 판정할 수 없다');
+  setText('c-qra-prog-interp','경매 데이터를 불러오지 못해 진행도를 계산할 수 없다');
+  const it=document.getElementById('c-qra-prog-interp');if(it)it.style.color='var(--amber)';
+  setText('qraUpcomingCount','');
+  const msg='재무부 경매 데이터를 불러오지 못했다. 잠시 후 ↻ 새로고침.';
+  noteRow('qraUpcoming',4,msg+' 예정 경매가 없다는 뜻이 아니다.');
+  noteRow('qraTbody',6,msg);
+  noteRow('auction-tbody',5,'경매 데이터 조회 실패');   // 이 표는 모바일에서 가로 스크롤이라 짧게 적는다
+}
+
 async function loadNL(){
   try{
     const[w, dtsRes, rRaw, s, res]=await Promise.all([
       fred('WALCL',90),
-      fetch('/api/dts').then(x=>x.json()),
+      // DTS가 죽어도 NL 전체가 죽지 않게 빈 응답으로 받고, 아래에서 주간 대체를 화면에 밝힌다.
+      getApi('/api/dts').catch(e=>{console.error('NL dts:',e);return{};}),
       fred('RRPONTSYD',90),
       fred('SP500',500),
       fred('WRESBAL',90)
@@ -1032,7 +1104,7 @@ async function loadNL(){
 
     const lw=last(w),lr=last(r);
     const lt=tDaily.length?tDaily[tDaily.length-1]:last(tWeeklyArr);
-    if(!lw||!lt||!lr)return;
+    if(!lw||!lt||!lr){nlFail();return;}
 
     // 일간 TGA map
     const tDailyMap={};tDaily.forEach(x=>tDailyMap[x.date]=x.v);
@@ -1064,27 +1136,36 @@ async function loadNL(){
     const p2d=n=>String(n).padStart(2,'0');
     const prevDate=pD.getFullYear()+'-'+p2d(pD.getMonth()+1)+'-'+p2d(pD.getDate());
     const wow=nlV-nlFromDate(prevDate);
-    _sigData.nl={val:B(nlV*1e6),wow:wow/1000,asOf};   // wow 단위: 십억$
+    // 기준일 TGA가 일간값인지. 아니면 getTga가 연준 주간값(WDTGAL)을 끌어온 것이다.
+    const tgaDaily=tDailyMap[asOf]!==undefined;
+    _sigData.nl={val:B(nlV*1e6),wow:wow/1000,asOf,tgaDaily};   // wow 단위: 십억$
     // QRA 현금잔액 경로 패널이 쓴다. 원값(백만$)을 그대로 넘긴다 — nl.val은 포맷된 문자열이라 재계산에 못 쓴다.
     // loadNL은 1단계, loadQRA는 2단계라 순서는 보장된다.
-    _sigData.tga={v:tgaV,asOf,daily:tDaily.some(x=>x.date===asOf)};
+    _sigData.tga={v:tgaV,asOf,daily:tgaDaily};
+    nlNotice(tgaDaily?null:`⚠ ${tDaily.length?'기준일의 재무부 일간 TGA가 없어':'재무부 일간 데이터(DTS)를 불러오지 못해'} TGA를 연준 주간값(WDTGAL, 수요일)으로 대체했다. NL·TGA는 ${asOf} 기준이라 최신이 아닐 수 있다. 잠시 후 ↻ 새로고침.`);
 
     document.getElementById('c-nl').textContent=B(nlV*1e6);
     const de=document.getElementById('c-nl-dod');
-    de.textContent=(wow>=0?'▲':'▼')+B(Math.abs(wow)*1e6)+' 주간 · 기준 '+asOf;
+    de.textContent=(wow>=0?'▲':'▼')+B(Math.abs(wow)*1e6)+' 주간 · 기준 '+asOf+(tgaDaily?'':' · 주간 TGA');
     de.className='cs '+(wow>=0?'up':'dn');
     // 아래 세 카드는 모두 asOf 기준값 — 그래야 화면에서 WALCL − TGA − RRP = NL이 성립한다.
     // WALCL만 주간 발표라 실제 관측일(lw.date)을 함께 밝힌다.
     document.getElementById('c-walcl').textContent=B(walclV*1e6);
-    document.getElementById('c-walcl-d').textContent=lw.date+(lw.date!==asOf?' (주간·유지)':'');
+    setText('c-walcl-d',lw.date+(lw.date!==asOf?' (주간·유지)':''),'cs');
     const thW=document.getElementById('th-walcl');const thT=document.getElementById('th-tga');const thR=document.getElementById('th-rrp');
     if(thW)thW.textContent=lw.date.slice(5);
     if(thT)thT.textContent=lt.date.slice(5);
     if(thR)thR.textContent=lr.date.slice(5);
-    document.getElementById('c-tga').textContent=B(tgaV*1e6);document.getElementById('c-tga-d').textContent=asOf;
-    document.getElementById('c-rrp').textContent=B(rrpV*1e6);document.getElementById('c-rrp-d').textContent=asOf;
+    setText('c-tga',B(tgaV*1e6));setText('c-tga-d',asOf+(tgaDaily?'':' · ⚠ 주간 대체'),tgaDaily?'cs':'cs warn');
+    setText('c-rrp',B(rrpV*1e6));setText('c-rrp-d',asOf,'cs');
     const lr2=last(res);
-    if(lr2){document.getElementById('c-res').textContent=B(lr2.v*1e6);const rd=document.getElementById('c-res-d');rd.textContent=lr2.v<3000?'⚠ LCLoR 근접':lr2.date;if(lr2.v<3000)rd.className='cs dn';}
+    if(lr2){
+      const low=lr2.v<3000000;   // WRESBAL은 백만$ → 3T$ = 3,000,000
+      setText('c-res',B(lr2.v*1e6));
+      setText('c-res-d',(low?'⚠ 3T$ 미만 · ':'')+lr2.date,low?'cs dn':'cs');
+    }else{
+      setText('c-res','—');setText('c-res-d','⚠ 조회 실패','cs warn');dropChart('resChart');
+    }
 
     const spM={};s.forEach(x=>spM[x.date]=x.v);
     const spSorted=s.slice().sort((a,b)=>a.date.localeCompare(b.date));
@@ -1110,6 +1191,10 @@ async function loadNL(){
     const tDates=tDaily.length
       ? tDaily.slice(-30).reverse()
       : tWeeklyArr.slice(-30).reverse();
+    // 대체 중에는 행 간격이 1주라 제목·열 이름도 함께 바꾼다.
+    setText('nl-table-title',tDaily.length?'최근 30일 데이터':'최근 30주 데이터 (주간 TGA 대체)');
+    setText('th-tga-freq',tDaily.length?' 일간':' 주간');
+    setText('th-nl-delta',tDaily.length?'DoD':'WoW');
     document.getElementById('nlTbody').innerHTML=tDates.map((x,i)=>{
       const wv=getWalcl(x.date);
       const tv=getTga(x.date);
@@ -1122,7 +1207,11 @@ async function loadNL(){
       const tgaMark=isDailyTga?'':'<span style="font-size:9px;color:var(--muted)">*</span>';
       return`<tr><td>${x.date}</td><td>${N(Math.round(wv/1000))}${walclMark}</td><td>${N(Math.round(tv/1000))}${tgaMark}</td><td>${N(Math.round(rv/1000))}</td><td><b>${N(Math.round(n2/1000))}</b></td><td class="${d2>=0?'up':'dn'}">${d2>=0?'▲':'▼'}${N(Math.abs(Math.round(d2/1000)))}</td></tr>`;
     }).join('');
-  }catch(e){console.error('NL:',e);}
+  }catch(e){
+    console.error('NL:',e);
+    // 값이 이미 채워진 뒤(차트·표 단계)의 오류라면 카드 값은 살려 둔다.
+    if(!_sigData.nl)nlFail();
+  }
 }
 let _sigData={};
 
@@ -1340,7 +1429,7 @@ async function loadM2(){
 async function loadDTS(){
   try{
     // 빈 배열도 거른다 — 합계 행 이름이 바뀌면 0B$가 정상값처럼 찍힌다.
-    const r=await fetch('/api/dts');const d=await r.json();if(!d.data||!d.data.length)return;
+    const d=await getApi('/api/dts');if(!d.data||!d.data.length){dtsFail();return;}
     const dM={},wM={};
     d.data.forEach(x=>{
       if(x.transaction_type==='Deposits')dM[x.record_date]=parseFloat(x.transaction_today_amt);
@@ -1350,9 +1439,9 @@ async function loadDTS(){
     const lat=dates[0],dep=dM[lat]||0,wdl=wM[lat]||0,net=dep-wdl;
     _sigData.dts={net};
     document.getElementById('c-dts-dep').textContent=N(Math.round(dep/1000))+'B$';
-    document.getElementById('c-dts-dep-d').textContent=lat;
+    setText('c-dts-dep-d',lat,'cs');
     document.getElementById('c-dts-wdl').textContent=N(Math.round(wdl/1000))+'B$';
-    document.getElementById('c-dts-wdl-d').textContent=lat;
+    setText('c-dts-wdl-d',lat,'cs');
     const ne=document.getElementById('c-dts-net');
     ne.textContent=(net>=0?'+':'')+N(Math.round(net/1000))+'B$';
     ne.className='cv '+(net>=0?'up':'dn');
@@ -1367,7 +1456,10 @@ async function loadDTS(){
       const dp=dM[x]||0,wd=wM[x]||0,nt=dp-wd;
       return`<tr><td>${x}</td><td>${N(Math.round(dp))}</td><td>${N(Math.round(wd))}</td><td class="${nt>=0?'up':'dn'}">${nt>=0?'+':''}${N(Math.round(nt))}</td></tr>`;
     }).join('');
-  }catch(e){console.error('dts:',e);}
+  }catch(e){
+    console.error('dts:',e);
+    if(!_sigData.dts)dtsFail();
+  }
 }
 
 // 재무부 리펀딩 성명의 현금잔액 가이던스.
@@ -1490,7 +1582,7 @@ async function loadQRA(){
     const setT=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
 
     setT('c-tgapath-now',   nowB!=null?B(nowB*1e9):'—');
-    setT('c-tgapath-now-d', tga?`DTS 일간 · 기준 ${tga.asOf}`:'NL 로딩 대기');
+    setT('c-tgapath-now-d', tga?`${tga.daily?'DTS 일간':'⚠ 주간(WDTGAL) 대체'} · 기준 ${tga.asOf}`:'⚠ 현재 TGA 조회 실패');
     setT('c-tgapath-qend',   B(QRA_CASH.qEnd*1e9));
     setT('c-tgapath-qend-d', QRA_CASH.qEndLabel+' 가정');
     setT('c-tgapath-peak',   B(QRA_CASH.peak*1e9));
@@ -1522,7 +1614,7 @@ async function loadQRA(){
                        :`이미 고점 전망을 ${N(Math.round(-gap))}B$ 넘어섰다`;
         const eff=gap>0?'TGA 재축적은 그만큼 은행 준비금을 직접 흡수 → NL 하락 압력'
                        :'TGA 소진 여지 → NL 상승 요인';
-        interp.textContent=`현재 ${N(Math.round(nowB))}B$ · ${QRA_CASH.peakLabel} 고점 전망 ${N(QRA_CASH.peak)}B$(±${QRA_CASH.peakBand}) → ${dir}. ${eff}.`;
+        interp.textContent=`${tga.daily?'현재':'⚠ 주간값('+tga.asOf+') 기준'} ${N(Math.round(nowB))}B$ · ${QRA_CASH.peakLabel} 고점 전망 ${N(QRA_CASH.peak)}B$(±${QRA_CASH.peakBand}) → ${dir}. ${eff}.`;
         interp.style.color=gap>100?'#f85149':gap>0?'#d29922':'#3fb950';
       }
     }
@@ -1556,7 +1648,8 @@ async function loadQRA(){
   }catch(e){console.error('qraCash:',e);}
 
   try{
-    const r=await fetch('/api/qra');const d=await r.json();
+    const d=await getApi('/api/qra');
+    if(!d.quarters||!d.quarters.length){qraFail();return;}
     // TIPS·FRN은 재무부 원본에서 security_type이 'Note'/'Bond'로 내려온다.
     // /api/qra가 전용 플래그로 재분류해 보내므로 여기서도 별도 색으로 구분한다.
     const BADGE_CLS={Bill:'badge badge-blue',Note:'badge badge-green',Bond:'badge badge-red',TIPS:'badge badge-amber',FRN:'badge badge-purple'};
@@ -1673,7 +1766,10 @@ async function loadQRA(){
         return`<tr><td>${x.date}</td><td><span class="${typeBadge(x.type)}">${x.type}</span></td><td>${term}</td><td>${amt}</td></tr>`;
       }).join('');
     } else {
-      document.getElementById('qraUpcoming').innerHTML='<tr><td colspan="4" style="color:var(--muted);text-align:center">예정 경매 없음</td></tr>';
+      // 서버가 두 출처 모두에서 예정표를 못 받으면 upcomingSource가 'none'이다 — '없음'과 다르다.
+      const upFailed=!!(d.freshness&&d.freshness.upcomingSource==='none');
+      setText('qraUpcomingCount','');
+      noteRow('qraUpcoming',4,upFailed?'예정 경매를 불러오지 못했다. 예정 경매가 없다는 뜻이 아니다.':'예정 경매 없음',upFailed);
     }
 
     // ④ 최근 30일 경매 결과 (/api/qra가 최신순으로 내려준다)
@@ -1692,6 +1788,11 @@ async function loadQRA(){
       return`<tr><td>${x.date}</td><td><span class="${typeBadge(x.type)}">${x.type}</span></td><td>${x.term}</td><td>${x.amount}B$</td><td>${fmtYld(x)}</td><td>${btc}</td></tr>`;
     }).join('');
 
+    if(!recent.length){
+      noteRow('qraTbody',6,'최근 30일 낙찰 결과 없음',false);
+      noteRow('auction-tbody',5,'최근 30일 낙찰 결과 없음',false);
+    }
+
     // ⑤ 캘린더 경매 결과 테이블 — 최신 10건
     const aBody=document.getElementById('auction-tbody');
     if(aBody&&recent.length){
@@ -1700,7 +1801,10 @@ async function loadQRA(){
         return`<tr><td>${x.date}</td><td><span class="${typeBadge(x.type)}">${x.type}</span></td><td>${x.term}</td><td>${x.amount}B$</td><td>${btc}</td></tr>`;
       }).join('');
     }
-  }catch(e){console.error('qra:',e);}
+  }catch(e){
+    console.error('qra:',e);
+    if(!_sigData.qra)qraFail();
+  }
 }
 
 async function loadTIC(){
@@ -1877,7 +1981,7 @@ async function loadTIC(){
 
   }catch(e){console.error('tic:',e);}
 }
-function _updateSignals(){updateSignalPanel(_sigData);}
+function _updateSignals(final){updateSignalPanel(_sigData,final);}
 
 const TIPS={
 'nl':['Net Liquidity','FRED','NL = WALCL − TGA − RRP. Fed 대차대조표에서 재무부(TGA)와 MMF(RRP)가 흡수한 자금을 차감한 실질 시중 유동성.','NL 상승 → 은행 준비금 증가 → 위험자산 매수 여력 확대. SPX와 약 0.7 상관관계. NL 감소 전환 시 주식 조정 선행 신호.'],
@@ -1963,9 +2067,17 @@ function setSig(id,val,desc,pct,color){
   if(dEl)dEl.textContent=desc;
 }
 
-function updateSignalPanel(data){
+// final=false는 1단계 직후 — 이때 QRA만 아직 로딩 중이다. 나머지 셋은 이미 끝나 있어 값이 없으면 실패다.
+function updateSignalPanel(data,final){
   const scores=[];
-  if(data.nl){
+  const OFF='#8b949e';
+  const ok=x=>!!x&&!x.error;
+  const sigOff=(id,why)=>setSig(id,'—',why+' · 종합 제외',0,OFF);
+  if(!ok(data.nl))sigOff('nl','유동성 데이터 조회 실패');
+  else if(!data.nl.tgaDaily){
+    // 주간 TGA로 계산한 NL은 기준일이 며칠 뒤라 방향이 달라질 수 있다 — 값은 보여주되 점수에서 뺀다.
+    setSig('nl',data.nl.val,'일간 TGA 없음 — 주간값 기준 '+data.nl.asOf+' · 참고용 · 종합 제외',50,OFF);
+  }else{
     // wow 단위는 십억$. 예전에는 달러 단위 값을 -100(달러)과 비교해
     // 사실상 '부호만' 보는 판정이었고 게이지도 20%/100%로만 튀었다.
     // 임계 ±50B$는 최근 5영업일 변화폭 중앙값(|Δ|≈70B$) 아래로 잡아 방향은 잡되 잡음은 거른다.
@@ -1998,8 +2110,9 @@ function updateSignalPanel(data){
     }
     setSig('rates',v.toFixed(2)+'%',desc,65,col);
     scores.push(score);
-  }
-  if(data.dts){
+  }else sigOff('rates','SOFR 조회 실패');
+  if(!ok(data.dts))sigOff('dts','재무부 DTS 조회 실패');
+  else{
     const net=data.dts.net;
     // net은 백만$다. ±50B$ = 50000. 예전의 50은 50백만$라 사실상 부호만 보고 판정했다.
     const up=net>50000, dn=net<-50000;
@@ -2008,7 +2121,10 @@ function updateSignalPanel(data){
     setSig('dts',sign+Math.round(net/1000)+'B$',up?'순입금 50B$ 초과. TGA 증가 → NL 압박.':dn?'순출금 50B$ 초과. TGA 감소 → NL 우호.':'당일 TGA 증감 ±50B$ 이내 — 중립.',net>0?40:70,col);
     scores.push(up?0:dn?2:1);
   }
-  if(data.qra){
+  const qPending=!final&&!data.qra;
+  if(qPending)setSig('qra','—','로딩 중...',0,OFF);
+  else if(!ok(data.qra))sigOff('qra','경매 데이터 조회 실패');
+  else{
     const billPct=data.qra.billPct;
     const col=billPct>50?'#3fb950':billPct<30?'#f85149':'#d29922';
     // 경매 데이터가 며칠 이상 뒤처졌으면 분기 구성비가 한쪽(빌/쿠폰)으로 쏠려 보인다 — 종합 점수에서 빼고 사유를 밝힌다
@@ -2017,11 +2133,15 @@ function updateSignalPanel(data){
     setSig('qra','T-Bill '+Math.round(billPct)+'%',qStale?'경매 데이터 '+(data.qra.lagDays==null?'':data.qra.lagDays+'일 ')+'지연 — 참고용 · 종합 제외':baseDesc,billPct,qStale?'#8b949e':col);
     if(!qStale)scores.push(billPct>50?2:billPct<30?0:1);
   }
-  const avg=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:1;
+  // 신호 2개 이하로는 종합 판정을 내지 않는다 — 장애 때 남은 신호 하나가 '우호'를 만들 수 있다.
+  const n=scores.length, enough=n>=3;
+  const avg=enough?scores.reduce((a,b)=>a+b,0)/n:null;
   const overall=document.getElementById('sp-overall');
   if(overall){
-    const col=avg>=1.5?'#3fb950':avg>=0.8?'#d29922':'#f85149';
-    const label=avg>=1.5?'우호 — 유동성 공급 환경':avg>=0.8?'중립 — 혼재 신호':'주의 — 유동성 압박';
+    const col=!enough?OFF:avg>=1.5?'#3fb950':avg>=0.8?'#d29922':'#f85149';
+    let label=!enough?(qPending?'로딩 중...':`판정 보류 — 신호 ${n}/4개만 반영 가능`)
+      :avg>=1.5?'우호 — 유동성 공급 환경':avg>=0.8?'중립 — 혼재 신호':'주의 — 유동성 압박';
+    if(enough&&n<4)label+=` (${n}/4개 반영)`;
     overall.innerHTML='<span class="sp-dot" style="background:'+col+'"></span><span style="color:'+col+'">'+label+'</span>';
   }
 }
@@ -2378,11 +2498,11 @@ async function loadAll(){
   _sigData={};_srfData=null;
   // 1단계: 핵심 지표 (NL·금리·H41) — 신호 패널에 필요
   await Promise.all([loadNL(), loadRates(), loadDTS()]);
-  _updateSignals();
+  _updateSignals(false);
   // 2단계: 보조 지표 — 0.5초 간격 후 (rate limit 완화)
   await new Promise(r=>setTimeout(r,500));
   await Promise.all([loadH41(), loadSOMA(), loadM2(), loadQRA(), loadTIC()]);
-  _updateSignals();
+  _updateSignals(true);
   const kst=new Date(Date.now()+9*3600*1000);
   document.getElementById('ts').textContent='업데이트: '+kst.toISOString().slice(0,16).replace('T',' ')+' KST';
   renderCal();

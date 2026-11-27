@@ -40,7 +40,10 @@ export default async function handler(req, res) {
     const [dts, tga] = await Promise.all([dtsR.json(), tgaR.json()]);
 
     res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Cache-Control", "s-maxage=3600");
+    // fiscaldata가 오류를 JSON으로 돌려주면 200에 빈 목록이 나간다 — 그 응답은 캐시하지 않는다.
+    // (캐시하면 재무부가 복구된 뒤에도 최대 1시간 동안 화면이 '조회 실패'로 남는다.)
+    const complete = dtsR.ok && tgaR.ok && dts.data?.length && tga.data?.length;
+    res.setHeader("Cache-Control", complete ? "s-maxage=3600" : "no-store");
     res.status(200).json({ data: dts.data, tga: tga.data || [] });
   } catch(e) {
     res.status(500).json({ error: e.message });
