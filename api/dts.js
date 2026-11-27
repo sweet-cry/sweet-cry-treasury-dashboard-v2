@@ -7,8 +7,15 @@ export default async function handler(req, res) {
     const start60 = new Date(today.getTime() - 60*24*3600*1000).toISOString().slice(0,10);
     const start30 = new Date(today.getTime() - 30*24*3600*1000).toISOString().slice(0,10);
 
-    // 세수·지출 (30일)
-    const dtsUrl = `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?fields=record_date,transaction_type,transaction_today_amt&filter=record_date:gte:${start30},record_date:lte:${end}&sort=-record_date&page[size]=300`;
+    // 입금·출금 (30일) — 반드시 합계 행만 받는다.
+    //
+    // 이 데이터셋에는 세부 항목 행과 그 합계 행이 함께 들어 있다. 예전처럼 분류 열을
+    // fields에서 빼면 fiscaldata가 둘을 한꺼번에 더해 입금·출금·순수지가 정확히 2배가 됐다
+    //   2026-11-24  합계 행 입금 368,494  /  화면 736,988
+    // 검산 기준: 입금 − 출금 = TGA 마감 잔액 증감.
+    //   2025-11-28~2026-11-24의 248영업일에서 합계 행은 오차 1백만$ 이내로 일치했다.
+    // 합계에는 국채 발행대금(입금)·상환액(출금)이 포함되므로 세수·지출이라 부르면 안 된다.
+    const dtsUrl = `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?fields=record_date,account_type,transaction_type,transaction_today_amt&filter=record_date:gte:${start30},record_date:lte:${end},account_type:in:(Treasury General Account Total Deposits,Treasury General Account Total Withdrawals)&sort=-record_date&page[size]=300`;
 
     // TGA 일간 잔액 (60일 — NL 테이블용)
     //

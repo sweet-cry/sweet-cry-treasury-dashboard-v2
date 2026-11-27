@@ -300,11 +300,14 @@ tr:hover td{background:var(--surf2)}
       <div class="chg-hd">
         <div>
           <div class="chg-ti" id="chgTitle">📋 업데이트 내역</div>
-          <div class="chg-sub">2026-05-21 ~ 11-08 · 최근 주요 작업 중심</div>
+          <div class="chg-sub">2026-05-21 ~ 11-27 · 최근 주요 작업 중심</div>
         </div>
         <button class="chg-x" onclick="chgClose()" aria-label="닫기">✕ 닫기</button>
       </div>
       <div class="chg-bd">
+
+        <div class="chg-day"><span class="chg-date">2026-11-27</span><span class="chg-cnt">1건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">일간 재정 입금·출금·순수지가 실제의 2배로 표시되던 것<span class="chg-why">분류 열 없이 요청해 세부 항목과 합계 행이 함께 더해졌다. 합계 행만 읽도록 바꿨고, 최근 1년 248영업일에서 입금−출금이 TGA 잔액 증감과 오차 1백만$ 이내로 맞는 것을 확인했다. 국채 발행대금·상환액이 섞여 있어 '세수·지출' 표기는 '입금·출금'으로 바꿨다. 상단 재정 수급 신호의 기준은 단위가 틀려 사실상 부호만 보던 것을 당일 순수지 ±50B$로 바로잡았다.</span></span></div>
 
         <div class="chg-day"><span class="chg-date">2026-11-08</span><span class="chg-cnt">4건</span></div>
         <div class="chg-it"><span class="chg-tag f">NEW</span><span class="chg-txt">QRA 탭에 1·2차 QRA와 TBAC 역할 해설 + Sources and Uses 조정표·쿠폰 경매 규모표 추가<span class="chg-why">월요일 1차 QRA(차입 규모) → 화요일 TBAC 권고(만기 구성) → 수요일 2차 QRA(최종 경매 계획) 순서를 카드로 정리하고, 11/2 성명의 26/3~27/1분기 자금조달 표(필요액·국채발행·TGA 변화·분기말 TGA)와 2026-07~2027-04 월별 쿠폰 규모표를 넣었다. 26/4분기는 필요액이 +20 늘었지만 국채발행은 −10 줄어 TGA 소진이 −100에서 −134로 커졌다. 값은 하드코딩이며 다음 리펀딩(2027-02) 때 갱신 필요.</span></span></div>
@@ -652,20 +655,21 @@ tr:hover td{background:var(--surf2)}
   <!-- ── DTS ── -->
   <div id="t-dts" style="display:none">
 
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">DTS</div><div><div class="tdesc-title">국채발행 — 재정 세수·지출 + QRA</div><div class="tdesc-src">fiscaldata.treasury.gov 일간 + TreasuryDirect</div></div></div><div class="tdesc-body">일별 TGA 입출금 명세. 세수(Deposits)와 지출(Withdrawals)의 차이가 TGA를 결정하고, 이것이 NL에 직접 영향. 4월 Tax Day·9월 분기세 세수 급증, 월초 이자·사회보장 지출 집중 패턴 반복. 달력 기반 계절성 파악이 NL 방향 예측에 핵심.</div><div class="tdesc-tags"><span class="tdesc-tag r">Tax Day = 세수 급증</span><span class="tdesc-tag a">월초 = 지출 집중</span><span class="tdesc-tag b">순수지 양수 = NL↓</span><span class="tdesc-tag g">달력 패턴 중요</span><span class="tdesc-tag ">부채한도와 연동</span></div><div class="tdesc-rels"><span><span style="color:#f85149">→</span> 세수 급증 후 TGA 증가 → NL 하락 압력</span><span><span style="color:#3fb950">→</span> 지출 집중기 = NL 상승 기회</span><span><span style="color:#d29922">→</span> 재정적자 확대 = 국채 추가 발행</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance-of-treasury-general-account" target="_blank">DTS 원문 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/federal-reserve-account-balance" target="_blank">TGA 잔액 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/upcoming-auctions/upcoming-auctions" target="_blank">QRA 경매 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding" target="_blank">QRA 발표 ↗</a><a class="tdesc-link" href="https://treasurydirect.gov/auctions/" target="_blank">TreasuryDirect ↗</a></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">DTS</div><div><div class="tdesc-title">국채발행 — 일간 재정 입출금 + QRA</div><div class="tdesc-src">fiscaldata.treasury.gov 일간 + TreasuryDirect</div></div></div><div class="tdesc-body">일별 TGA 입출금 명세. 입금(Deposits)과 출금(Withdrawals)의 차이가 TGA 증감이고, 이것이 NL에 직접 영향. 입금에는 세금뿐 아니라 국채 발행대금이, 출금에는 재정 지출뿐 아니라 국채 상환액이 들어 있어 두 값은 세수·지출이 아니다. 4월 Tax Day·9월 분기세 납부일, 월초 이자·사회보장 지급일 같은 달력 요인은 순수지로 확인한다.</div><div class="tdesc-tags"><span class="tdesc-tag r">Tax Day = 세금 유입</span><span class="tdesc-tag a">월초 = 지급 집중</span><span class="tdesc-tag b">순수지 양수 = NL↓</span><span class="tdesc-tag g">달력 패턴 중요</span><span class="tdesc-tag ">부채한도와 연동</span></div><div class="tdesc-rels"><span><span style="color:#f85149">→</span> 세금 납부 집중 → TGA 증가 → NL 하락 압력</span><span><span style="color:#3fb950">→</span> 지급 집중기 = NL 상승 기회</span><span><span style="color:#d29922">→</span> 재정적자 확대 = 국채 추가 발행</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance-of-treasury-general-account" target="_blank">DTS 원문 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/federal-reserve-account-balance" target="_blank">TGA 잔액 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/upcoming-auctions/upcoming-auctions" target="_blank">QRA 경매 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding" target="_blank">QRA 발표 ↗</a><a class="tdesc-link" href="https://treasurydirect.gov/auctions/" target="_blank">TreasuryDirect ↗</a></div></div>
     <div class="sec">
-      <div class="stitle">DTS — 일별 세수 · 지출</div>
+      <div class="stitle">DTS — 일별 입금 · 출금</div>
       <div class="cards">
-        <div class="card"><div class="cl">최근일 세수 <button class="ib" onclick="tip('dts-dep',this)">i</button></div><div class="cv up" id="c-dts-dep">—</div><div class="cs" id="c-dts-dep-d">—</div></div>
-        <div class="card"><div class="cl">최근일 지출 <button class="ib" onclick="tip('dts-wdl',this)">i</button></div><div class="cv dn" id="c-dts-wdl">—</div><div class="cs" id="c-dts-wdl-d">—</div></div>
+        <div class="card"><div class="cl">최근일 입금 <button class="ib" onclick="tip('dts-dep',this)">i</button></div><div class="cv up" id="c-dts-dep">—</div><div class="cs" id="c-dts-dep-d">—</div></div>
+        <div class="card"><div class="cl">최근일 출금 <button class="ib" onclick="tip('dts-wdl',this)">i</button></div><div class="cv dn" id="c-dts-wdl">—</div><div class="cs" id="c-dts-wdl-d">—</div></div>
         <div class="card"><div class="cl">순수지 (D−W) <button class="ib" onclick="tip('dts-net',this)">i</button></div><div class="cv" id="c-dts-net">—</div><div class="cs">당일</div></div>
       </div>
+      <div class="cs" style="margin-top:6px">입금·출금에는 국채 발행대금·상환액이 포함됩니다 — 세수·지출이 아닙니다.</div>
     </div>
     <div class="cc">
-      <div class="ct">세수 · 지출 추이 (30일)</div>
+      <div class="ct">입금 · 출금 추이 (30일)</div>
       <div class="leg">
-        <span><span class="ld" style="background:#3fb950"></span>세수(Deposits, B$)</span>
-        <span><span class="ld" style="background:#f85149"></span>지출(Withdrawals, B$)</span>
+        <span><span class="ld" style="background:#3fb950"></span>입금(Deposits, B$)</span>
+        <span><span class="ld" style="background:#f85149"></span>출금(Withdrawals, B$)</span>
       </div>
       <div style="position:relative;height:280px"><canvas id="dtsChart"></canvas></div>
     </div>
@@ -677,7 +681,7 @@ tr:hover td{background:var(--surf2)}
     <div class="sec">
       <div class="stitle">30일 상세</div>
       <div class="tw"><table>
-        <thead><tr><th>날짜</th><th>세수 (M$)</th><th>지출 (M$)</th><th>순수지 (M$)</th></tr></thead>
+        <thead><tr><th>날짜</th><th>입금 (M$)</th><th>출금 (M$)</th><th>순수지 (M$)</th></tr></thead>
         <tbody id="dtsTbody"><tr><td colspan="4" class="loading">로딩 중...</td></tr></tbody>
       </table></div>
     </div>
@@ -1335,7 +1339,8 @@ async function loadM2(){
 
 async function loadDTS(){
   try{
-    const r=await fetch('/api/dts');const d=await r.json();if(!d.data)return;
+    // 빈 배열도 거른다 — 합계 행 이름이 바뀌면 0B$가 정상값처럼 찍힌다.
+    const r=await fetch('/api/dts');const d=await r.json();if(!d.data||!d.data.length)return;
     const dM={},wM={};
     d.data.forEach(x=>{
       if(x.transaction_type==='Deposits')dM[x.record_date]=parseFloat(x.transaction_today_amt);
@@ -1353,8 +1358,8 @@ async function loadDTS(){
     ne.className='cv '+(net>=0?'up':'dn');
     const cd=dates.slice(0,30).reverse();
     mk('dtsChart','bar',cd,[
-      {label:'세수',data:cd.map(x=>Math.round((dM[x]||0)/1000)),backgroundColor:'rgba(63,185,80,0.65)',borderWidth:0,borderRadius:3},
-      {label:'지출',data:cd.map(x=>Math.round((wM[x]||0)/1000)),backgroundColor:'rgba(248,81,73,0.65)',borderWidth:0,borderRadius:3}
+      {label:'입금',data:cd.map(x=>Math.round((dM[x]||0)/1000)),backgroundColor:'rgba(63,185,80,0.65)',borderWidth:0,borderRadius:3},
+      {label:'출금',data:cd.map(x=>Math.round((wM[x]||0)/1000)),backgroundColor:'rgba(248,81,73,0.65)',borderWidth:0,borderRadius:3}
     ]);
     const nd=cd.map(x=>(dM[x]||0)-(wM[x]||0));
     mk('dtsNetChart','bar',cd,[{label:'순수지',data:nd.map(v=>Math.round(v/1000)),backgroundColor:nd.map(v=>v>=0?'rgba(88,166,255,0.7)':'rgba(248,81,73,0.7)'),borderWidth:0,borderRadius:3}]);
@@ -1893,8 +1898,8 @@ const TIPS={
 'dw':['Discount Window — 재할인창구','FRED','Fed 최후 대출자. 담보 제공 후 단기 자금 조달. 정책금리 +0.1%. 사용 시 시장에 스트레스 신호.','DW 잔액 급증 = 은행 유동성 압박. 2023년 이후 낙인 효과 감소 중.'],
 'm2':['M2 통화량','FRED 월간','현금+요구불+저축성예금+MMF+소액 정기예금. YoY 성장률이 인플레이션 6~12개월 선행.','M2 YoY +5% 이상 = 인플레 상방 압력. 2022~2023 마이너스 = 통화 수축 → 경기 냉각 선행.'],
 'm2yoy':['M2 YoY 성장률','계산값','전년 동월 대비 M2 증감률. 정상 ±2~8%. -5% 이하는 1930년대 이후 처음(2023).','YoY 플러스 전환 = 통화 정상화 신호. 급격한 반등 시 인플레 재점화 우려.'],
-'dts-dep':['세수 (Deposits)','fiscaldata 일간','TGA 유입: 법인세·개인소득세·관세·국채발행 대금. 4월 15일 전후 급등.','세수 급증 → TGA 증가 → NL 감소 압력. 세수 부진 → 재정적자 → 국채 추가 발행 필요.'],
-'dts-wdl':['지출 (Withdrawals)','fiscaldata 일간','TGA 유출: 사회보장·국방·이자 지급. 월초(이자·급여), 월말(소셜시큐리티) 집중.','지출 > 세수 = 재정적자 → TGA 소진 → NL 상승. 재정 지출 확대 = 유동성 공급 채널.'],
+'dts-dep':['입금 (Deposits)','fiscaldata 일간','TGA로 들어온 총액(일일명세서 합계 행). 세금·관세 같은 수입과 국채 발행대금이 함께 들어 있다.','국채 발행대금이 대부분을 차지하는 날도 있어 입금 규모만으로 세수 강도를 판단할 수 없다. 방향은 순수지로 확인.'],
+'dts-wdl':['출금 (Withdrawals)','fiscaldata 일간','TGA에서 나간 총액(일일명세서 합계 행). 사회보장·국방·이자 지급과 국채 상환액이 함께 들어 있다. 월초(이자·급여), 월말(소셜시큐리티) 지급 집중.','출금 > 입금 → TGA 감소 → NL 상승 방향. 상환액이 섞여 있어 출금 규모만으로 재정 지출 확대를 판단할 수 없다.'],
 'dts-net':['순수지 (D−W)','계산값','일별 TGA 순변동. 양수 = TGA 증가 → NL↓. 음수 = TGA 소진 → NL↑.','분기 말 대규모 양수 이후 재정 지출 시기 음수 전환 = NL 상승 기회. 달력 기반 패턴 추적 유용.'],
 'qra-bill':['T-Bill 발행','fiscaldata','만기 4주~52주 단기채. T-Bill 위주 → MMF RRP 자금이 T-Bill로 이동 → RRP 잔액 감소 → NL 상쇄.','T-Bill 비중 높을수록 NL 중립~유입. 재무부 T-Bill 비중 확대 = 시장 유동성 압박 완화 신호.'],
 'qra-note':['Notes 발행 (2~10Y)','fiscaldata','2·3·5·7·10년 중기채. 은행·연기금이 주 매수자 → 준비금 직접 흡수 → NL 감소 압박.','Notes 비중 증가 = NL 직접 압박. 금리 상승 시 발행 비용 증가 → 재정 이자 부담 확대.'],
@@ -1996,10 +2001,12 @@ function updateSignalPanel(data){
   }
   if(data.dts){
     const net=data.dts.net;
-    const col=net>50?'#f85149':net<-50?'#3fb950':'#d29922';
+    // net은 백만$다. ±50B$ = 50000. 예전의 50은 50백만$라 사실상 부호만 보고 판정했다.
+    const up=net>50000, dn=net<-50000;
+    const col=up?'#f85149':dn?'#3fb950':'#d29922';
     const sign=net>0?'+':'';
-    setSig('dts',sign+Math.round(net/1000)+'B$',net>50?'세수 우세. TGA 증가 → NL 압박.':net<-50?'지출 우세. TGA 소진 → NL 우호.':'세수·지출 균형.',net>0?40:70,col);
-    scores.push(net>50?0:net<-50?2:1);
+    setSig('dts',sign+Math.round(net/1000)+'B$',up?'순입금 50B$ 초과. TGA 증가 → NL 압박.':dn?'순출금 50B$ 초과. TGA 감소 → NL 우호.':'당일 TGA 증감 ±50B$ 이내 — 중립.',net>0?40:70,col);
+    scores.push(up?0:dn?2:1);
   }
   if(data.qra){
     const billPct=data.qra.billPct;
