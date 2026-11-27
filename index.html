@@ -301,11 +301,14 @@ tr:hover td{background:var(--surf2)}
       <div class="chg-hd">
         <div>
           <div class="chg-ti" id="chgTitle">📋 업데이트 내역</div>
-          <div class="chg-sub">2026-05-21 ~ 11-27 · 최근 주요 작업 중심</div>
+          <div class="chg-sub">2026-05-21 ~ 11-28 · 최근 주요 작업 중심</div>
         </div>
         <button class="chg-x" onclick="chgClose()" aria-label="닫기">✕ 닫기</button>
       </div>
       <div class="chg-bd">
+
+        <div class="chg-day"><span class="chg-date">2026-11-28</span><span class="chg-cnt">1건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">쿠폰 경매 규모 표의 단위가 '억 달러'로 잘못 적혀 있던 것<span class="chg-why">표의 값은 10억 달러 단위라 제목대로 읽으면 금액이 10분의 1이 됐다. 제목을 '10억 달러'로 고치고 아래 각주도 같은 단위로 맞췄다. 표의 숫자는 바꾸지 않았고, 2026-07~10 중 재무부 fiscaldata에 발행액이 있는 32칸이 일치하는 것을 확인했다.</span></span></div>
 
         <div class="chg-day"><span class="chg-date">2026-11-27</span><span class="chg-cnt">3건</span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">재무부 데이터 장애가 정상 화면처럼 보이던 것<span class="chg-why">일간 TGA를 못 받으면 연준 주간값으로 말없이 바꿔 '일간'으로 표기했고, 경매 조회 실패는 '예정 경매 없음'으로 보였다. 이제 주간 대체는 카드·표·상단 신호에 밝히고 NL 신호를 종합에서 뺀다. 조회 실패는 '조회 실패'로 적고 직전 값은 지운다. 종합 판정은 반영한 신호가 4개보다 적으면 그 수를 함께 적고, 2개 이하면 보류한다.</span></span></div>
@@ -851,7 +854,7 @@ tr:hover td{background:var(--surf2)}
       <div style="font-size:10px;color:var(--muted);line-height:1.65;margin-top:6px">출처: 재무부 분기 리펀딩 자료(8/3·11/2 발표). 값은 직접 입력한 하드코딩이며 다음 발표(2027-02) 때 갱신 필요. 반올림으로 합계가 ±1 어긋날 수 있다. 26/3분기 실제는 9월말 TGA가 추정(950)보다 +34 높아(984) 26/4분기 TGA 소진(-134)의 배경이 된다.</div>
     </div>
     <div class="sec" style="margin-top:14px">
-      <div class="stitle">쿠폰 경매 규모 — 입찰 월별 (억 달러)</div>
+      <div class="stitle">쿠폰 경매 규모 — 입찰 월별 (10억 달러)</div>
       <div class="tw"><table class="qt">
         <thead>
           <tr><th rowspan="2" style="text-align:center">분기</th><th rowspan="2" style="text-align:left">입찰 월</th><th colspan="5" style="text-align:center">Notes</th><th colspan="2" style="text-align:center">Bonds</th><th colspan="3" style="text-align:center">TIPS</th><th rowspan="2">FRN</th><th rowspan="2" style="text-align:center">분기 합</th></tr>
@@ -870,7 +873,7 @@ tr:hover td{background:var(--surf2)}
             <tr><td rowspan="1" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">27 Q2</td><td style="text-align:left;background:rgba(139,148,158,.10)">2027-04</td><td style="background:rgba(139,148,158,.10)">69</td><td style="background:rgba(139,148,158,.10)">58</td><td style="background:rgba(139,148,158,.10)">70</td><td style="background:rgba(139,148,158,.10)">44</td><td style="background:rgba(139,148,158,.10)">39</td><td style="background:rgba(139,148,158,.10);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">13</td><td style="background:rgba(139,148,158,.10)">22</td><td style="background:rgba(139,148,158,.10)">26</td><td style="background:rgba(139,148,158,.10)"></td><td style="background:rgba(139,148,158,.10)"></td><td style="background:rgba(139,148,158,.10)">30</td><td style="background:var(--surf2)"></td></tr>
         </tbody>
       </table></div>
-      <div style="font-size:10px;color:var(--muted);line-height:1.65;margin-top:6px">11/2 성명 기준 쿠폰 규모는 현행 유지(3년 580·10년 420·30년 250억$ 등 기존과 동일). 분기 합은 Notes·Bonds·TIPS·FRN 월별 합계(1088/1109/1089 검산 완료). 2027-04는 일부 월만 공개. 하드코딩이며 다음 리펀딩 때 갱신 필요.</div>
+      <div style="font-size:10px;color:var(--muted);line-height:1.65;margin-top:6px">11/2 성명 기준 쿠폰 규모는 현행 유지(10억 달러 기준 3년 58·10년 42·30년 25 등 기존과 동일). 분기 합은 Notes·Bonds·TIPS·FRN 월별 합계(1088/1109/1089 검산 완료). 2027-04는 일부 월만 공개. 하드코딩이며 다음 리펀딩 때 갱신 필요.</div>
     </div>
     <!-- 향후 90일 예정 경매 -->
     <div class="sec" style="margin-top:14px">
