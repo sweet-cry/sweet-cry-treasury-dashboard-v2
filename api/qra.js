@@ -7,13 +7,17 @@ function classify(x) {
   return x.security_type;
 }
 
+// CMB(현금관리국채)는 수시로 발행하는 단기 할인채다 — 종류명은 'CMB'로 두되 합산·낙찰 지표는 빌로 다룬다.
+// classify에서 'Bill'로 바꾸면 안 된다: 예정 경매 중복 제거가 TreasuryDirect의 종류명('CMB')과 맞춰 본다.
+const isBill = type => type === 'Bill' || type === 'CMB';
+
 // 낙찰 지표는 증권 종류마다 다른 필드로 온다. high_yield 하나만 읽으면
 //   Bill : 항상 null → 표의 대부분이 '—'
 //   FRN  : 항상 null (실제 낙찰은 할인마진)
 //   TIPS : 값은 있으나 '실질'금리라 명목물과 같은 칸에서 오독된다
 function auctionRate(x, type) {
   const num = v => { const n = parseFloat(v); return isNaN(n) ? null : n; };
-  if (type === 'Bill') return { v: num(x.high_investment_rate), kind: 'bey' };    // 채권등가수익률
+  if (isBill(type))    return { v: num(x.high_investment_rate), kind: 'bey' };    // 채권등가수익률
   if (type === 'FRN')  return { v: num(x.high_discnt_margin),   kind: 'margin' }; // 할인마진(%)
   if (type === 'TIPS') return { v: num(x.high_yield),           kind: 'real' };
   return { v: num(x.high_yield), kind: 'nominal' };
@@ -48,10 +52,32 @@ function tdToFiscal(x) {
   };
 }
 
-async function getJson(url) {
-  const r = await fetch(url, { headers: { Accept: "application/json" } });
+async function getJson(url, signal) {
+  const r = await fetch(url, { headers: { Accept: "application/json" }, signal });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
+}
+
+// ── 잔액 기준 단기국채 비중 (참고 값) ───────────────────────────────────────
+// 월간 국가채무명세(MSPD) 표 1의 '시장성 국채 중 Bills' 비중. 월말 잔액이라 월 1회만 바뀐다.
+// 위의 분기 발행 구성은 차환까지 더한 총발행이라 빌이 크게 잡힌다 — 부채 구성은 이 값으로 본다.
+function billShareFromMspd(rows) {
+  const byDate = {};
+  for (const x of rows) {
+    const v = parseFloat(x.total_mil_amt);
+    if (isNaN(v)) continue;
+    const m = byDate[x.record_date] || (byDate[x.record_date] = {});
+    if (x.security_type_desc === 'Marketable' && x.security_class_desc === 'Bills') m.bills = v;
+    if (x.security_type_desc === 'Total Marketable') m.marketable = v;
+  }
+  // 두 값이 같은 월말에 모두 있는 가장 최근 날짜만 쓴다
+  const date = Object.keys(byDate)
+    .filter(d => byDate[d].bills > 0 && byDate[d].marketable > 0)
+    .sort().pop();
+  if (!date) return null;
+  const { bills, marketable } = byDate[date];
+  // 원자료는 백만$ → 십억$
+  return { asOf: date, bills: bills / 1000, marketable: marketable / 1000, pct: bills / marketable * 100 };
 }
 
 export default async function handler(req, res) {
@@ -68,12 +94,17 @@ export default async function handler(req, res) {
     const url = `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query`
       + `?fields=${fields}&filter=auction_date:gte:${past},auction_date:lte:${future}`
       + `&sort=auction_date&page[size]=2000`;
+    const mspdUrl = `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1`
+      + `?fields=record_date,security_type_desc,security_class_desc,total_mil_amt`
+      + `&sort=-record_date&page[size]=60`;
 
     // 두 출처를 동시에 부른다 — TreasuryDirect가 실패해도 fiscaldata만으로 예전처럼 동작한다.
-    const [fdRes, tdAuctRes, tdUpRes] = await Promise.allSettled([
+    // 잔액 비중은 참고 값이라 실패해도 경매 응답은 그대로 보내고, 늦어지면 8초에서 끊는다.
+    const [fdRes, tdAuctRes, tdUpRes, mspdRes] = await Promise.allSettled([
       getJson(url),
       getJson(`${TD}/auctioned?format=json&days=75`),
-      getJson(`${TD}/upcoming?format=json`)
+      getJson(`${TD}/upcoming?format=json`),
+      getJson(mspdUrl, AbortSignal.timeout(8000))
     ]);
     if (fdRes.status !== 'fulfilled') throw fdRes.reason;
     let rows = (fdRes.value.data || []).filter(x => x.offering_amt && x.offering_amt !== 'null');
@@ -168,7 +199,7 @@ export default async function handler(req, res) {
       const key = `${y}-Q${Math.ceil(m/3)}`;
       if (!qMap[key]) qMap[key] = { q: key, bill:0, note:0, bond:0, tips:0, frn:0, total:0, announced:0 };
       const t = classify(x);
-      if (t==='Bill') qMap[key].bill += amt;
+      if (isBill(t)) qMap[key].bill += amt;
       else if (t==='Note') qMap[key].note += amt;
       else if (t==='Bond') qMap[key].bond += amt;
       else if (t==='TIPS') qMap[key].tips += amt;
@@ -222,9 +253,14 @@ export default async function handler(req, res) {
       stale: lagDays == null || lagDays > 4
     };
 
+    const billShare = mspdRes.status === 'fulfilled'
+      ? billShareFromMspd(mspdRes.value.data || [])
+      : null;
+
     res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Cache-Control", "s-maxage=1800");
-    res.status(200).json({ quarters, upcoming, recent, freshness, data: rows.map(({ _src, ...r }) => r) });
+    // 잔액 비중을 못 받은 응답은 캐시하지 않는다 — 30분 동안 '조회 실패'가 남는다
+    res.setHeader("Cache-Control", billShare ? "s-maxage=1800" : "no-store");
+    res.status(200).json({ quarters, upcoming, recent, freshness, billShare, data: rows.map(({ _src, ...r }) => r) });
   } catch(e) {
     res.status(500).json({ error: e.message });
   }

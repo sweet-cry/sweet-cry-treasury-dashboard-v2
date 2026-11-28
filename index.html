@@ -307,7 +307,8 @@ tr:hover td{background:var(--surf2)}
       </div>
       <div class="chg-bd">
 
-        <div class="chg-day"><span class="chg-date">2026-11-28</span><span class="chg-cnt">1건</span></div>
+        <div class="chg-day"><span class="chg-date">2026-11-28</span><span class="chg-cnt">2건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">단기국채 비중 신호가 종합 판정을 늘 '우호' 쪽으로 올리던 것<span class="chg-why">분기 총발행(차환 포함) 기준이라 최근 7개 분기가 모두 83~87%여서 발행 구성 신호가 늘 최고점이었고, 국채발행 탭(60/40)과 상단(50/30)의 기준도 달랐다. 상단 신호는 회색 '참고'로 바꿔 종합에서 빼고, 탭의 우호·압박 판정 문구는 없앴다. 대신 월간 국가채무명세의 잔액 기준 비중(2026-10-31 월말 23.0%)을 참고 값으로 보여준다. 종합은 나머지 3개 신호로 계산하며 하나라도 빠지면 '판정 보류'다. 발행 구성에서 어느 칸에도 안 들어가던 현금관리국채(CMB)는 T-Bill에 합쳤다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">쿠폰 경매 규모 표의 단위가 '억 달러'로 잘못 적혀 있던 것<span class="chg-why">표의 값은 10억 달러 단위라 제목대로 읽으면 금액이 10분의 1이 됐다. 제목을 '10억 달러'로 고치고 아래 각주도 같은 단위로 맞췄다. 표의 숫자는 바꾸지 않았고, 2026-07~10 중 재무부 fiscaldata에 발행액이 있는 32칸이 일치하는 것을 확인했다.</span></span></div>
 
         <div class="chg-day"><span class="chg-date">2026-11-27</span><span class="chg-cnt">3건</span></div>
@@ -371,7 +372,7 @@ tr:hover td{background:var(--surf2)}
       <div class="sig"><div class="sig-top"><span class="sig-name">Net Liquidity</span><span class="sig-led" id="led-nl" style="background:var(--muted)"></span></div><div class="sig-val" id="sp-nl">—</div><div class="sig-desc" id="sp-nl-desc">로딩 중...</div><div class="sig-bar"><div class="sig-bar-f" id="sp-nl-bar" style="width:0%;background:var(--green)"></div></div></div>
       <div class="sig"><div class="sig-top"><span class="sig-name">단기금리 (SOFR)</span><span class="sig-led" id="led-rates" style="background:var(--muted)"></span></div><div class="sig-val" id="sp-sofr">—</div><div class="sig-desc" id="sp-rates-desc">로딩 중...</div><div class="sig-bar"><div class="sig-bar-f" id="sp-rates-bar" style="width:0%;background:var(--amber)"></div></div></div>
       <div class="sig"><div class="sig-top"><span class="sig-name">재정 수급 (DTS)</span><span class="sig-led" id="led-dts" style="background:var(--muted)"></span></div><div class="sig-val" id="sp-dts">—</div><div class="sig-desc" id="sp-dts-desc">로딩 중...</div><div class="sig-bar"><div class="sig-bar-f" id="sp-dts-bar" style="width:0%;background:var(--amber)"></div></div></div>
-      <div class="sig"><div class="sig-top"><span class="sig-name">QRA 발행 구성</span><span class="sig-led" id="led-qra" style="background:var(--muted)"></span></div><div class="sig-val" id="sp-qra">—</div><div class="sig-desc" id="sp-qra-desc">로딩 중...</div><div class="sig-bar"><div class="sig-bar-f" id="sp-qra-bar" style="width:0%;background:var(--green)"></div></div></div>
+      <div class="sig"><div class="sig-top"><span class="sig-name">QRA 발행 구성 · 참고</span><span class="sig-led" id="led-qra" style="background:var(--muted)"></span></div><div class="sig-val" id="sp-qra">—</div><div class="sig-desc" id="sp-qra-desc">로딩 중...</div><div class="sig-bar"><div class="sig-bar-f" id="sp-qra-bar" style="width:0%;background:var(--muted)"></div></div></div>
     </div>
   </div>
 
@@ -694,7 +695,7 @@ tr:hover td{background:var(--surf2)}
     </div>
   <!-- ── QRA (국채발행 하단) ── -->
   <div class="sec" style="margin-top:20px;padding-top:20px;border-top:1px solid var(--brd)">
-<div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">QRA</div><div><div class="tdesc-title">QRA — 분기 국채 발행 계획</div><div class="tdesc-src">fiscaldata.treasury.gov · 분기 발표</div></div></div><div class="tdesc-body">재무부 분기 차입 계획. T-Bill 위주 발행 시 MMF RRP 자금이 T-Bill로 이동 → NL 영향 중립. 쿠폰채(Notes·Bonds) 위주 시 은행 준비금 직접 흡수 → NL 감소 압박. 발행 구성 비율과 총액이 향후 NL 경로를 결정하는 핵심 변수.</div><div class="tdesc-tags"><span class="tdesc-tag g">T-Bill 위주 = NL 중립</span><span class="tdesc-tag r">쿠폰채 위주 = NL↓</span><span class="tdesc-tag a">총 발행 $20T+/년</span><span class="tdesc-tag b">분기 발표 = 시장 이벤트</span><span class="tdesc-tag ">재정적자 반영</span></div><div class="tdesc-rels"><span><span style="color:#3fb950">→</span> T-Bill 비중 확대 = 유동성 압박 완화</span><span><span style="color:#f85149">→</span> 쿠폰채 급증 = 준비금 흡수 → 금리 상승</span><span><span style="color:#d29922">→</span> QRA 발표일 = 시장 변동성 주의</span></div></div>
+<div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">QRA</div><div><div class="tdesc-title">QRA — 분기 국채 발행 계획</div><div class="tdesc-src">fiscaldata.treasury.gov · 분기 발표</div></div></div><div class="tdesc-body">재무부 분기 차입 계획. 아래 발행 구성은 분기 총발행(차환 포함) 기준이라 만기가 짧은 T-Bill 비중이 크게 나온다. 유동성 우호·압박 판정에는 쓰지 않고 참고로만 본다. 발행·상환에 따른 TGA·RRP 변화는 Net Liquidity에 반영된다.</div><div class="tdesc-tags"><span class="tdesc-tag b">발행 구성 = 참고 지표</span><span class="tdesc-tag a">총발행 = 차환 포함</span><span class="tdesc-tag a">총 발행 $20T+/년</span><span class="tdesc-tag b">분기 발표 = 시장 이벤트</span><span class="tdesc-tag ">재정적자 반영</span></div><div class="tdesc-rels"><span><span style="color:#58a6ff">→</span> 잔액 비중 = 재무부 부채 구성 (월말 기준)</span><span><span style="color:#58a6ff">→</span> 쿠폰채 발행 확대 = 중·장기물 공급 증가</span><span><span style="color:#d29922">→</span> QRA 발표일 = 시장 변동성 주의</span></div></div>
     <!-- 1·2차 QRA · TBAC 역할 해설 (QRA 탭 도입부) -->
     <div class="sec" style="margin-top:14px">
       <div class="stitle">1차·2차 QRA와 TBAC의 역할</div>
@@ -727,14 +728,15 @@ tr:hover td{background:var(--surf2)}
           <div style="font-size:11px;color:var(--muted)">총 발행</div>
           <div style="font-size:28px;font-weight:600;color:var(--tx);margin:2px 0" id="c-qra-total">—</div>
           <div style="font-size:11px;color:var(--muted)" id="c-qra-total-cs">시장 흡수 규모</div>
-          <div style="margin-top:12px;padding:8px 10px;background:var(--surf);border-radius:8px;border-left:3px solid #484f58" id="c-qra-signal-box">
-            <div style="font-size:12px;font-weight:600" id="c-qra-signal-label">—</div>
+          <div style="margin-top:12px;padding:8px 10px;background:var(--surf);border-radius:8px;border-left:3px solid #484f58;max-width:230px;line-height:1.5" id="c-qra-signal-box">
+            <div style="font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px">참고 · 잔액 기준 T-Bill 비중 <button class="ib" onclick="tip('qra-billshare',this)">i</button></div>
+            <div style="font-size:18px;font-weight:600;margin-top:2px" id="c-qra-signal-label">—</div>
             <div style="font-size:10px;color:var(--muted);margin-top:2px" id="c-qra-signal-desc">—</div>
           </div>
         </div>
         <!-- 우: 직선 바 게이지 -->
         <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px;padding-top:2px">
-          <div style="font-size:11px;color:#8b949e;font-weight:500;margin-bottom:2px">발행 구성</div>
+          <div style="font-size:11px;color:#8b949e;font-weight:500;margin-bottom:2px">발행 구성 · 총발행 기준(차환 포함)</div>
           <div style="display:flex;align-items:center;gap:10px">
             <div style="width:68px;font-size:12px;color:#58a6ff">T-Bill</div>
             <div style="flex:1;height:10px;background:#21262d;border-radius:5px;overflow:hidden"><div id="qra-bar-bill" style="height:100%;background:#58a6ff;border-radius:5px;width:0%;transition:width .5s ease"></div></div>
@@ -1066,10 +1068,9 @@ function qraFail(){
    'c-qra-qprog-label','c-qra-iprog-label','c-qra-qstart','c-qra-qend','c-qra-avg-label'].forEach(id=>setText(id,'—'));
   ['qra-bar-bill','qra-bar-note','qra-bar-bond','qra-bar-tips','qra-prog-q','qra-prog-i'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.width='0%';});
   const mkEl=document.getElementById('qra-prog-marker');if(mkEl)mkEl.style.left='0%';
-  const box=document.getElementById('c-qra-signal-box');if(box)box.style.borderLeftColor='#484f58';
   setText('c-qra-signal-label','⚠ 조회 실패');
   const sl=document.getElementById('c-qra-signal-label');if(sl)sl.style.color='var(--amber)';
-  setText('c-qra-signal-desc','발행 구성을 판정할 수 없다');
+  setText('c-qra-signal-desc','경매 데이터를 불러오지 못했다');
   setText('c-qra-prog-interp','경매 데이터를 불러오지 못해 진행도를 계산할 수 없다');
   const it=document.getElementById('c-qra-prog-interp');if(it)it.style.color='var(--amber)';
   setText('qraUpcomingCount','');
@@ -1655,7 +1656,7 @@ async function loadQRA(){
     if(!d.quarters||!d.quarters.length){qraFail();return;}
     // TIPS·FRN은 재무부 원본에서 security_type이 'Note'/'Bond'로 내려온다.
     // /api/qra가 전용 플래그로 재분류해 보내므로 여기서도 별도 색으로 구분한다.
-    const BADGE_CLS={Bill:'badge badge-blue',Note:'badge badge-green',Bond:'badge badge-red',TIPS:'badge badge-amber',FRN:'badge badge-purple'};
+    const BADGE_CLS={Bill:'badge badge-blue',CMB:'badge badge-blue',Note:'badge badge-green',Bond:'badge badge-red',TIPS:'badge badge-amber',FRN:'badge badge-purple'};
     const typeBadge=t=>BADGE_CLS[t]||'badge';
 
     // ① 분기별 추이 스택 바차트
@@ -1711,16 +1712,14 @@ async function loadQRA(){
         // 절대 금액
         document.getElementById('c-qra-bill').textContent=N(Math.round(cur.bill))+'B$';
         document.getElementById('c-qra-note').textContent=N(Math.round(coupon))+'B$';
-        // NL 시그널
-        const sigColor=billPct>60?'#3fb950':billPct<40?'#f85149':'#d29922';
-        const sigLabel=billPct>60?'T-Bill 위주 — NL 중립':billPct<40?'쿠폰채 위주 — NL 압박↓':'발행 구성 혼합';
-        const sigDesc=billPct>60?'MMF가 T-Bill 매입 → 준비금 흡수 없음':billPct<40?'은행이 쿠폰채 매입 → 준비금 직접 흡수':'비중 변화 방향 주시 필요';
-        const sb=document.getElementById('c-qra-signal-box');
-        if(sb)sb.style.borderLeftColor=sigColor;
+        // 잔액 기준 비중 — 참고 값이라 우호·압박 판정과 신호색을 두지 않는다.
+        const bs=d.billShare||null;
         const sl=document.getElementById('c-qra-signal-label');
-        if(sl){sl.textContent=sigLabel;sl.style.color=sigColor;}
+        if(sl){sl.textContent=bs?bs.pct.toFixed(1)+'%':'⚠ 조회 실패';sl.style.color=bs?'var(--tx)':'var(--amber)';}
         const sd=document.getElementById('c-qra-signal-desc');
-        if(sd)sd.textContent=sigDesc;
+        if(sd)sd.textContent=bs
+          ?`${bs.asOf} 월말 · T-Bill ${(bs.bills/1000).toFixed(2)}T$ / 시장성 국채 ${(bs.marketable/1000).toFixed(2)}T$ · 월간 자료`
+          :'월간 국가채무명세를 불러오지 못했다';
         // ① 분기 경과도
         const [qy,qq]=cur.q.split('-Q').map(Number);
         const qStart=new Date(qy,(qq-1)*3,1);
@@ -1755,7 +1754,7 @@ async function loadQRA(){
         const interpColor=qStale?'#8b949e':diff>8?'#d29922':diff<-8?'#f85149':'#3fb950';
         const interpEl=document.getElementById('c-qra-prog-interp');
         if(interpEl){interpEl.textContent=`분기 ${qPct}% 경과 · 발행 ${iPct}% 완료 → ${interp}`;interpEl.style.color=interpColor;}
-        _sigData.qra={billPct,stale:qStale,lagDays:fr?fr.lagDays:null};
+        _sigData.qra={billPct,billShare:d.billShare||null,stale:qStale,lagDays:fr?fr.lagDays:null};
       }
     }
 
@@ -2023,9 +2022,10 @@ const TIPS={
 'lclor-calc':['근접도 계산식','수식','reserves ≥ upper×1.3 → 0% / reserves=upper → 40% / reserves=lower → 85% / reserves ≤ lower×0.9 → 100%. 구간별 선형 보간.','Fed 기준: lower=$2,800B, upper=$3,200B (파월 커뮤니케이션). GDP 기준: lower=GDP×8%, upper=lower×1.15 (NY Fed Afonso et al. 프레임).'],
 'lclor-mode':['두 기준 차이','Fed vs NY Fed','Fed 커뮤니케이션: 절대 금액 $2.8~3.2T 고정. Reserves/GDP 8%: 경제 규모 연동 동적.','두 기준이 상반된 결과 가능 — 현재 Fed 48% AMPLE이지만 GDP 기준은 8% ABUNDANT. 교차 검증으로 QT 종료 타이밍 정확도 향상.'],
 'auc-date':['경매일 (Auction Date)','fiscaldata.treasury.gov','재무부가 국채를 경쟁 입찰에 부친 날짜. 미국 동부시간 오후 1시에 대부분 진행. 정산(결제)은 통상 2~5영업일 후.','경매일 직전·직후 시장금리 변동이 큼. 경매 결과가 예상보다 약하면 장기금리 상방 압력·주식 조정 촉발 가능.'],
-'auc-type':['경매 종류 (Security Type)','fiscaldata','Bill = 1년 이하 단기채 (할인 발행). Note = 2·3·5·7·10년 중기채 (쿠폰 지급). Bond = 20·30년 장기채 (쿠폰 지급).','T-Bill은 MMF 수요 기반 — NL 영향 중립. Notes·Bonds는 은행·보험·연기금이 주 매수자 → 준비금 흡수 → NL 감소 압박.'],
+'qra-billshare':['잔액 기준 T-Bill 비중','fiscaldata 월간 국가채무명세(MSPD)','시장성 국채의 월말 잔액 중 T-Bill이 차지하는 비중. 월 1회 갱신된다. 발행 구성 막대는 분기 총발행 기준이라 만기가 짧은 T-Bill의 차환 발행이 반복 합산돼 훨씬 크게 나온다.','참고: 재무부 차입자문위원회(TBAC)는 2024-07-31 보고서에서 당시 장기 평균 약 20%가 비용과 변동성의 균형에 적절하고 하한은 15%라고 봤다. 대다수는 비중 자체를 목표로 보지 않았다. 부채 관리 기준이며 유동성 우호·압박의 기준선이 아니다.'],
+'auc-type':['경매 종류 (Security Type)','fiscaldata','Bill = 1년 이하 단기채 (할인 발행). Note = 2·3·5·7·10년 중기채 (쿠폰 지급). Bond = 20·30년 장기채 (쿠폰 지급).','CMB = 수시로 발행하는 현금관리국채(만기가 짧은 할인채). 발행 구성에서는 Bill에 합산한다.'],
 'auc-term':['만기 (Security Term)','fiscaldata','발행 증권의 만기. 4주~52주 = Bill, 2Y~10Y = Note, 20Y~30Y = Bond. 정기 경매 주기: 4·8·17·52주 Bill 매주, 2·3·5·7·10Y Note 월 중순, 20·30Y Bond 분기 신규+리오프닝.','만기별 수요자 분리: 4주 = MMF, 10Y = 해외·연기금, 30Y = 보험·장기투자자. 만기별 수요 강도 차이가 수익률 커브 형성.'],
-'auc-offer':['발행액 (Offering Amount)','fiscaldata','해당 경매에서 재무부가 발행하는 증권의 액면 총액. 분기 QRA 발표로 사전 공지되며 실제 경매일에 확정.','발행액 증가 = 시장 자금 흡수 확대. 예상보다 증가 시 장기금리 상방·위험자산 약세 신호. 쿠폰채 발행 증가 = NL 직접 압박.'],
+'auc-offer':['발행액 (Offering Amount)','fiscaldata','해당 경매에서 재무부가 발행하는 증권의 액면 총액. 분기 QRA 발표로 사전 공지되며 실제 경매일에 확정.','발행액 증가 = 시장 자금 흡수 확대. 예상보다 증가 시 장기금리 상방·위험자산 약세 신호. 발행액은 총발행이라 만기 상환분(차환)이 포함된다.'],
 'auc-btc':['응찰률 (Bid-to-Cover Ratio)','fiscaldata 계산','BTC = 총 입찰액 ÷ 발행액. 수요 강도 지표. 계산식: 모든 입찰 금액 합계 / 실제 발행 금액.','2.0↑ = 수요 양호 (정상). 1.8~2.0 = 평균. 1.5↓ = 수요 부진 경고. 낮은 BTC + 낙찰금리 > WI 금리 = 테일(Tail) 발생 → 장기금리 급등 촉매.']
 };
 function tip(key,btn){
@@ -2070,7 +2070,7 @@ function setSig(id,val,desc,pct,color){
   if(dEl)dEl.textContent=desc;
 }
 
-// final=false는 1단계 직후 — 이때 QRA만 아직 로딩 중이다. 나머지 셋은 이미 끝나 있어 값이 없으면 실패다.
+// final=false는 1단계 직후 — 이때 QRA(참고 지표)만 아직 로딩 중이다. 점수에 쓰는 셋은 이미 끝나 있어 값이 없으면 실패다.
 function updateSignalPanel(data,final){
   const scores=[];
   const OFF='#8b949e';
@@ -2124,27 +2124,24 @@ function updateSignalPanel(data,final){
     setSig('dts',sign+Math.round(net/1000)+'B$',up?'순입금 50B$ 초과. TGA 증가 → NL 압박.':dn?'순출금 50B$ 초과. TGA 감소 → NL 우호.':'당일 TGA 증감 ±50B$ 이내 — 중립.',net>0?40:70,col);
     scores.push(up?0:dn?2:1);
   }
-  const qPending=!final&&!data.qra;
-  if(qPending)setSig('qra','—','로딩 중...',0,OFF);
-  else if(!ok(data.qra))sigOff('qra','경매 데이터 조회 실패');
+  // 발행 구성은 참고 표시만 하고 종합 점수에 넣지 않는다. 총발행(차환 포함) 기준이라 7개 분기가 모두
+  // 83~87%여서(2026-11-28 확인) 늘 최고점이 됐고, 대신 쓸 유동성 판정 기준선도 확인하지 못했다.
+  if(!final&&!data.qra)setSig('qra','—','로딩 중...',0,OFF);
+  else if(!ok(data.qra))setSig('qra','—','경매 데이터 조회 실패 · 참고 지표',0,OFF);
   else{
-    const billPct=data.qra.billPct;
-    const col=billPct>50?'#3fb950':billPct<30?'#f85149':'#d29922';
-    // 경매 데이터가 며칠 이상 뒤처졌으면 분기 구성비가 한쪽(빌/쿠폰)으로 쏠려 보인다 — 종합 점수에서 빼고 사유를 밝힌다
-    const qStale=data.qra.stale;
-    const baseDesc=billPct>50?'T-Bill 위주. NL 영향 중립~우호.':billPct<30?'쿠폰채 위주. NL 압박 확대.':'발행 구성 균형.';
-    setSig('qra','T-Bill '+Math.round(billPct)+'%',qStale?'경매 데이터 '+(data.qra.lagDays==null?'':data.qra.lagDays+'일 ')+'지연 — 참고용 · 종합 제외':baseDesc,billPct,qStale?'#8b949e':col);
-    if(!qStale)scores.push(billPct>50?2:billPct<30?0:1);
+    const billPct=data.qra.billPct, bs=data.qra.billShare;
+    const basis=data.qra.stale?'⚠ 경매 데이터 '+(data.qra.lagDays==null?'':data.qra.lagDays+'일 ')+'지연':'총발행 기준';
+    const outs=bs?'잔액 기준 '+bs.pct.toFixed(1)+'% ('+bs.asOf+')':'잔액 기준 조회 실패';
+    setSig('qra','T-Bill '+Math.round(billPct)+'%',basis+' · '+outs+' · 종합 제외',billPct,OFF);
   }
-  // 신호 2개 이하로는 종합 판정을 내지 않는다 — 장애 때 남은 신호 하나가 '우호'를 만들 수 있다.
+  // 반영 대상은 NL·SOFR·DTS 3개다. 하나라도 빠지면 종합 판정을 내지 않는다 — 남은 신호만으로는 한쪽으로 치우친다.
   const n=scores.length, enough=n>=3;
   const avg=enough?scores.reduce((a,b)=>a+b,0)/n:null;
   const overall=document.getElementById('sp-overall');
   if(overall){
     const col=!enough?OFF:avg>=1.5?'#3fb950':avg>=0.8?'#d29922':'#f85149';
-    let label=!enough?(qPending?'로딩 중...':`판정 보류 — 신호 ${n}/4개만 반영 가능`)
+    const label=!enough?`판정 보류 — 신호 ${n}/3개만 반영 가능`
       :avg>=1.5?'우호 — 유동성 공급 환경':avg>=0.8?'중립 — 혼재 신호':'주의 — 유동성 압박';
-    if(enough&&n<4)label+=` (${n}/4개 반영)`;
     overall.innerHTML='<span class="sp-dot" style="background:'+col+'"></span><span style="color:'+col+'">'+label+'</span>';
   }
 }
