@@ -307,7 +307,9 @@ tr:hover td{background:var(--surf2)}
       </div>
       <div class="chg-bd">
 
-        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">3건</span></div>
+        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">5건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">금리 조회에 실패해도 정상처럼 보이던 것<span class="chg-why">금리 카드에 앞서 불러온 값이 남았고, SRF 조회가 실패하면 0.00B·정상으로 판정했다. 이제 「조회 실패」로 적고 신호등은 판정을 보류한다.</span></span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">경매 이력 하나가 실패하면 국채발행 화면이 통째로 비던 것<span class="chg-why">분기 합계만 「조회 실패」로 두고, 예정·최근 경매와 잔액 기준 단기국채 비중은 그대로 보여준다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">보안 보강 — 중계 서버 입력 검증·보안 헤더·차트 라이브러리 확인<span class="chg-why">자료 중계 주소가 아무 값이나 받던 것을 화면에서 쓰는 자료만 받도록 좁혔다. 다른 사이트가 이 화면을 끼워 넣지 못하게 헤더를 더했고, 외부에서 불러오는 차트 라이브러리는 내용이 바뀌면 실행되지 않는다.</span></span></div>
         <div class="chg-it"><span class="chg-tag f">NEW</span><span class="chg-txt">준비금 희소성 근접도에 '은행자산 대비' 기준 추가<span class="chg-why">고정 금액 기준은 은행 시스템이 커지는 것을 반영하지 못한다. (수요일 준비금+국내 역레포)÷상업은행 총자산을 게이지와 24개월 추이로 보여준다. 11·10·9% 구분은 Conks.Plumbing의 분류이며 연준 공식 기준이 아니다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">준비금 게이지의 바늘이 90도 틀어져 있던 것<span class="chg-why">0%가 왼쪽 끝이 아니라 위를 가리켜 실제보다 희소해 보였다. 도움말에 고정돼 있던 옛 수치를 지웠고, 조회에 실패하면 '조회 실패'로 표시한다.</span></span></div>
@@ -483,7 +485,7 @@ tr:hover td{background:var(--surf2)}
       <div style="position:relative;height:280px"><canvas id="ratesChart"></canvas></div>
     </div>
     <div class="cc">
-      <div class="ct">10Y − 2Y 장단기 금리차 <button class="ib" onclick="tip('yield',this)">i</button></div>
+      <div class="ct">10Y − 2Y 장단기 금리차 <button class="ib" onclick="tip('yield',this)">i</button><span id="yield-fail" style="font-weight:400;color:var(--amber);margin-left:6px"></span></div>
       <div class="leg"><span><span class="ld" style="background:#58a6ff"></span>10Y−2Y (%)</span></div>
       <div style="position:relative;height:200px"><canvas id="yieldChart"></canvas></div>
     </div>
@@ -1224,29 +1226,44 @@ async function loadNL(){
 }
 let _sigData={};
 
+// 금리 카드 한 칸. 값이 없으면 앞서 불러온 값을 지우고 '조회 실패'를 적는다.
+function rateCard(key,value,sub,cls='cv'){
+  const ok=value!=null;
+  setText('c-'+key,ok?value:'—',ok?cls:'cv');
+  setText('s-'+key,ok?sub:'⚠ 조회 실패',ok?'cs':'cs warn');
+}
+// 한 계열이 실패해도 나머지는 그린다 — 실패한 계열만 빈 배열이 된다.
+const fredSafe=(s,n)=>fred(s,n).catch(e=>{console.warn('FRED fail:',s,e);return[];});
+
 async function loadRates(){
   try{
-    const[sofr,iorb,tbill,effr,t10y2y]=await Promise.all([fred('SOFR',90),fred('IORB',90),fred('DTB3',90),fred('EFFR',90),fred('T10Y2Y',90)]);
+    const[sofr,iorb,tbill,effr,t10y2y]=await Promise.all([fredSafe('SOFR',90),fredSafe('IORB',90),fredSafe('DTB3',90),fredSafe('EFFR',90),fredSafe('T10Y2Y',90)]);
     const ls=last(sofr),li=last(iorb),lt=last(tbill),le=last(effr);
     // 계열마다 발표 시차가 다르다(SOFR·DTB3·EFFR은 T+1, IORB는 당일 반영). 카드마다 실제
     // 관측일을 함께 적어 어느 날 값인지 감추지 않는다.
-    const sub=(id,base,d)=>{const el=document.getElementById(id);if(el)el.textContent=base+(d?' · '+d.slice(5)+' 기준':'');};
-    if(ls){document.getElementById('c-sofr').textContent=ls.v.toFixed(2)+'%';_sigData.sofr=ls.v;sub('s-sofr','Secured Overnight',ls.date);}
-    if(li){document.getElementById('c-iorb').textContent=li.v.toFixed(2)+'%';_sigData.iorb=li.v;sub('s-iorb','Interest on Reserves',li.date);}
-    if(lt){document.getElementById('c-tbill').textContent=lt.v.toFixed(2)+'%';sub('s-tbill','DTB3',lt.date);}
-    if(le){document.getElementById('c-effr').textContent=le.v.toFixed(2)+'%';sub('s-effr','Fed Funds Rate',le.date);}
+    const card=(key,row,base)=>rateCard(key,row?row.v.toFixed(2)+'%':null,row?base+(row.date?' · '+row.date.slice(5)+' 기준':''):'');
+    card('sofr',ls,'Secured Overnight');
+    card('iorb',li,'Interest on Reserves');
+    card('tbill',lt,'DTB3');
+    card('effr',le,'Fed Funds Rate');
+    if(ls)_sigData.sofr=ls.v;
+    if(li)_sigData.iorb=li.v;
     const iM={},tM={},eM={};iorb.forEach(x=>iM[x.date]=x.v);tbill.forEach(x=>tM[x.date]=x.v);effr.forEach(x=>eM[x.date]=x.v);
     // ⚠️ 두 계열의 마지막 행을 그냥 빼면 안 된다. IORB는 당일, SOFR은 T+1이라 최신 날짜가
     //    어긋나 있고, FOMC가 IORB를 바꾸는 날엔 하루 동안 없는 스프레드(약 25bp)가 만들어진다.
     //    아래 추이 차트는 이미 iM[x.date]로 날짜를 맞대고 있다 — 카드도 같은 규칙을 쓴다.
     const spRow=[...sofr].reverse().find(x=>iM[x.date]!=null);
-    if(spRow){const sp=(spRow.v-iM[spRow.date])*100;const se=document.getElementById('c-spread');se.textContent=sp.toFixed(1)+'bp';se.className='cv '+(sp<0?'dn':'up');sub('s-spread','bp',spRow.date);}
-    mk('ratesChart','line',sofr.map(x=>x.date.slice(5)),[
+    const sp=spRow?(spRow.v-iM[spRow.date])*100:null;
+    rateCard('spread',sp==null?null:sp.toFixed(1)+'bp',spRow?'bp · '+spRow.date.slice(5)+' 기준':'',sp<0?'cv dn':'cv up');
+    if(!sofr.length)dropChart('ratesChart');
+    else     mk('ratesChart','line',sofr.map(x=>x.date.slice(5)),[
       {label:'SOFR',data:sofr.map(x=>x.v),borderColor:'#58a6ff',borderWidth:1.5,pointRadius:0,tension:0.2},
       {label:'IORB',data:sofr.map(x=>iM[x.date]||null),borderColor:'#3fb950',borderWidth:1.5,pointRadius:0,tension:0.2,borderDash:[5,4]},
       {label:'T-Bill',data:sofr.map(x=>tM[x.date]||null),borderColor:'#d29922',borderWidth:1.5,pointRadius:0,tension:0.2},
       {label:'EFFR',data:sofr.map(x=>eM[x.date]||null),borderColor:'#f85149',borderWidth:1.5,pointRadius:0,tension:0.2,borderDash:[2,4]}
     ]);
+    setText('yield-fail',t10y2y.length?'':'⚠ 조회 실패');
+    if(!t10y2y.length)dropChart('yieldChart');
     if(t10y2y.length){
       if(C['yieldChart'])C['yieldChart'].destroy();
       const yctx=document.getElementById('yieldChart');
@@ -1567,6 +1584,15 @@ async function loadBuybackOps(){
   }
 }
 
+// 잔액 기준 비중 — 참고 값이라 우호·압박 판정과 신호색을 두지 않는다.
+function showBillShare(bs){
+  const sl=document.getElementById('c-qra-signal-label');
+  if(sl){sl.textContent=bs?bs.pct.toFixed(1)+'%':'⚠ 조회 실패';sl.style.color=bs?'var(--tx)':'var(--amber)';}
+  setText('c-qra-signal-desc',bs
+    ?`${bs.asOf} 월말 · T-Bill ${(bs.bills/1000).toFixed(2)}T$ / 시장성 국채 ${(bs.marketable/1000).toFixed(2)}T$ · 월간 자료`
+    :'월간 국가채무명세를 불러오지 못했다');
+}
+
 async function loadQRA(){
   // ⓪ 현금잔액 경로 — /api/qra보다 먼저, 별도 try로 그린다.
   // 성명 수치는 하드코딩이라 경매 API가 죽어도 이 패널은 살아야 한다.
@@ -1657,8 +1683,16 @@ async function loadQRA(){
   }catch(e){console.error('qraCash:',e);}
 
   try{
-    const d=await getApi('/api/qra');
-    if(!d.quarters||!d.quarters.length){qraFail();return;}
+    const r=await fetch('/api/qra');
+    const d=await r.json();
+    // 503 + partial = 과거 경매 이력만 못 받은 응답. 받은 것(예정·최근 경매, 잔액 비중)은 보여준다.
+    if(!d.partial&&(!r.ok||d.error))throw new Error('/api/qra HTTP '+r.status);
+    if(d.partial){
+      qraFail();
+      const fromTd=!!(d.freshness&&d.freshness.source==='treasurydirect');
+      setText('qraQtrNote','— ⚠ 분기 합계 조회 실패'+(fromTd?' · 경매 표는 TreasuryDirect 자료':''));
+      showBillShare(d.billShare);
+    }else if(!d.quarters||!d.quarters.length){qraFail();return;}
     // TIPS·FRN은 재무부 원본에서 security_type이 'Note'/'Bond'로 내려온다.
     // /api/qra가 전용 플래그로 재분류해 보내므로 여기서도 별도 색으로 구분한다.
     const BADGE_CLS={Bill:'badge badge-blue',CMB:'badge badge-blue',Note:'badge badge-green',Bond:'badge badge-red',TIPS:'badge badge-amber',FRN:'badge badge-purple'};
@@ -1701,7 +1735,10 @@ async function loadQRA(){
         const ann=cur.announced||0, done=cur.total-ann;
         document.getElementById('qraQtrLabel').textContent=cur.q+' 공고 기준 누계';
         document.getElementById('c-qra-total').textContent=N(Math.round(cur.total))+'B$';
-        document.getElementById('c-qra-total-cs').textContent = ann>0
+        // 자료가 뒤처진 분기 합계는 덜 잡힌 값이다 — '전액 낙찰 완료'처럼 읽히면 안 된다
+        document.getElementById('c-qra-total-cs').textContent = d.freshness&&d.freshness.stale
+          ? '⚠ 최신 경매 미반영 — 실제보다 적을 수 있다'
+          : ann>0
           ? `실시 ${N(Math.round(done))} + 미실시 공고 ${N(Math.round(ann))}B$`
           : '전액 낙찰 완료 · 공고 전 물량 미포함';
         // 바 너비
@@ -1717,14 +1754,7 @@ async function loadQRA(){
         // 절대 금액
         document.getElementById('c-qra-bill').textContent=N(Math.round(cur.bill))+'B$';
         document.getElementById('c-qra-note').textContent=N(Math.round(coupon))+'B$';
-        // 잔액 기준 비중 — 참고 값이라 우호·압박 판정과 신호색을 두지 않는다.
-        const bs=d.billShare||null;
-        const sl=document.getElementById('c-qra-signal-label');
-        if(sl){sl.textContent=bs?bs.pct.toFixed(1)+'%':'⚠ 조회 실패';sl.style.color=bs?'var(--tx)':'var(--amber)';}
-        const sd=document.getElementById('c-qra-signal-desc');
-        if(sd)sd.textContent=bs
-          ?`${bs.asOf} 월말 · T-Bill ${(bs.bills/1000).toFixed(2)}T$ / 시장성 국채 ${(bs.marketable/1000).toFixed(2)}T$ · 월간 자료`
-          :'월간 국가채무명세를 불러오지 못했다';
+        showBillShare(d.billShare);
         // ① 분기 경과도
         const [qy,qq]=cur.q.split('-Q').map(Number);
         const qStart=new Date(qy,(qq-1)*3,1);
@@ -1773,8 +1803,8 @@ async function loadQRA(){
         return`<tr><td>${x.date}</td><td><span class="${typeBadge(x.type)}">${x.type}</span></td><td>${term}</td><td>${amt}</td></tr>`;
       }).join('');
     } else {
-      // 서버가 두 출처 모두에서 예정표를 못 받으면 upcomingSource가 'none'이다 — '없음'과 다르다.
-      const upFailed=!!(d.freshness&&d.freshness.upcomingSource==='none');
+      // TreasuryDirect에서 못 받았으면 '없음'이라 할 수 없다 — 대신 쓰는 fiscaldata 예정표는 1~2주 뒤처져 비어 있곤 한다.
+      const upFailed=!!(d.freshness&&d.freshness.upcomingSource!=='td');
       setText('qraUpcomingCount','');
       noteRow('qraUpcoming',4,upFailed?'예정 경매를 불러오지 못했다. 예정 경매가 없다는 뜻이 아니다.':'예정 경매 없음',upFailed);
     }
@@ -1796,8 +1826,10 @@ async function loadQRA(){
     }).join('');
 
     if(!recent.length){
-      noteRow('qraTbody',6,'최근 30일 낙찰 결과 없음',false);
-      noteRow('auction-tbody',5,'최근 30일 낙찰 결과 없음',false);
+      // TreasuryDirect에서 못 받았으면 '없음'이 아니라 '못 받음'이다 — fiscaldata만으로는 최근 30일이 통째로 비기도 한다
+      const failed=!!(d.freshness&&!String(d.freshness.source).includes('treasurydirect'));
+      noteRow('qraTbody',6,failed?'낙찰 결과를 불러오지 못했다':'최근 30일 낙찰 결과 없음',failed);
+      noteRow('auction-tbody',5,failed?'경매 데이터 조회 실패':'최근 30일 낙찰 결과 없음',failed);
     }
 
     // ⑤ 캘린더 경매 결과 테이블 — 최신 10건
@@ -2100,25 +2132,20 @@ function updateSignalPanel(data,final){
       pct,col);
     scores.push(up?2:dn?0:1);
   }
-  if(data.sofr){
+  if(data.sofr!=null&&data.iorb!=null){
     const v=data.sofr;
-    const iorb=data.iorb||null;
+    const sp=+((v-data.iorb)*100).toFixed(1); // bp
     let col,desc,score;
-    if(iorb!=null){
-      const sp=+((v-iorb)*100).toFixed(1); // bp
-      // 임계값은 '금리·자금시장' 탭 SRF 신호등과 같은 값을 쓴다(green≤-3 / red>+5).
-      // 예전엔 여기만 +0bp 초과를 곧장 빨강으로 봐서, 같은 스프레드를 두고
-      // 상단 신호판은 빨강·SRF 신호등은 노랑으로 갈리는 구간(0<sp≤5)이 있었다.
-      // 월말·분기말엔 +1~2bp가 흔해 그 기준으로는 경보가 상시 켜진다.
-      col=sp<=-3?'#3fb950':sp>5?'#f85149':'#d29922';
-      desc=sp<=-3?'SOFR < IORB ('+sp+'bp). 담보자금 여유 — 정상.':sp>5?'SOFR > IORB (+'+sp+'bp). 레포 경직 — 경고.':(sp>0?'SOFR > IORB (+'+sp+'bp). 담보금리 상승 — 주의.':'SOFR ≈ IORB ('+sp+'bp). 스프레드 축소 — 주시.');
-      score=sp<=-3?2:sp>5?0:1;
-    }else{
-      col='#d29922';desc='IORB 데이터 로딩 중...';score=1;
-    }
+    // 임계값은 '금리·자금시장' 탭 SRF 신호등과 같은 값을 쓴다(green≤-3 / red>+5).
+    // 예전엔 여기만 +0bp 초과를 곧장 빨강으로 봐서, 같은 스프레드를 두고
+    // 상단 신호판은 빨강·SRF 신호등은 노랑으로 갈리는 구간(0<sp≤5)이 있었다.
+    // 월말·분기말엔 +1~2bp가 흔해 그 기준으로는 경보가 상시 켜진다.
+    col=sp<=-3?'#3fb950':sp>5?'#f85149':'#d29922';
+    desc=sp<=-3?'SOFR < IORB ('+sp+'bp). 담보자금 여유 — 정상.':sp>5?'SOFR > IORB (+'+sp+'bp). 레포 경직 — 경고.':(sp>0?'SOFR > IORB (+'+sp+'bp). 담보금리 상승 — 주의.':'SOFR ≈ IORB ('+sp+'bp). 스프레드 축소 — 주시.');
+    score=sp<=-3?2:sp>5?0:1;
     setSig('rates',v.toFixed(2)+'%',desc,65,col);
     scores.push(score);
-  }else sigOff('rates','SOFR 조회 실패');
+  }else sigOff('rates',data.sofr==null?'SOFR 조회 실패':'IORB 조회 실패');
   if(!ok(data.dts))sigOff('dts','재무부 DTS 조회 실패');
   else{
     const net=data.dts.net;
@@ -2335,12 +2362,12 @@ async function loadRatesSRF(){
   if(_srfData)return;
   try{
     const [srf,sofr,iorb,sofr99] = await Promise.all([
-      fred('RPONTSYD',90), fred('SOFR',90), fred('IORB',90), fred('SOFR99',90)
+      fredSafe('RPONTSYD',90), fredSafe('SOFR',90), fredSafe('IORB',90), fredSafe('SOFR99',90)
     ]);
     const iorbMap=Object.fromEntries(iorb.map(x=>[x.date,x.v]));
     const spread=sofr.filter(x=>iorbMap[x.date]!=null).map(x=>({date:x.date,bp:+((x.v-iorbMap[x.date])*100).toFixed(2)}));
     const srfL=srf.length?srf[srf.length-1]:null;
-    const srf_last=srfL?srfL.v/1000:0;
+    const srf_last=srfL?srfL.v/1000:null;
     // ⚠️ 카드도 위 spread 차트와 같은 규칙 — 인덱스가 아니라 두 계열이 함께 있는 마지막 날짜.
     //    IORB는 당일, SOFR은 T+1이라 최신 행의 날짜가 다르다. 인덱스로 빼면 FOMC가 IORB를
     //    바꾸는 날 하루 동안 가짜 25bp가 잡히고, 그 값이 아래 신호등 임계값을 그대로 굴린다.
@@ -2350,36 +2377,38 @@ async function loadRatesSRF(){
     const g99Row=[...sofr].reverse().find(x=>s99Map[x.date]!=null)||null;
     const s99_gap=g99Row?+((s99Map[g99Row.date]-g99Row.v)*100).toFixed(1):null;
     const srf7w=srf.slice(-7);
-    const srf7=srf7w.reduce((a,x)=>a+x.v,0)/1000;
-    _srfData={srf,spread};
-    // 신호등
-    let lv='green',reason='SRF 미이용, 스프레드 여유 — 정상';
-    if(srf_last>10||(si_bp!=null&&si_bp>5)){lv='red';reason='SRF 대규모 이용 또는 SOFR-IORB +5bp 초과 — 경고';}
-    else if(srf_last>0||(si_bp!=null&&si_bp>-3)){lv='yellow';reason='SRF 잔액 발생 또는 스프레드 축소 — 주의';}
+    const srf7=srf7w.length?srf7w.reduce((a,x)=>a+x.v,0)/1000:null;
+    // 하나라도 못 받았으면 담아두지 않는다 — 탭을 다시 누르면 재시도한다.
+    if(srf.length&&spread.length&&sofr99.length)_srfData={srf,spread};
+    // 신호등 — 못 받은 값을 0으로 읽으면 '정상'이 된다. 경고는 한쪽만으로도 확정되지만,
+    // 주의·정상은 두 값이 다 있어야 판정한다.
+    let lv='',reason='SRF 또는 SOFR−IORB 조회 실패 — 탭을 다시 눌러 주세요';
+    if((srf_last!=null&&srf_last>10)||(si_bp!=null&&si_bp>5)){lv='red';reason='SRF 대규모 이용 또는 SOFR-IORB +5bp 초과 — 경고';}
+    else if(srf_last!=null&&si_bp!=null){
+      if(srf_last>0||si_bp>-3){lv='yellow';reason='SRF 잔액 발생 또는 스프레드 축소 — 주의';}
+      else{lv='green';reason='SRF 미이용, 스프레드 여유 — 정상';}
+    }
     const light=document.getElementById('srf-light');
-    if(light){light.className='';light.classList.add(lv);}
-    const lvEl=document.getElementById('srf-level');const rsEl=document.getElementById('srf-reason');
-    if(lvEl)lvEl.textContent=lv.toUpperCase();
-    if(rsEl)rsEl.textContent=reason;
+    if(light)light.className=lv;
+    setText('srf-level',lv?lv.toUpperCase():'판정 보류');
+    setText('srf-reason',reason);
     // 카드
-    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
     const md=d=>d?d.slice(5):'';
-    set('c-srf-daily',srf_last.toFixed(2)+'B');
-    set('s-srf-daily','RPONTSYD · $B'+(srfL?' · '+md(srfL.date)+' 기준':''));
-    set('c-srf-7d',srf7.toFixed(2)+'B');
-    set('s-srf-7d','$B'+(srf7w.length?' · '+md(srf7w[0].date)+'~'+md(srf7w[srf7w.length-1].date):''));
-    set('c-sofr-iorb-bp',si_bp!=null?(si_bp>0?'+':'')+si_bp+'bp':'—');
-    set('s-sofr-iorb-bp','bp · 음수=건강'+(siRow?' · '+md(siRow.date)+' 기준':''));
-    set('c-sofr99-gap',s99_gap!=null?(s99_gap>0?'+':'')+s99_gap+'bp':'—');
-    set('s-sofr99-gap','bp · 꼬리압력'+(g99Row?' · '+md(g99Row.date)+' 기준':''));
+    const bp=v=>v==null?null:(v>0?'+':'')+v+'bp';
+    rateCard('srf-daily',srf_last==null?null:srf_last.toFixed(2)+'B',srfL?'RPONTSYD · $B · '+md(srfL.date)+' 기준':'');
+    rateCard('srf-7d',srf7==null?null:srf7.toFixed(2)+'B',srf7w.length?'$B · '+md(srf7w[0].date)+'~'+md(srf7w[srf7w.length-1].date):'');
+    rateCard('sofr-iorb-bp',bp(si_bp),siRow?'bp · 음수=건강 · '+md(siRow.date)+' 기준':'');
+    rateCard('sofr99-gap',bp(s99_gap),g99Row?'bp · 꼬리압력 · '+md(g99Row.date)+' 기준':'');
     // 차트
     const sctx=document.getElementById('srfSpreadChart');
-    if(sctx){
+    if(!spread.length)dropChart('srfSpreadChart');
+    else if(sctx){
       if(srfSpreadChartObj)srfSpreadChartObj.destroy();
       srfSpreadChartObj=mk('srfSpreadChart','line',spread.map(x=>x.date.slice(5)),[{label:'SOFR-IORB',data:spread.map(x=>x.bp),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.07)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
     }
     const uctx=document.getElementById('srfUtilChart');
-    if(uctx){
+    if(!srf.length)dropChart('srfUtilChart');
+    else if(uctx){
       if(srfUtilChartObj)srfUtilChartObj.destroy();
       srfUtilChartObj=mk('srfUtilChart','bar',srf.map(x=>x.date.slice(5)),[{label:'SRF($M)',data:srf.map(x=>x.v),backgroundColor:srf.map(x=>x.v>10000?'#f85149':x.v>0?'#d29922':'#3fb950')}]);
     }
@@ -2402,7 +2431,7 @@ async function loadRatesLong(){
   if(_longLoaded)return;
   try{
     const [tgcr,iorb,effr,rrp,floor,vol] = await Promise.all([
-      nyfedTGCR(520), fred('IORB',520), fred('EFFR',520), fred('RRPONTSYAWARD',520), fred('DFEDTARL',520), fred('SOFRVOL',760)
+      nyfedTGCR(520), fredSafe('IORB',520), fredSafe('EFFR',520), fredSafe('RRPONTSYAWARD',520), fredSafe('DFEDTARL',520), fredSafe('SOFRVOL',760)
     ]);
     const mp=a=>Object.fromEntries(a.map(x=>[x.date,x.v]));
     const iM=mp(iorb), eM=mp(effr), rM=mp(rrp), fM=mp(floor);
@@ -2423,6 +2452,9 @@ async function loadRatesLong(){
       const L=rows[rows.length-1];
       const el=document.getElementById('tgcr-last');
       if(el)el.textContent='최신 '+d3(L.v,fM[L.date]).toFixed(2)+' · '+L.date.slice(5)+' 기준';
+    }else{
+      dropChart('tgcrFloorChart');
+      setText('tgcr-last','⚠ 조회 실패 — 탭을 다시 눌러 주세요');
     }
     // SOFR 거래량 — 2024-01 이후, 분기말 마지막 거래일 마커
     const v=vol.filter(x=>x.date>='2024-01-01');
@@ -2439,6 +2471,9 @@ async function loadRatesLong(){
       const L=v[v.length-1];
       const el=document.getElementById('sofrvol-last');
       if(el)el.textContent='최신 '+(L.v/1000).toFixed(3)+'조$ · '+L.date.slice(5)+' 기준';
+    }else{
+      dropChart('sofrVolChart');
+      setText('sofrvol-last','⚠ 조회 실패 — 탭을 다시 눌러 주세요');
     }
     _longLoaded=rows.length>0&&v.length>0;
   }catch(e){console.error('Rates long load fail:',e);}
@@ -2572,6 +2607,7 @@ async function loadAll(){
   document.getElementById('ts').textContent='업데이트 중...';
   _sigData={};_srfData=null;
   // 1단계: 핵심 지표 (NL·금리·H41) — 신호 패널에 필요
+  if(document.getElementById('t-rates').style.display!=='none'){loadRatesSRF();loadRatesLong();}
   await Promise.all([loadNL(), loadRates(), loadDTS()]);
   _updateSignals(false);
   // 2단계: 보조 지표 — 0.5초 간격 후 (rate limit 완화)

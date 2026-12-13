@@ -52,7 +52,8 @@ function tdToFiscal(x) {
   };
 }
 
-async function getJson(url, signal) {
+// 한 출처가 멈추면 함수 전체가 시간 초과로 죽으므로 요청마다 끊는 시간을 둔다
+async function getJson(url, signal = AbortSignal.timeout(15000)) {
   const r = await fetch(url, { headers: { Accept: "application/json" }, signal });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
@@ -106,8 +107,10 @@ export default async function handler(req, res) {
       getJson(`${TD}/upcoming?format=json`),
       getJson(mspdUrl, AbortSignal.timeout(8000))
     ]);
-    if (fdRes.status !== 'fulfilled') throw fdRes.reason;
-    let rows = (fdRes.value.data || []).filter(x => x.offering_amt && x.offering_amt !== 'null');
+    // fiscaldata 경매 이력이 실패해도 TreasuryDirect의 최근·예정 경매와 잔액 비중은 보낼 수 있다(맨 아래 partial).
+    const partial = fdRes.status !== 'fulfilled';
+    if (partial) console.error('qra: auctions_query failed:', fdRes.reason?.name, fdRes.reason?.message);
+    let rows = partial ? [] : (fdRes.value.data || []).filter(x => x.offering_amt && x.offering_amt !== 'null');
 
     // fiscaldata가 따라온 마지막 '낙찰 완료' 경매일. 이 날짜 이후는 TreasuryDirect가 채운다.
     const fdLast = rows
@@ -213,7 +216,8 @@ export default async function handler(req, res) {
       // 날짜 조건을 함께 두는 건 과거 행에 지표가 빠져 있을 때 공고분으로 새는 걸 막기 위한 것.
       if (auctionRate(x, t).v == null && x.auction_date >= todayStr) qMap[key].announced += amt;
     }
-    const quarters = Object.values(qMap).sort((a,b) => a.q.localeCompare(b.q));
+    // 과거 이력이 없으면 분기 합계는 덜 잡힌 값이라 보내지 않는다
+    const quarters = partial ? [] : Object.values(qMap).sort((a,b) => a.q.localeCompare(b.q));
 
     // 최근 30일 경매 (응찰률 포함) — 공고만 있고 아직 낙찰 전인 행은 결과표에서 뺀다
     const past30 = new Date(today.getTime()-30*24*3600*1000).toISOString().slice(0,10);
@@ -246,7 +250,7 @@ export default async function handler(req, res) {
     const freshness = {
       lastAuction: lastAuction || null,
       lagDays,
-      source: tdOk ? 'treasurydirect+fiscaldata' : 'fiscaldata',
+      source: partial ? (tdOk ? 'treasurydirect' : 'none') : (tdOk ? 'treasurydirect+fiscaldata' : 'fiscaldata'),
       fiscaldataLast: fdLast || null,
       upcomingSource: upSrc,
       // 평일 기준 4일(주말 포함 안전폭)을 넘겨 낙찰이 없으면 뒤처진 것으로 본다
@@ -257,7 +261,18 @@ export default async function handler(req, res) {
       ? billShareFromMspd(mspdRes.value.data || [])
       : null;
 
+    // 받은 게 하나도 없으면 완전 실패
+    if (partial && !tdOk && upSrc === 'none' && !billShare) throw fdRes.reason;
+
     res.setHeader("Access-Control-Allow-Origin", "*");
+    if (partial) {
+      // 200이 아니라 503으로 보낸다. 이 응답을 읽는 알림 수집기(stock-agent)는 낙찰 결과를 '이미 본 것'으로
+      // 적은 뒤 과거 평균과 비교하므로, 이력 없는 응답을 성공으로 받으면 그 입찰 알림이 영영 빠진다.
+      // 503이면 수집기는 예전처럼 실패로 보고 직전 상태를 유지하고, 화면만 partial을 읽어 그린다.
+      res.setHeader("Cache-Control", "no-store");
+      res.status(503).json({ error: 'auction history unavailable', partial: true, quarters, upcoming, recent, freshness, billShare, data: [] });
+      return;
+    }
     // 잔액 비중을 못 받은 응답은 캐시하지 않는다 — 30분 동안 '조회 실패'가 남는다
     res.setHeader("Cache-Control", billShare ? "s-maxage=1800" : "no-store");
     res.status(200).json({ quarters, upcoming, recent, freshness, billShare, data: rows.map(({ _src, ...r }) => r) });
