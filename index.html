@@ -307,7 +307,8 @@ tr:hover td{background:var(--surf2)}
       </div>
       <div class="chg-bd">
 
-        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">6건</span></div>
+        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">7건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">H.4.1·통화·TIC 화면이 조회 실패를 드러내지 않던 것<span class="chg-why">카드와 게이지에 앞 값이 남았고, 재무부 TIC 조회가 실패하면 2024년 10월 자료가 현재 보유액처럼 보였다. 이제 「조회 실패」로 적고, TIC는 과거 추이만 남긴다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">발행 진행도의 전분기 평균이 낮게 잡히던 것<span class="chg-why">가장 오래된 분기가 중간 날짜부터만 들어와 차트와 평균에 덜 찬 채 섞였다. 분기 첫날부터 받고, 평균에는 지난 분기만 넣는다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">금리 조회에 실패해도 정상처럼 보이던 것<span class="chg-why">금리 카드에 앞서 불러온 값이 남았고, SRF 조회가 실패하면 0.00B·정상으로 판정했다. 이제 「조회 실패」로 적고 신호등은 판정을 보류한다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">경매 이력 하나가 실패하면 국채발행 화면이 통째로 비던 것<span class="chg-why">분기 합계만 「조회 실패」로 두고, 예정·최근 경매와 잔액 기준 단기국채 비중은 그대로 보여준다.</span></span></div>
@@ -619,7 +620,7 @@ tr:hover td{background:var(--surf2)}
       <div class="stitle">M2 통화량</div>
       <div class="cards">
         <div class="card"><div class="cl">M2 최신 <button class="ib" onclick="tip('m2',this)">i</button></div><div class="cv" id="c-m2">—</div><div class="cs" id="c-m2-d">—</div></div>
-        <div class="card"><div class="cl">M2 YoY</div><div class="cv" id="c-m2yoy">—</div><div class="cs">전년 동월 대비</div></div>
+        <div class="card"><div class="cl">M2 YoY</div><div class="cv" id="c-m2yoy">—</div><div class="cs" id="c-m2yoy-d">전년 동월 대비</div></div>
       </div>
     </div>
     <div class="cc">
@@ -1227,14 +1228,15 @@ async function loadNL(){
 }
 let _sigData={};
 
-// 금리 카드 한 칸. 값이 없으면 앞서 불러온 값을 지우고 '조회 실패'를 적는다.
-function rateCard(key,value,sub,cls='cv'){
+// 카드 한 칸. 값이 없으면 앞서 불러온 값을 지우고 '조회 실패'를 적는다.
+function cardState(valId,subId,value,sub,cls='cv'){
   const ok=value!=null;
-  setText('c-'+key,ok?value:'—',ok?cls:'cv');
-  setText('s-'+key,ok?sub:'⚠ 조회 실패',ok?'cs':'cs warn');
+  setText(valId,ok?value:'—',ok?cls:'cv');
+  setText(subId,ok?sub:'⚠ 조회 실패',ok?'cs':'cs warn');
 }
+function rateCard(key,value,sub,cls){cardState('c-'+key,'s-'+key,value,sub,cls);}
 // 한 계열이 실패해도 나머지는 그린다 — 실패한 계열만 빈 배열이 된다.
-const fredSafe=(s,n)=>fred(s,n).catch(e=>{console.warn('FRED fail:',s,e);return[];});
+const fredSafe=(s,n,f)=>fred(s,n,f).catch(e=>{console.warn('FRED fail:',s,e);return[];});
 
 async function loadRates(){
   try{
@@ -1299,26 +1301,29 @@ function h41Status(isoDate){
 async function loadH41(){
   try{
     // DW는 WLCFLPCL(Primary Credit, 주간·백만$). 구 DISCBORR은 2020-08 중단 + 단위가 십억$라 1000배 어긋났다
-    const[ust,mbs,dw]=await Promise.all([fred('TREAST',900),fred('WSHOMCB',900),fred('WLCFLPCL',260)]);
+    const[ust,mbs,dw]=await Promise.all([fredSafe('TREAST',900),fredSafe('WSHOMCB',900),fredSafe('WLCFLPCL',260)]);
     const lu=last(ust),lm=last(mbs),ld=last(dw);
-    if(lu){document.getElementById('c-ust').textContent=B(lu.v*1e6);document.getElementById('c-ust-d').textContent=h41Status(lu.date);}
-    if(lm){document.getElementById('c-mbs').textContent=B(lm.v*1e6);document.getElementById('c-mbs-d').textContent=h41Status(lm.date);}
-    if(ld){document.getElementById('c-dw').textContent=B(ld.v*1e6);document.getElementById('c-dw-d').textContent=h41Status(ld.date);}
+    cardState('c-ust','c-ust-d',lu?B(lu.v*1e6):null,lu?h41Status(lu.date):'');
+    cardState('c-mbs','c-mbs-d',lm?B(lm.v*1e6):null,lm?h41Status(lm.date):'');
+    cardState('c-dw','c-dw-d',ld?B(ld.v*1e6):null,ld?h41Status(ld.date):'');
+    // 4주 증감을 못 구하면 앞 값의 막대와 숫자를 지운다
+    const qtClear=k=>{
+      const bar=document.getElementById('qt-bar-'+k);if(bar)bar.style.width='0%';
+      setText('c-qt-'+k+'-val','—');
+    };
+    if(ust.length<5){cardState('c-ust-chg','c-ust-chg-d',null);qtClear('ust');}
+    if(mbs.length<5)qtClear('mbs');
+    if(ust.length<5||mbs.length<5)setText('c-qt-interp','⚠ 조회 실패 — 4주 증감을 함께 읽을 수 없다');
     // UST 월간 감소 (최근 4주 평균)
     if(ust.length>=5){
       const recent=ust.slice(-5);
       // recent[0]=5주전, recent[4]=최신 / 양수=감소(QT), 음수=증가(QT둔화/중단)
       const ustChgB=(recent[0].v-recent[4].v)/1e3;
       const isQTon=ustChgB>0;
-      const chgEl=document.getElementById('c-ust-chg');
-      const chgDs=document.getElementById('c-ust-chg-d');
-      if(chgEl){
-        chgEl.textContent=(isQTon?'-':'+')+Math.abs(ustChgB).toFixed(0)+'B$';
-        chgEl.className='cv '+(isQTon?'dn':'up');
-      }
+      cardState('c-ust-chg','c-ust-chg-d',(isQTon?'-':'+')+Math.abs(ustChgB).toFixed(0)+'B$',
+        isQTon?'4주 전 대비 감소':'4주 전 대비 증가',isQTon?'cv dn':'cv up');
       // QT는 2025-12-01 종료 — 상한(캡) 대비 비율은 더 이상 의미가 없어 4주 증감 자체만 보여준다.
       // 막대 길이는 눈금(50B$) 대비 비례일 뿐 기준선이 아니다. 증가=초록, 감소=주황.
-      if(chgDs)chgDs.textContent=isQTon?'4주 전 대비 감소':'4주 전 대비 증가';
       const ustPct=Math.min(Math.round(Math.abs(ustChgB)/50*100),100);
       const el1=document.getElementById('qt-bar-ust'),ev1=document.getElementById('c-qt-ust-val');
       if(el1){el1.style.width=ustPct+'%';el1.style.background=isQTon?'var(--amber)':'var(--green)';}
@@ -1350,7 +1355,8 @@ async function loadH41(){
       return ust[i-1].date.slice(0,4)!==x.date.slice(0,4)?x.date.slice(0,4):x.date.slice(5);
     });
     const mbsM={};mbs.forEach(x=>mbsM[x.date]=x.v);
-    mk('ustChart','line',ustLabels,[
+    if(!ust.length)dropChart('ustChart');
+    else mk('ustChart','line',ustLabels,[
       {label:'UST',data:ust.map(x=>x.v),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
       {label:'MBS',data:ust.map(x=>mbsM[x.date]||null),borderColor:'#3fb950',backgroundColor:'rgba(63,185,80,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
     ]);
@@ -1358,7 +1364,8 @@ async function loadH41(){
       if(i===0)return x.date.slice(0,4);
       return dw[i-1].date.slice(0,4)!==x.date.slice(0,4)?x.date.slice(0,4):x.date.slice(5);
     });
-    mk('dwChart','line',dwLabels,[
+    if(!dw.length)dropChart('dwChart');
+    else mk('dwChart','line',dwLabels,[
       {label:'DW',data:dw.map(x=>x.v),borderColor:'#d29922',backgroundColor:'rgba(210,153,34,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
     ]);
   }catch(e){console.error('h41:',e);}
@@ -1385,6 +1392,7 @@ async function loadSOMA(){
     if(wamEl)wamEl.innerHTML=note;
     const m12El=document.getElementById('c-soma-12m');
     if(m12El)m12El.textContent='⚠ 데이터 없음 ('+msg+')';
+    dropChart('somaMonthlyChart');
   }
   function renderSOMA(d){
     const b=d.ust.buckets;
@@ -1439,13 +1447,13 @@ async function loadSOMA(){
 
 async function loadM2(){
   try{
-    const m2=await fred('M2SL',36,'m');const lm=last(m2);
-    if(lm){
-      document.getElementById('c-m2').textContent=B(lm.v*1e9);
-      document.getElementById('c-m2-d').textContent=lm.date;
-      if(m2.length>12){const p=m2[m2.length-13],yoy=(lm.v-p.v)/p.v*100;const el=document.getElementById('c-m2yoy');el.textContent=yoy.toFixed(1)+'%';el.className='cv '+(yoy>=0?'up':'dn');}
-    }
-    mk('m2Chart','line',m2.map(x=>x.date.slice(0,7)),[{label:'M2',data:m2.map(x=>x.v),borderColor:'#a371f7',backgroundColor:'rgba(163,113,247,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
+    const m2=await fredSafe('M2SL',36,'m');const lm=last(m2);
+    cardState('c-m2','c-m2-d',lm?B(lm.v*1e9):null,lm?lm.date:'');
+    const p=m2.length>12?m2[m2.length-13]:null, yoy=p?(lm.v-p.v)/p.v*100:null;
+    cardState('c-m2yoy','c-m2yoy-d',yoy!=null?yoy.toFixed(1)+'%':null,'전년 동월 대비',yoy>=0?'cv up':'cv dn');
+    if(!m2.length)dropChart('m2Chart');
+    else     mk('m2Chart','line',m2.map(x=>x.date.slice(0,7)),[{label:'M2',data:m2.map(x=>x.v),borderColor:'#a371f7',backgroundColor:'rgba(163,113,247,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
+    if(m2.length<=13)dropChart('m2yoyChart');
     if(m2.length>13){
       const yd=m2.slice(12).map((x,i)=>({date:x.date.slice(0,7),v:(x.v-m2[i].v)/m2[i].v*100}));
       mk('m2yoyChart','bar',yd.map(x=>x.date),[{label:'YoY%',data:yd.map(x=>parseFloat(x.v.toFixed(2))),backgroundColor:yd.map(x=>x.v>=0?'rgba(163,113,247,0.7)':'rgba(248,81,73,0.7)'),borderWidth:0,borderRadius:3}]);
@@ -1848,9 +1856,22 @@ async function loadQRA(){
   }
 }
 
+// '현재 보유'를 말하는 위젯만 비운다. 추이 차트는 과거 이력이라 따로 다룬다.
+function ticClearCurrent(){
+  ['ticChart','ticChangeChart','ticShareChart'].forEach(dropChart);
+  const c=document.getElementById('ticCards');
+  if(c)c.innerHTML='<div class="card"><div class="cv">—</div><div class="cs warn">⚠ 최신 보유액 조회 실패</div></div>';
+  setText('ticChangePeriod','');
+  setText('ticShareNote','');
+  const l=document.getElementById('ticShareLegend');if(l)l.innerHTML='';
+}
+
 async function loadTIC(){
   try{
     const r=await fetch('/api/tic');const raw=await r.json();
+    if(!r.ok||raw.error)throw new Error('/api/tic HTTP '+r.status);
+    // 재무부 조회가 실패하면 서버는 내장 이력(2024-10까지)만 보낸다 — 지난 값을 '현재'로 보여주지 않는다
+    const live=r.headers.get('x-tic-live')!=='0';
     const NM={'Japan':'일본','China, Mainland':'중국','United Kingdom':'영국','Belgium':'벨기에','Canada':'캐나다','Luxembourg':'룩셈부르크','Cayman Islands':'케이맨제도','France':'프랑스','Ireland':'아일랜드','Taiwan':'대만','Switzerland':'스위스','Singapore':'싱가포르','Hong Kong':'홍콩','Brazil':'브라질','India':'인도','Norway':'노르웨이','Saudi Arabia':'사우디','Korea, South':'한국','United Arab Emirates':'아랍에미리트','Israel':'이스라엘'};
     const SKIP_SET=new Set(['Country','All Other','Grand Total','Of Which: Foreign Official','Of Which: Foreign Official Treasury Bills','Of Which: Foreign Official T-Bonds & Notes','For. Official','T-Bonds & Notes','T-Bills','Treasury Bills']);
     const isSkip=k=>SKIP_SET.has(k)||/\d/.test(k)||k.toLowerCase().includes('total')||k.toLowerCase().includes('of which');
@@ -2020,7 +2041,18 @@ async function loadTIC(){
         <span style="color:${shareColors[i]};font-weight:600">${(shareVals[i]/grandTotal*100).toFixed(1)}%</span>
       </div>`).join('');
 
-  }catch(e){console.error('tic:',e);}
+    if(!live){
+      ticClearCurrent();
+      setText('ticDateLbl','TIC — ⚠ 재무부 최신 자료 조회 실패 · 추이는 '+fmtYm(curD)+'까지의 내장 이력');
+    }
+  }catch(e){
+    console.error('tic:',e);
+    ticClearCurrent();
+    dropChart('ticTrendChart');
+    setText('ticRangeLbl','');
+    const tg=document.getElementById('ticToggles');if(tg)tg.innerHTML='';
+    setText('ticDateLbl','TIC — 국가별 미국채 보유 ⚠ 조회 실패');
+  }
 }
 function _updateSignals(final){updateSignalPanel(_sigData,final);}
 
@@ -2591,7 +2623,11 @@ async function loadLCLoR(mode){
       const gd=gdpDates.filter(d=>d<=r.date).pop();
       if(gd){const g=gdpByDate[gd];series.push({date:r.date,pct:+(r.v/1000/g*100).toFixed(2)});}
     }
-    mk('lclorChart','line',series.map(x=>x.date.slice(2,7)),[{label:'Reserves/GDP%',data:series.map(x=>x.pct),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.07)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
+    if(!series.length){
+      dropChart('lclorChart');
+      const tt=document.getElementById('lclor-chart-title');
+      if(tt)tt.insertAdjacentHTML('beforeend',' <span style="color:var(--amber)">⚠ GDP 조회 실패</span>');
+    }else mk('lclorChart','line',series.map(x=>x.date.slice(2,7)),[{label:'Reserves/GDP%',data:series.map(x=>x.pct),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.07)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
   }catch(e){
     if(seq!==_lclorSeq)return;
     console.error('LCLoR load fail:',e);
@@ -2610,6 +2646,7 @@ async function loadAll(){
   _sigData={};_srfData=null;
   // 1단계: 핵심 지표 (NL·금리·H41) — 신호 패널에 필요
   if(document.getElementById('t-rates').style.display!=='none'){loadRatesSRF();loadRatesLong();}
+  if(document.getElementById('t-m2').style.display!=='none')loadLCLoR();
   await Promise.all([loadNL(), loadRates(), loadDTS()]);
   _updateSignals(false);
   // 2단계: 보조 지표 — 0.5초 간격 후 (rate limit 완화)
