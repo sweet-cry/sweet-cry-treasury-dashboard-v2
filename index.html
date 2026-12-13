@@ -309,7 +309,8 @@ tr:hover td{background:var(--surf2)}
       </div>
       <div class="chg-bd">
 
-        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">9건</span></div>
+        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">10건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">준비금 기준선 표기가 게이지와 달라 보이던 것<span class="chg-why">차트는 「약 3T」, 게이지는 「2.8~3.2T」로 적혀 있었다. 차트 범례와 설명에 범위를 함께 적었다. 선의 위치와 경고 기준(3T)은 그대로다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">휴대폰에서 표의 날짜·「미공고」가 두 줄로 쪼개지던 것<span class="chg-why">좁은 화면에서 표의 여백·글자를 줄이고 칸 안 줄바꿈을 막았다. 폭이 모자란 표는 옆으로 밀어 본다. 쿠폰 규모 각주의 성명 날짜도 11/2에서 11/4로 바로잡았다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">TIC 국가별 보유 추이의 빠진 20개월·옛 값<span class="chg-why">2021-11~2022-08과 2024-11~2025-08이 비어 있는데 앞뒤가 이어져 보였고, 저장해 둔 과거 값이 재무부의 수정 전 수치였다. 재무부 전체 이력(mfhhis01)으로 다시 만들고, 겹치는 달은 매번 받는 최신 값을 쓴다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">H.4.1·통화·TIC 화면이 조회 실패를 드러내지 않던 것<span class="chg-why">카드와 게이지에 앞 값이 남았고, 재무부 TIC 조회가 실패하면 2024년 10월 자료가 현재 보유액처럼 보였다. 이제 「조회 실패」로 적고, TIC는 과거 추이만 남긴다.</span></span></div>
@@ -451,7 +452,7 @@ tr:hover td{background:var(--surf2)}
         <div class="ct">지급준비금 (WRESBAL) <button class="ib" onclick="tip('wresbal',this)">i</button></div>
         <div class="leg">
           <span><span class="ld" style="background:#3fb950"></span>준비금</span>
-          <span><span class="ld" style="background:#f85149;height:2px;border-radius:0"></span>LCLoR ~3T</span>
+          <span><span class="ld" style="background:#f85149;height:2px;border-radius:0"></span>LCLoR ~3T (범위 2.8~3.2T)</span>
         </div>
         <div style="position:relative;height:220px"><canvas id="resChart"></canvas></div>
       </div>
@@ -1199,7 +1200,7 @@ async function loadNL(){
     ]);
     if(res.length)mk('resChart','line',res.map(x=>x.date.slice(5)),[
       {label:'준비금 (B$)',data:res.map(x=>+(x.v/1000).toFixed(1)),borderColor:'#3fb950',backgroundColor:'rgba(63,185,80,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
-      {label:'LCLoR ~$3T',data:res.map(()=>3000),borderColor:'#f85149',borderWidth:1,borderDash:[5,4],pointRadius:0}
+      {label:'LCLoR ~$3T (범위 2.8~3.2T)',data:res.map(()=>3000),borderColor:'#f85149',borderWidth:1,borderDash:[5,4],pointRadius:0}
     ]);
 
     // 테이블: 일간 TGA 기준 (주말·공휴일 제외 영업일)
@@ -2065,7 +2066,7 @@ const TIPS={
 'walcl':['WALCL — Fed 총자산','FRED 주간','연준이 보유한 국채·MBS·대출 등 모든 자산의 합계. QE·준비금 관리 매입 시 증가, QT 시 만기도래분 미재투자로 감소.','QT는 2025-12-01 종료. WALCL 감소 = NL 직접 감소, 증가 = NL 우호. 증감 방향 전환이 시장 유동성 기대를 바꾼다.'],
 'tga':['TGA — 재무부 당좌계좌','FRED 일간','재무부가 Fed에 보유한 운영계좌. 세수 유입·국채 발행 시 증가(NL↓), 재정 지출 시 감소(NL↑). 부채한도 협상과 직결.','TGA 고갈 → NL 인위 상승(착시). 해소 후 TGA 재충전 → NL 급감 위험. 4월·9월 세금 납부 시즌 전후 급등락 주의.'],
 'rrp':['RRP — 역레포 잔액','FRED 일간','MMF가 Fed에 단기 예치하는 자금. 잔액 증가 = 시중 자금이 Fed로 흡수. T-Bill 금리 > RRP 금리 시 잔액 감소 → NL 증가.','RRP 잔액 $0 접근 = 유동성 추가 공급 여력 소진 신호. 잔액 재증가 = MMF가 Fed 선호 → 시장 유동성 축소.'],
-'wresbal':['WRESBAL — 은행 지급준비금','FRED 주간','시중은행이 Fed에 예치한 준비금. 최저 적정 준비금(LCLoR) ~$3T 이하 시 repo 금리 급등 위험. 2019년 9월 repo 대란 사례.','준비금 감소 추세 + repo 스프레드 확대 = QT 한계 도달 신호. Fed QT 속도 조절·중단 검토 기준선.'],
+'wresbal':['WRESBAL — 은행 지급준비금','FRED 주간','시중은행이 Fed에 예치한 준비금. 최저 적정 준비금(LCLoR) ~$3T(범위 $2.8~3.2T의 가운데) 이하 시 repo 금리 급등 위험. 2019년 9월 repo 대란 사례.','준비금 감소 추세 + repo 스프레드 확대 = QT 한계 도달 신호. Fed QT 속도 조절·중단 검토 기준선.'],
 'sofr':['SOFR — 담보부 익일물 금리','FRED 일간','국채 담보 overnight repo 거래 가중 중앙값. LIBOR 공식 대체(2023). 파생상품·대출 기준금리로 광범위 사용.','SOFR < IORB 크게 하락 = 담보 수요 약화 → 유동성 완화. SOFR 급등 = repo 시장 경색 → 단기 자금 압박.'],
 'iorb':['IORB — 준비금 이자율','FRED','Fed가 은행 준비금에 지급하는 이자율. 사실상 Fed Funds Rate 하단. IORB 이하로 금리 하락 시 은행이 준비금 공급 확대.','IORB = 단기금리 바닥. SOFR < IORB 시 Fed 정책 의도 이탈. 금리 인하 시 IORB도 동일 폭 하향 조정.'],
 'tbill':['T-Bill 3M — 3개월 국채','FRED 일간','만기 3개월 미국 국채 수익률(DTB3). RRP 금리보다 높을 때 MMF 자금이 T-Bill로 이동 → RRP 잔액 감소 → NL 증가.','T-Bill > RRP = MMF→시장 자금 이동 → 유동성 공급. T-Bill < RRP = MMF가 Fed 선호 → 시장 유동성 축소.'],
