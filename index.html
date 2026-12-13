@@ -270,6 +270,8 @@ tr:hover td{background:var(--surf2)}
 #srf-light.green{background:#3fb950;box-shadow:0 0 12px rgba(63,185,80,0.4)}
 #srf-light.yellow{background:#d29922;box-shadow:0 0 12px rgba(210,153,34,0.4)}
 #srf-light.red{background:#f85149;box-shadow:0 0 12px rgba(248,81,73,0.4)}
+/* 좁은 폭: 판정 사유가 세로로 눌리지 않게 기준 설명을 아랫줄로 */
+@media(max-width:600px){#srf-signal{flex-wrap:wrap}#srf-signal>div:last-child{flex:1 1 100%;max-width:none!important;border-left:0!important;border-top:1px solid var(--brd);padding:8px 0 0!important}}
 /* shock / lclor 토글 버튼 */
 .shock-btn{font-size:11px;padding:5px 10px;border-radius:4px;border:1px solid var(--brd);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
 .shock-btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -309,7 +311,8 @@ tr:hover td{background:var(--surf2)}
       </div>
       <div class="chg-bd">
 
-        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">10건</span></div>
+        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">11건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">SRF 이용액이 1,000분의 1로 보이던 것<span class="chg-why">원천 값이 이미 10억$ 단위인데 한 번 더 1,000으로 나눠 220억$가 0.02B로 보였고, 이용액만으로는 빨강이 켜지지 않았다. 국채 담보분만 보던 것도 담보 전체 합계로 바꿨다. 1억$ 미만 시험 거래는 이용으로 보지 않는다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">준비금 기준선 표기가 게이지와 달라 보이던 것<span class="chg-why">차트는 「약 3T」, 게이지는 「2.8~3.2T」로 적혀 있었다. 차트 범례와 설명에 범위를 함께 적었다. 선의 위치와 경고 기준(3T)은 그대로다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">휴대폰에서 표의 날짜·「미공고」가 두 줄로 쪼개지던 것<span class="chg-why">좁은 화면에서 표의 여백·글자를 줄이고 칸 안 줄바꿈을 막았다. 폭이 모자란 표는 옆으로 밀어 본다. 쿠폰 규모 각주의 성명 날짜도 11/2에서 11/4로 바로잡았다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">TIC 국가별 보유 추이의 빠진 20개월·옛 값<span class="chg-why">2021-11~2022-08과 2024-11~2025-08이 비어 있는데 앞뒤가 이어져 보였고, 저장해 둔 과거 값이 재무부의 수정 전 수치였다. 재무부 전체 이력(mfhhis01)으로 다시 만들고, 겹치는 달은 매번 받는 최신 값을 쓴다.</span></span></div>
@@ -470,7 +473,7 @@ tr:hover td{background:var(--surf2)}
   <!-- ── RATES ── -->
   <div id="t-rates" style="display:none">
 
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">IR</div><div><div class="tdesc-title">단기금리 · 스프레드 — 자금시장 온도계</div><div class="tdesc-src">SOFR · IORB · DTB3 · EFFR · T10Y2Y · FRED</div></div></div><div class="tdesc-body">Fed 정책금리가 실제 시장에서 어떻게 작동하는지 확인하는 탭. SOFR-IORB 스프레드가 음수 확대 시 담보 자금 공급 과잉(유동성 완화). 10Y-2Y 장단기 역전 해소 이후 실업률 본격 상승 패턴을 역사적으로 반복. 4개 금리가 좁은 범위에서 수렴하면 정책이 의도대로 작동 중.</div><div class="tdesc-tags"><span class="tdesc-tag b">SOFR = repo 기준</span><span class="tdesc-tag g">IORB = 금리 하단</span><span class="tdesc-tag a">역전 해소 주목</span><span class="tdesc-tag r">침체 선행지표</span><span class="tdesc-tag ">MMF 자금 방향</span></div><div class="tdesc-rels"><span><span style="color:#58a6ff">→</span> SOFR 급등 = repo 경색</span><span><span style="color:#f85149">→</span> 10Y-2Y 재역전 = 침체 신호</span><span><span style="color:#d29922">→</span> T-Bill > RRP = MMF 시장 이동</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/SOFR" target="_blank">SOFR ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/IORB" target="_blank">IORB ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/DTB3" target="_blank">DTB3 ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/EFFR" target="_blank">EFFR ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank">T10Y2Y ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/RPONTSYD" target="_blank">RPONTSYD ↗</a></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">IR</div><div><div class="tdesc-title">단기금리 · 스프레드 — 자금시장 온도계</div><div class="tdesc-src">SOFR · IORB · DTB3 · EFFR · T10Y2Y · FRED</div></div></div><div class="tdesc-body">Fed 정책금리가 실제 시장에서 어떻게 작동하는지 확인하는 탭. SOFR-IORB 스프레드가 음수 확대 시 담보 자금 공급 과잉(유동성 완화). 10Y-2Y 장단기 역전 해소 이후 실업률 본격 상승 패턴을 역사적으로 반복. 4개 금리가 좁은 범위에서 수렴하면 정책이 의도대로 작동 중.</div><div class="tdesc-tags"><span class="tdesc-tag b">SOFR = repo 기준</span><span class="tdesc-tag g">IORB = 금리 하단</span><span class="tdesc-tag a">역전 해소 주목</span><span class="tdesc-tag r">침체 선행지표</span><span class="tdesc-tag ">MMF 자금 방향</span></div><div class="tdesc-rels"><span><span style="color:#58a6ff">→</span> SOFR 급등 = repo 경색</span><span><span style="color:#f85149">→</span> 10Y-2Y 재역전 = 침체 신호</span><span><span style="color:#d29922">→</span> T-Bill > RRP = MMF 시장 이동</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/SOFR" target="_blank">SOFR ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/IORB" target="_blank">IORB ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/DTB3" target="_blank">DTB3 ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/EFFR" target="_blank">EFFR ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank">T10Y2Y ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/RPONTTLD" target="_blank">RPONTTLD ↗</a></div></div>
     <div class="sec">
       <div class="stitle">단기금리 · 스프레드</div>
       <div class="cards">
@@ -508,14 +511,14 @@ tr:hover td{background:var(--surf2)}
         <div id="srf-reason" style="font-size:11px;color:var(--muted)">로딩 중...</div>
       </div>
       <div style="font-size:10px;color:var(--muted);line-height:1.5;max-width:240px;border-left:1px solid var(--brd);padding-left:10px">
-        GREEN: SRF=0 + 스프레드≤-3bp · 여유<br>
-        YELLOW: 잔액 발생 또는 스프레드&gt;-3bp · 주의<br>
+        GREEN: SRF&lt;$0.1B + 스프레드≤-3bp · 여유<br>
+        YELLOW: SRF≥$0.1B 또는 스프레드&gt;-3bp · 주의<br>
         RED: SRF&gt;$10B 또는 스프레드&gt;+5bp · 경고
       </div>
     </div>
     <!-- 카드 -->
     <div class="cards">
-      <div class="card"><div class="cl">SRF 일간 <button class="ib" onclick="tip('srf-daily',this)">i</button></div><div class="cv" id="c-srf-daily">—</div><div class="cs" id="s-srf-daily">RPONTSYD · $B</div></div>
+      <div class="card"><div class="cl">SRF 일간 <button class="ib" onclick="tip('srf-daily',this)">i</button></div><div class="cv" id="c-srf-daily">—</div><div class="cs" id="s-srf-daily">RPONTTLD · $B</div></div>
       <div class="card"><div class="cl">SRF 7일 누적</div><div class="cv" id="c-srf-7d">—</div><div class="cs" id="s-srf-7d">$B</div></div>
       <div class="card"><div class="cl">SOFR − IORB <button class="ib" onclick="tip('sofr-iorb-bp',this)">i</button></div><div class="cv" id="c-sofr-iorb-bp">—</div><div class="cs" id="s-sofr-iorb-bp">bp · 음수=건강</div></div>
       <div class="card"><div class="cl">SOFR99 갭</div><div class="cv" id="c-sofr99-gap">—</div><div class="cs" id="s-sofr99-gap">bp · 꼬리압력</div></div>
@@ -2088,11 +2091,11 @@ const TIPS={
 'qra-bond':['Bonds 발행 (20~30Y)','fiscaldata','20·30년 장기채. 보험·연기금·해외 중앙은행이 주 매수자. 발행 증가 시 장기금리 상방 압력.','30Y 금리 6% 접근 시 시장 흡수 한계 우려. 수급 불균형 → 장기금리 변동성 확대 → 밸류에이션 압박.'],
 'qra-total':['총 국채 발행','fiscaldata','T-Bill+Notes+Bonds 합계. 재정적자 + 만기 차환 수요 반영. 연간 $20T 이상 규모.','총 발행 증가 = 시장 자금 흡수 → 민간 투자 구축. 발행 구성(T-Bill vs 쿠폰채)의 NL 영향 차이 중요.'],
 'tic':['TIC — 국가별 미국채 보유','미 재무부 월간','Treasury International Capital. 외국 정부·기관 미국채 보유 현황. 약 6주 후행 발표.','일본·중국 보유 감소 = 달러 약세 + 미국채 금리 상승 압력. 지정학 위기 시 보유국 매도(무기화) 우려.'],
-'srf-daily':['SRF 일간 이용액','FRED RPONTSYD','Fed Standing Repo Facility 일일 이용액($B). 딜러가 재무부 증권을 담보로 Fed에서 레포 금리 상한가로 오버나잇 자금 조달. 2021.7 상설화.','$0 = 정상 / $0 초과 = 시장 레포 금리가 SRF 상한(통상 IORB+2~5bp)을 건드렸다는 증거. $10B 초과 시 2019.9 재현 경고.'],
+'srf-daily':['SRF 일간 이용액','FRED RPONTTLD','Fed Standing Repo Facility 일일 이용액($B, 오전·오후 합계). 딜러가 국채·기관채·MBS를 담보로 Fed에서 레포 금리 상한가로 오버나잇 자금 조달. 2021.7 상설화.','$0.1B 미만 = 정상(시험 거래 수준) / 그 이상 = 시장 레포 금리가 SRF 상한(통상 IORB+2~5bp)을 건드렸다는 증거. $10B 초과 시 2019.9 재현 경고.'],
 'srf-7d':['SRF 7일 누적','계산값','최근 7영업일 SRF 이용 총액. 일회성 vs 구조적 압박 구분 용도.','단일일 $5B는 세금·경매일 영향일 수 있으나 7일 누적 $20B↑은 지속적 담보 희소성 신호.'],
 'sofr-iorb-bp':['SOFR − IORB 스프레드','FRED 계산','(SOFR - IORB) × 100 bp. IORB는 은행 예치금 하한, SOFR은 실거래 담보 금리.','정상 상태 = SOFR < IORB (담보 이점). 음수 -3~-5bp 건강 / 0 근접 경계 / 양수 레포 경직. 2019.9 직전 8월부터 +2~5bp 부풀림 패턴 주의.'],
 'sofr99-gap':['SOFR 99퍼센타일 갭','FRED SOFR99','SOFR 99퍼센타일 - 중앙값 (bp). SOFR 분포의 꼬리 압력 측정.','평균이 잠잠해도 상위 1% 거래 금리가 튀면 특정 딜러 대상 자금 경색. 5bp 이하 정상 / 10bp↑ 특정 참여자 제약 / 20bp↑ 시스템 위기 전조.'],
-'srf-signal':['SRF 신호등','종합 판정','SRF 이용액 + SOFR-IORB 스프레드 종합 판정. 상단 신호 판독 요약의 단기금리 칸과 같은 임계값을 쓴다.','GREEN: SRF=0 + 스프레드≤-3bp (여유). YELLOW: 잔액 발생 또는 스프레드>-3bp (주의) — 0bp 근처는 이미 노랑이다. RED: SRF>$10B 또는 스프레드>+5bp (2019.9 재현 경고).'],
+'srf-signal':['SRF 신호등','종합 판정','SRF 이용액 + SOFR-IORB 스프레드 종합 판정. 상단 신호 판독 요약의 단기금리 칸과 같은 임계값을 쓴다.','GREEN: SRF<$0.1B + 스프레드≤-3bp (여유). YELLOW: SRF≥$0.1B 또는 스프레드>-3bp (주의) — 0bp 근처는 이미 노랑이다. RED: SRF>$10B 또는 스프레드>+5bp (2019.9 재현 경고).'],
 'srf-shock':['과거 repo 쇼크 비교','FRED 과거 데이터','쇼크일 day 0 기준 ±30일 SOFR-IORB 오버레이. 세 사건 모두 쇼크 전 스프레드 점진 상승 공통.','2019-09-17: 법인세+경매 정산 중복, +282bp 스파이크 → SRF 상설화 계기. 2020-03-15: COVID dash for cash, +60bp. 2023-03-13: SVB, +24bp (SRF 첫 실전, 제한적).'],
 'lclor-gauge':['LCLoR 근접도 게이지','계산값','준비금이 Lowest Comfortable Level of Reserves에 얼마나 근접했는지 0~100% 측정. Abundant<40 / Ample<70 / Approaching<85 / Scarce.','Scarce 접근 시 SRF 이용·SOFR 스파이크 발생 → Fed QT 종료 트리거. 2024.6 Fed가 70% 근처에서 QT taper 50% 감속 전례.'],
 'lclor-calc':['근접도 계산식','수식','Fed·GDP 기준: reserves ≥ upper×1.3 → 0% / reserves=upper → 40% / reserves=lower → 85% / reserves ≤ lower×0.9 → 100%. 구간별 선형 보간. 은행자산 대비 기준: 비율(%)을 그대로 표시하고, 바늘 색 경계를 11·10·9% 선에 맞춘다(13% 이상 왼쪽 끝, 8% 이하 오른쪽 끝).','Fed 기준: lower=$2,800B, upper=$3,200B (파월 커뮤니케이션). GDP 기준: lower=GDP×8%, upper=lower×1.15 (NY Fed Afonso et al. 프레임). 은행자산 대비: (수요일 준비금+국내 역레포)÷상업은행 총자산.'],
@@ -2397,16 +2400,18 @@ function renderCal(){
 
 /* ═══════════════════════ SRF ═══════════════════════ */
 let _srfData=null, srfSpreadChartObj=null, srfUtilChartObj=null;
+const SRF_USE_B=0.1;   // $B — 이보다 작은 금액(시험 거래 수준, 거의 매일 있음)은 '이용'으로 보지 않는다
 async function loadRatesSRF(){
   if(_srfData)return;
   try{
     const [srf,sofr,iorb,sofr99] = await Promise.all([
-      fredSafe('RPONTSYD',90), fredSafe('SOFR',90), fredSafe('IORB',90), fredSafe('SOFR99',90)
+      fredSafe('RPONTTLD',90), fredSafe('SOFR',90), fredSafe('IORB',90), fredSafe('SOFR99',90)
     ]);
     const iorbMap=Object.fromEntries(iorb.map(x=>[x.date,x.v]));
     const spread=sofr.filter(x=>iorbMap[x.date]!=null).map(x=>({date:x.date,bp:+((x.v-iorbMap[x.date])*100).toFixed(2)}));
     const srfL=srf.length?srf[srf.length-1]:null;
-    const srf_last=srfL?srfL.v/1000:null;
+    // ⚠️ RPONTTLD는 이미 '십억$' 단위다(나누지 않는다). 담보 전체 합계 — 국채분(RPONTSYD)만 보면 크게 작다.
+    const srf_last=srfL?srfL.v:null;
     // ⚠️ 카드도 위 spread 차트와 같은 규칙 — 인덱스가 아니라 두 계열이 함께 있는 마지막 날짜.
     //    IORB는 당일, SOFR은 T+1이라 최신 행의 날짜가 다르다. 인덱스로 빼면 FOMC가 IORB를
     //    바꾸는 날 하루 동안 가짜 25bp가 잡히고, 그 값이 아래 신호등 임계값을 그대로 굴린다.
@@ -2416,7 +2421,7 @@ async function loadRatesSRF(){
     const g99Row=[...sofr].reverse().find(x=>s99Map[x.date]!=null)||null;
     const s99_gap=g99Row?+((s99Map[g99Row.date]-g99Row.v)*100).toFixed(1):null;
     const srf7w=srf.slice(-7);
-    const srf7=srf7w.length?srf7w.reduce((a,x)=>a+x.v,0)/1000:null;
+    const srf7=srf7w.length?srf7w.reduce((a,x)=>a+x.v,0):null;
     // 하나라도 못 받았으면 담아두지 않는다 — 탭을 다시 누르면 재시도한다.
     if(srf.length&&spread.length&&sofr99.length)_srfData={srf,spread};
     // 신호등 — 못 받은 값을 0으로 읽으면 '정상'이 된다. 경고는 한쪽만으로도 확정되지만,
@@ -2424,7 +2429,7 @@ async function loadRatesSRF(){
     let lv='',reason='SRF 또는 SOFR−IORB 조회 실패 — 탭을 다시 눌러 주세요';
     if((srf_last!=null&&srf_last>10)||(si_bp!=null&&si_bp>5)){lv='red';reason='SRF 대규모 이용 또는 SOFR-IORB +5bp 초과 — 경고';}
     else if(srf_last!=null&&si_bp!=null){
-      if(srf_last>0||si_bp>-3){lv='yellow';reason='SRF 잔액 발생 또는 스프레드 축소 — 주의';}
+      if(srf_last>=SRF_USE_B||si_bp>-3){lv='yellow';reason='SRF 이용 발생 또는 스프레드 축소 — 주의';}
       else{lv='green';reason='SRF 미이용, 스프레드 여유 — 정상';}
     }
     const light=document.getElementById('srf-light');
@@ -2434,7 +2439,7 @@ async function loadRatesSRF(){
     // 카드
     const md=d=>d?d.slice(5):'';
     const bp=v=>v==null?null:(v>0?'+':'')+v+'bp';
-    rateCard('srf-daily',srf_last==null?null:srf_last.toFixed(2)+'B',srfL?'RPONTSYD · $B · '+md(srfL.date)+' 기준':'');
+    rateCard('srf-daily',srf_last==null?null:srf_last.toFixed(2)+'B',srfL?'RPONTTLD · 담보 전체 $B · '+md(srfL.date)+' 기준':'');
     rateCard('srf-7d',srf7==null?null:srf7.toFixed(2)+'B',srf7w.length?'$B · '+md(srf7w[0].date)+'~'+md(srf7w[srf7w.length-1].date):'');
     rateCard('sofr-iorb-bp',bp(si_bp),siRow?'bp · 음수=건강 · '+md(siRow.date)+' 기준':'');
     rateCard('sofr99-gap',bp(s99_gap),g99Row?'bp · 꼬리압력 · '+md(g99Row.date)+' 기준':'');
@@ -2449,7 +2454,7 @@ async function loadRatesSRF(){
     if(!srf.length)dropChart('srfUtilChart');
     else if(uctx){
       if(srfUtilChartObj)srfUtilChartObj.destroy();
-      srfUtilChartObj=mk('srfUtilChart','bar',srf.map(x=>x.date.slice(5)),[{label:'SRF($M)',data:srf.map(x=>x.v),backgroundColor:srf.map(x=>x.v>10000?'#f85149':x.v>0?'#d29922':'#3fb950')}]);
+      srfUtilChartObj=mk('srfUtilChart','bar',srf.map(x=>x.date.slice(5)),[{label:'SRF($B)',data:srf.map(x=>x.v),backgroundColor:srf.map(x=>x.v>10?'#f85149':x.v>=SRF_USE_B?'#d29922':'#3fb950')}]);
     }
   }catch(e){console.error('SRF load fail:',e);}
 }

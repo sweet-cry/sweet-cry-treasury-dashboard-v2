@@ -18,7 +18,7 @@ function getCacheMaxAge(series) {
   }
 
   // 일간 지표 (SOFR, IORB, SP500, RRPONTSYD 등)
-  const daily = ['SOFR','IORB','DTB3','EFFR','T10Y2Y','SP500','RRPONTSYD','RPONTSYD','SOFR99','TGCR','SOFRVOL','DFEDTARL','RRPONTSYAWARD'];
+  const daily = ['SOFR','IORB','DTB3','EFFR','T10Y2Y','SP500','RRPONTSYD','RPONTSYD','RPONTTLD','SOFR99','TGCR','SOFRVOL','DFEDTARL','RRPONTSYAWARD'];
   if (daily.includes(series)) {
     // 17:00~20:00 ET (FRED 일간 업데이트 직후): 5분
     if (hourET >= 17 && hourET < 20) return 300;
@@ -34,7 +34,7 @@ function getCacheMaxAge(series) {
 // index.html 이나 stock-agent(fixed_income.py · /api/diag/fred)가 새 계열을 쓰면 여기에 추가할 것.
 const ALLOWED_SERIES = new Set([
   // index.html
-  'DFEDTARL','DTB3','EFFR','GDP','IORB','M2SL','RPONTSYD','RRPONTSYAWARD','RRPONTSYD',
+  'DFEDTARL','DTB3','EFFR','GDP','IORB','M2SL','RPONTSYD','RPONTTLD','RRPONTSYAWARD','RRPONTSYD',
   'SOFR','SOFR99','SOFRVOL','SP500','T10Y2Y','TLAACBW027SBOG','TREAST','WALCL','WDTGAL',
   'WLCFLPCL','WLRRAOL','WRBWFRBL','WRESBAL','WSHOMCB',
   // stock-agent (WTREGEN 은 옛 배포본의 유동성 신호등이 부를 수 있다)
