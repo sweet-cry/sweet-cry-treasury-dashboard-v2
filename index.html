@@ -307,7 +307,8 @@ tr:hover td{background:var(--surf2)}
       </div>
       <div class="chg-bd">
 
-        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">7건</span></div>
+        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">8건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">TIC 국가별 보유 추이의 빠진 20개월·옛 값<span class="chg-why">2021-11~2022-08과 2024-11~2025-08이 비어 있는데 앞뒤가 이어져 보였고, 저장해 둔 과거 값이 재무부의 수정 전 수치였다. 재무부 전체 이력(mfhhis01)으로 다시 만들고, 겹치는 달은 매번 받는 최신 값을 쓴다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">H.4.1·통화·TIC 화면이 조회 실패를 드러내지 않던 것<span class="chg-why">카드와 게이지에 앞 값이 남았고, 재무부 TIC 조회가 실패하면 2024년 10월 자료가 현재 보유액처럼 보였다. 이제 「조회 실패」로 적고, TIC는 과거 추이만 남긴다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">발행 진행도의 전분기 평균이 낮게 잡히던 것<span class="chg-why">가장 오래된 분기가 중간 날짜부터만 들어와 차트와 평균에 덜 찬 채 섞였다. 분기 첫날부터 받고, 평균에는 지난 분기만 넣는다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">금리 조회에 실패해도 정상처럼 보이던 것<span class="chg-why">금리 카드에 앞서 불러온 값이 남았고, SRF 조회가 실패하면 0.00B·정상으로 판정했다. 이제 「조회 실패」로 적고 신호등은 판정을 보류한다.</span></span></div>
@@ -1870,7 +1871,7 @@ async function loadTIC(){
   try{
     const r=await fetch('/api/tic');const raw=await r.json();
     if(!r.ok||raw.error)throw new Error('/api/tic HTTP '+r.status);
-    // 재무부 조회가 실패하면 서버는 내장 이력(2024-10까지)만 보낸다 — 지난 값을 '현재'로 보여주지 않는다
+    // 재무부 조회가 실패하면 서버는 내장 이력만 보낸다 — 지난 값을 '현재'로 보여주지 않는다
     const live=r.headers.get('x-tic-live')!=='0';
     const NM={'Japan':'일본','China, Mainland':'중국','United Kingdom':'영국','Belgium':'벨기에','Canada':'캐나다','Luxembourg':'룩셈부르크','Cayman Islands':'케이맨제도','France':'프랑스','Ireland':'아일랜드','Taiwan':'대만','Switzerland':'스위스','Singapore':'싱가포르','Hong Kong':'홍콩','Brazil':'브라질','India':'인도','Norway':'노르웨이','Saudi Arabia':'사우디','Korea, South':'한국','United Arab Emirates':'아랍에미리트','Israel':'이스라엘'};
     const SKIP_SET=new Set(['Country','All Other','Grand Total','Of Which: Foreign Official','Of Which: Foreign Official Treasury Bills','Of Which: Foreign Official T-Bonds & Notes','For. Official','T-Bonds & Notes','T-Bills','Treasury Bills']);

@@ -50,10 +50,11 @@ export default async function handler(req, res) {
     const r1 = await fetch(BASE + "slt_table5.txt", { headers: H, signal: AbortSignal.timeout(15000) })
       .then(r => r.ok ? r.text() : null).catch(() => null);
     const curr = r1 ? parseTabWide(r1) : {};
-    const result = mergeData(HIST, curr);
+    // 같은 달은 방금 받은 값이 우선한다(재무부가 과거 값을 고친다). 내장 이력은 현행 표에 없는 옛 달만 채운다.
+    const result = mergeData(curr, HIST);
 
     res.setHeader("Access-Control-Allow-Origin", "*");
-    // 재무부를 못 읽으면 내장 이력(2024-10까지)만 나간다 — 화면이 현재 값으로 오해하지 않게 알리고, 캐시하지 않는다
+    // 재무부를 못 읽으면 내장 이력(2025-12까지, scripts/generate_tic_hist.py로 생성)만 나간다 — 화면이 현재 값으로 오해하지 않게 알리고, 캐시하지 않는다
     const live = Object.keys(curr).length > 0;
     res.setHeader("X-Tic-Live", live ? "1" : "0");
     res.setHeader("Cache-Control", live ? "s-maxage=3600" : "no-store");

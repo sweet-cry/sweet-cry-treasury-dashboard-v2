@@ -1,214 +1,82 @@
 """
-Wayback Machine에서 Treasury TIC 역사적 데이터를 수집해 api/tic_hist.json 생성.
+재무부 TIC 「Major Foreign Holders」 전체 이력으로 내장 이력(api/tic_hist_data.js · api/tic_hist.json)을 만든다.
 
-소스:
-  - ticdata.treasury.gov/Publish/mfh.txt       (고정폭, 2015~2023)
-  - slt_table5.txt (탭 wide, 2023~2025 아카이브)
+원천: https://ticdata.treasury.gov/Publish/mfhhis01.txt
+  탭 구분, 연도별 블록. 블록마다 [월 줄] [Country + 연도 줄] [----] [나라별 값].
+  재무부가 과거 값을 고치면 이 파일에 반영되므로, 이어 붙이지 말고 통째로 다시 만든다.
+
+실행: python scripts/generate_tic_hist.py
 """
 
-import requests, json, re, time, sys
+import collections
+import csv
+import json
+import re
+import sys
+import urllib.request
 from pathlib import Path
 
-MONTH_NUM = {
-    'Jan':'01','Feb':'02','Mar':'03','Apr':'04','May':'05','Jun':'06',
-    'Jul':'07','Aug':'08','Sep':'09','Oct':'10','Nov':'11','Dec':'12'
-}
-SKIP = {
-    'Country','All Other','Grand Total',
-    'Of Which: Foreign Official',
-    'Of Which: Foreign Official Treasury Bills',
-    'Of Which: Foreign Official T-Bonds & Notes',
-    # 구버전 아카이브 파일의 약식 레이블
-    'For. Official', 'T-Bills', 'T-Bonds & Notes',
-    'All Other Countries', 'Grand Total 2/',
-}
+URL = 'https://ticdata.treasury.gov/Publish/mfhhis01.txt'
+START = '2015-10'   # 추이 차트의 시작 달
+MONTHS = {m: i for i, m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(), 1)}
+# 집계 행은 나라가 아니다
+AGGREGATE = re.compile(r'total|of which|for\. official|all other|t-bill|t-bond|treasury bills', re.I)
 
-def _should_skip(name):
-    if name in SKIP:
-        return True
-    # 집계행 패턴: "Grand Total", "Total", "Of Which" 포함 시 제외
-    low = name.lower()
-    return ('total' in low or 'of which' in low or 'for. official' in low
-            or name.startswith('  '))  # 들여쓰기된 행
 
-# ── 파서: 고정폭 format (mfh.txt) ──────────────────────────────────
-def parse_fixed_width(text):
-    lines = text.replace('\r', '').split('\n')
-    months = years = None
-    result = {}
-    for line in lines:
-        trimmed = line.strip()
-        if not trimmed:
+def parse(text):
+    rows = [next(csv.reader([line], delimiter='\t'), []) for line in text.replace('\r', '').split('\n')]
+    data = collections.defaultdict(dict)
+    for i, row in enumerate(rows):
+        if not row or row[0].strip() != 'Country':
             continue
-        if not months and re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b', trimmed) \
-                and not re.search(r'\d', trimmed):
-            months = [m for m in trimmed.split() if m in MONTH_NUM]
-            continue
-        if months and not years and trimmed.startswith('Country'):
-            years = re.findall(r'\b\d{4}\b', trimmed[7:])
-            continue
-        if re.match(r'^[-\s]+$', trimmed):
-            continue
-        if months and years:
-            country = line[:32].strip()
-            if not country or _should_skip(country):
+        cols = [(k, f'{int(y):04d}-{MONTHS[mo]:02d}')
+                for k, (mo, y) in enumerate(zip(rows[i - 1][1:], row[1:]), 1)
+                if mo in MONTHS and y.strip().isdigit()]
+        for line in rows[i + 2:]:
+            if line and line[0].strip() == 'Country':
+                break
+            name = line[0].strip() if line else ''
+            if not name or AGGREGATE.search(name):
                 continue
-            val_str = line[32:].strip()
-            if not val_str:
-                continue
-            try:
-                vals = [float(v) for v in val_str.split()]
-            except:
-                continue
-            series = []
-            for i in range(min(len(months), len(years), len(vals))):
-                v = vals[i]
-                if v != v or v <= 0:  # NaN or zero
+            for k, ym in cols:
+                if k >= len(line) or ym < START:
                     continue
-                d = f"{years[i]}-{MONTH_NUM[months[i]]}"
-                series.append({'date': d, 'value': v})
-            if series:
-                series.sort(key=lambda x: x['date'])
-                _merge_into(result, country, series)
-    return result
-
-# ── 파서: 탭 wide format (slt_table5.txt) ──────────────────────────
-def parse_tab_wide(text):
-    lines = [l for l in text.split('\n') if l.strip()]
-    dates = None
-    result = {}
-    for line in lines:
-        cols = line.split('\t')
-        if len(cols) < 2:
-            continue
-        first = cols[0].strip()
-        if first == 'Country':
-            dates = [d.strip() for d in cols[1:] if d.strip()]
-            continue
-        if not first or first in SKIP:
-            continue
-        if dates:
-            vals = []
-            for v in cols[1:]:
                 try:
-                    vals.append(float(v.replace(',', '')))
-                except:
-                    vals.append(float('nan'))
-            series = []
-            for i, d in enumerate(dates):
-                if i >= len(vals): break
-                v = vals[i]
-                if v != v or v <= 0:
+                    value = float(line[k].replace(',', ''))
+                except ValueError:
                     continue
-                series.append({'date': d, 'value': v})
-            if series:
-                series.sort(key=lambda x: x['date'])
-                _merge_into(result, first, series)
-    return result
+                if value > 0:
+                    data[name].setdefault(ym, value)
+    return {c: [{'date': d, 'value': v} for d, v in sorted(s.items())] for c, s in data.items() if s}
 
-# ── 보조 ───────────────────────────────────────────────────────────
-def _merge_into(result, country, series):
-    if country not in result:
-        result[country] = list(series)
-    else:
-        existing = {s['date'] for s in result[country]}
-        result[country].extend(s for s in series if s['date'] not in existing)
-        result[country].sort(key=lambda x: x['date'])
 
-def merge_all(a, b):
-    out = {k: list(v) for k, v in a.items()}
-    for country, series in b.items():
-        _merge_into(out, country, series)
-    return out
+def check(data):
+    """빠진 달이 있거나 주요국이 없으면 저장하지 않는다."""
+    months = sorted({x['date'] for s in data.values() for x in s})
+    y, m = map(int, months[0].split('-'))
+    expected = []
+    while f'{y:04d}-{m:02d}' <= months[-1]:
+        expected.append(f'{y:04d}-{m:02d}')
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    if months[0] != START or months != expected:
+        sys.exit(f'달이 비어 있다: {sorted(set(expected) - set(months))}')
+    for country in ('Japan', 'China, Mainland', 'United Kingdom'):
+        if len(data.get(country, [])) != len(months):
+            sys.exit(f'{country} 값이 빠진 달이 있다')
+    return months
 
-def date_range(data):
-    all_dates = [s['date'] for slist in data.values() for s in slist]
-    return (min(all_dates), max(all_dates)) if all_dates else ('?','?')
 
-# ── CDX API로 스냅샷 목록 수집 ────────────────────────────────────
-def get_snapshots(url_pattern, from_year, to_year):
-    cdx = (f"http://web.archive.org/cdx/search/cdx"
-           f"?url={url_pattern}&output=json&fl=timestamp,statuscode"
-           f"&from={from_year}0101&to={to_year}1231"
-           f"&filter=statuscode:200&limit=500")
-    r = requests.get(cdx, timeout=30)
-    snaps = r.json()
-    # 연도별 최초 스냅샷 1개 선택
-    year_map = {}
-    for row in snaps[1:]:
-        ts, _ = row
-        y = ts[:4]
-        if y not in year_map:
-            year_map[y] = ts
-    return year_map
-
-def fetch_snapshot(ts, original_url, parser):
-    wayback = f"https://web.archive.org/web/{ts}/{original_url}"
-    r = requests.get(wayback, timeout=30)
-    r.raise_for_status()
-    return parser(r.text)
-
-# ── 메인 ──────────────────────────────────────────────────────────
 def main():
-    all_data = {}
+    req = urllib.request.Request(URL, headers={'User-Agent': 'tic-history/1.0'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = parse(r.read().decode('utf-8', 'replace'))
+    months = check(data)
+    api = Path(__file__).resolve().parent.parent / 'api'
+    body = json.dumps(data, separators=(',', ':'))
+    (api / 'tic_hist.json').write_text(body, encoding='utf-8', newline='')
+    (api / 'tic_hist_data.js').write_text(f'export default {body};\n', encoding='utf-8', newline='')
+    print(f'{len(data)}개국 · {months[0]} ~ {months[-1]} ({len(months)}개월) · {len(body):,}바이트')
 
-    # 1) Publish/mfh.txt 아카이브 (고정폭, 2015-2023)
-    print("=== [1/2] Publish/mfh.txt (고정폭) 스냅샷 수집 ===")
-    snaps_mfh = get_snapshots(
-        "ticdata.treasury.gov/Publish/mfh.txt", 2015, 2023
-    )
-    print(f"연도 스냅샷: {sorted(snaps_mfh.keys())}")
-
-    for year in sorted(snaps_mfh.keys()):
-        ts = snaps_mfh[year]
-        print(f"  {year} ({ts}) 수집 중...", end=' ', flush=True)
-        try:
-            parsed = fetch_snapshot(
-                ts,
-                "https://ticdata.treasury.gov/Publish/mfh.txt",
-                parse_fixed_width
-            )
-            all_data = merge_all(all_data, parsed)
-            dr = date_range(parsed)
-            print(f"OK  {dr[0]} ~ {dr[1]}  ({len(parsed)} 국가)")
-        except Exception as e:
-            print(f"ERR {e}")
-        time.sleep(1.5)
-
-    # 2) slt_table5.txt 아카이브 (탭 wide, 2023-2025)
-    print("\n=== [2/2] slt_table5.txt (탭 wide) 스냅샷 수집 ===")
-    new_url = "ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt"
-    snaps_slt = get_snapshots(new_url, 2023, 2025)
-    print(f"연도 스냅샷: {sorted(snaps_slt.keys())}")
-
-    for year in sorted(snaps_slt.keys()):
-        ts = snaps_slt[year]
-        print(f"  {year} ({ts}) 수집 중...", end=' ', flush=True)
-        try:
-            parsed = fetch_snapshot(
-                ts,
-                f"https://{new_url}",
-                parse_tab_wide
-            )
-            all_data = merge_all(all_data, parsed)
-            dr = date_range(parsed)
-            print(f"OK  {dr[0]} ~ {dr[1]}  ({len(parsed)} 국가)")
-        except Exception as e:
-            print(f"ERR {e}")
-        time.sleep(1.5)
-
-    # ── 결과 저장 ──────────────────────────────────────────────────
-    print(f"\n최종 데이터: {len(all_data)} 국가")
-    dr = date_range(all_data)
-    print(f"전체 기간: {dr[0]} ~ {dr[1]}")
-    for c in ['Japan', 'China, Mainland', 'United Kingdom']:
-        if c in all_data:
-            s = all_data[c]
-            print(f"  {c}: {s[0]['date']} ~ {s[-1]['date']} ({len(s)}개월)")
-
-    out_path = Path(__file__).parent.parent / "api" / "tic_hist.json"
-    out_path.write_text(json.dumps(all_data, separators=(',', ':')), encoding='utf-8')
-    print(f"\n저장 완료: {out_path}  ({out_path.stat().st_size:,} bytes)")
 
 if __name__ == '__main__':
     main()
