@@ -94,6 +94,8 @@ tr:hover td{background:var(--surf2)}
 .loading{color:var(--muted);font-size:13px;padding:24px;text-align:center}
 .qt th,.qt td{padding:6px 8px;white-space:nowrap;font-size:12px}
 @media(max-width:600px){.qt th,.qt td{padding:5px 6px;font-size:11px}}
+/* 좁은 폭: 날짜·「미공고」가 두 줄로 쪼개지지 않게 — 그래도 넘치면 .tw 안에서 가로 스크롤 */
+@media(max-width:600px){.tw table{font-size:11px}.tw th,.tw td{padding-left:4px;padding-right:4px}.tw th:first-child,.tw td:first-child{padding-left:8px}.tw td{white-space:nowrap}}
 
 /* badge */
 .badge{font-size:9px;padding:2px 6px;border-radius:4px;font-weight:500}
@@ -307,7 +309,8 @@ tr:hover td{background:var(--surf2)}
       </div>
       <div class="chg-bd">
 
-        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">8건</span></div>
+        <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">9건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">휴대폰에서 표의 날짜·「미공고」가 두 줄로 쪼개지던 것<span class="chg-why">좁은 화면에서 표의 여백·글자를 줄이고 칸 안 줄바꿈을 막았다. 폭이 모자란 표는 옆으로 밀어 본다. 쿠폰 규모 각주의 성명 날짜도 11/2에서 11/4로 바로잡았다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">TIC 국가별 보유 추이의 빠진 20개월·옛 값<span class="chg-why">2021-11~2022-08과 2024-11~2025-08이 비어 있는데 앞뒤가 이어져 보였고, 저장해 둔 과거 값이 재무부의 수정 전 수치였다. 재무부 전체 이력(mfhhis01)으로 다시 만들고, 겹치는 달은 매번 받는 최신 값을 쓴다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">H.4.1·통화·TIC 화면이 조회 실패를 드러내지 않던 것<span class="chg-why">카드와 게이지에 앞 값이 남았고, 재무부 TIC 조회가 실패하면 2024년 10월 자료가 현재 보유액처럼 보였다. 이제 「조회 실패」로 적고, TIC는 과거 추이만 남긴다.</span></span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">발행 진행도의 전분기 평균이 낮게 잡히던 것<span class="chg-why">가장 오래된 분기가 중간 날짜부터만 들어와 차트와 평균에 덜 찬 채 섞였다. 분기 첫날부터 받고, 평균에는 지난 분기만 넣는다.</span></span></div>
@@ -885,7 +888,7 @@ tr:hover td{background:var(--surf2)}
             <tr><td rowspan="1" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">27 Q2</td><td style="text-align:left;background:rgba(139,148,158,.10)">2027-04</td><td style="background:rgba(139,148,158,.10)">69</td><td style="background:rgba(139,148,158,.10)">58</td><td style="background:rgba(139,148,158,.10)">70</td><td style="background:rgba(139,148,158,.10)">44</td><td style="background:rgba(139,148,158,.10)">39</td><td style="background:rgba(139,148,158,.10);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">13</td><td style="background:rgba(139,148,158,.10)">22</td><td style="background:rgba(139,148,158,.10)">26</td><td style="background:rgba(139,148,158,.10)"></td><td style="background:rgba(139,148,158,.10)"></td><td style="background:rgba(139,148,158,.10)">30</td><td style="background:var(--surf2)"></td></tr>
         </tbody>
       </table></div>
-      <div style="font-size:10px;color:var(--muted);line-height:1.65;margin-top:6px">11/2 성명 기준 쿠폰 규모는 현행 유지(10억 달러 기준 3년 58·10년 42·30년 25 등 기존과 동일). 분기 합은 Notes·Bonds·TIPS·FRN 월별 합계(1088/1109/1089 검산 완료). 2027-04는 일부 월만 공개. 하드코딩이며 다음 리펀딩 때 갱신 필요.</div>
+      <div style="font-size:10px;color:var(--muted);line-height:1.65;margin-top:6px">11/4 성명 기준 쿠폰 규모는 현행 유지(10억 달러 기준 3년 58·10년 42·30년 25 등 기존과 동일). 분기 합은 Notes·Bonds·TIPS·FRN 월별 합계(1088/1109/1089 검산 완료). 2027-04는 일부 월만 공개. 하드코딩이며 다음 리펀딩 때 갱신 필요.</div>
     </div>
     <!-- 향후 90일 예정 경매 -->
     <div class="sec" style="margin-top:14px">
