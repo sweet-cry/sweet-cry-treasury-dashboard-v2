@@ -86,7 +86,9 @@ export default async function handler(req, res) {
     const today = new Date();
     const todayStr = today.toISOString().slice(0,10);
     const future = new Date(today.getTime() + 90*24*3600*1000).toISOString().slice(0,10);
-    const past   = new Date(today.getTime() - 600*24*3600*1000).toISOString().slice(0,10); // ~20개월
+    // 약 20개월 전이 속한 분기의 첫날부터 받는다 — 날짜 중간에서 자르면 첫 분기가 덜 찬 채 차트와 평균에 섞인다
+    const from   = new Date(today.getTime() - 600*24*3600*1000);
+    const past   = `${from.getUTCFullYear()}-${String(Math.floor(from.getUTCMonth()/3)*3+1).padStart(2,'0')}-01`;
 
     // security_type은 TIPS·FRN도 'Note'/'Bond'로 내려온다. 실제 구분은 아래 두 플래그로만 가능하며,
     // 이를 빼면 10년 TIPS 실질금리(예: 2.438%)가 명목 10년물 낙찰금리로 표시된다.
