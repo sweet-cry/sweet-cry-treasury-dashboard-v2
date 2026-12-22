@@ -34,8 +34,8 @@ export default async function handler(req, res) {
     const tgaUrl = `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?fields=record_date,account_type,open_today_bal&filter=record_date:gte:${start60},record_date:lte:${end},account_type:eq:Treasury General Account (TGA) Closing Balance&sort=-record_date&page[size]=90`;
 
     const [dtsR, tgaR] = await Promise.all([
-      fetch(dtsUrl, { headers: { "Accept": "application/json" } }),
-      fetch(tgaUrl, { headers: { "Accept": "application/json" } })
+      fetch(dtsUrl, { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(15000) }),
+      fetch(tgaUrl, { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(15000) })
     ]);
     const [dts, tga] = await Promise.all([dtsR.json(), tgaR.json()]);
 

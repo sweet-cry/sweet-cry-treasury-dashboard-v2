@@ -5,20 +5,24 @@ export const config = { runtime: 'nodejs' };
 // 일간 발표: 발표 직후 5분, 평시 2시간
 // 월간/분기: 24시간
 function getCacheMaxAge(series) {
-  const now = new Date();
-  const day = now.getUTCDay();  // 0=Sun, 4=Thu, 5=Fri
-  const hourET = (now.getUTCHours() - 4 + 24) % 24;  // ET = UTC-4 (DST 기준 근사)
+  // 요일·시각 모두 미 동부 기준. UTC-4 고정은 겨울(UTC-5)에 1시간 어긋나고, 요일은 UTC라 목요일 저녁이 금요일로 잡혔다.
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hourCycle: 'h23' })
+    .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
+  const day = p.weekday, hourET = Number(p.hour);
 
   // H.4.1 주간 지표
-  const weeklyH41 = ['WALCL','TREAST','WSHOMCB','H41RESPPALDKNWW','WLCFLL','WLCFLPCL','WRESBAL','WDTGAL'];
+  const weeklyH41 = ['WALCL','TREAST','WSHOMCB','H41RESPPALDKNWW','WLCFLL','WLCFLPCL','WRESBAL','WDTGAL','WRBWFRBL','WLRRAOL','WTREGEN'];
   if (weeklyH41.includes(series)) {
     // 목요일 16:30 ET ~ 금요일 10:00 ET: 짧은 캐시 (10분)
-    if ((day === 4 && hourET >= 16) || (day === 5 && hourET < 10)) return 600;
+    if ((day === 'Thu' && hourET >= 16) || (day === 'Fri' && hourET < 10)) return 600;
     return 21600;  // 평시 6시간
   }
 
+  // H.8 상업은행 총자산: 금요일 16:15 ET 발표
+  if (series === 'TLAACBW027SBOG') return (day === 'Fri' && hourET >= 16) ? 600 : 21600;
+
   // 일간 지표 (SOFR, IORB, SP500, RRPONTSYD 등)
-  const daily = ['SOFR','IORB','DTB3','EFFR','T10Y2Y','SP500','RRPONTSYD','RPONTSYD','RPONTTLD','SOFR99','TGCR','SOFRVOL','DFEDTARL','RRPONTSYAWARD'];
+  const daily = ['SOFR','IORB','DTB3','EFFR','T10Y2Y','SP500','RRPONTSYD','RPONTSYD','RPONTTLD','SOFR99','TGCR','SOFRVOL','DFEDTARL','RRPONTSYAWARD','DGS2','DGS10','DGS30','DFII10','T10Y3M'];
   if (daily.includes(series)) {
     // 17:00~20:00 ET (FRED 일간 업데이트 직후): 5분
     if (hourET >= 17 && hourET < 20) return 300;
@@ -61,13 +65,20 @@ export default async function handler(req, res) {
   if (freq) fredUrl += `&frequency=${freq}`;
 
   try {
-    const r = await fetch(fredUrl);
+    const r = await fetch(fredUrl, { signal: AbortSignal.timeout(12000) });
     const d = await r.json();
 
     // FRED rate limit (429) 또는 에러 코드 → 503 반환 (stale-while-revalidate로 캐시 유지)
     if (d.error_code === 429 || d.error_message?.includes('Too Many')) {
       res.setHeader('Cache-Control', 'no-store');
       return res.status(503).json({ error: 'FRED rate limit', retry_after: 60 });
+    }
+
+    // 그 밖의 오류(점검·내부 오류 등)도 200으로 내보내면 빈 응답이 최대 하루 캐시된다
+    if (!r.ok || !Array.isArray(d.observations)) {
+      console.error('fred upstream error:', series, r.status);
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(502).json({ error: 'FRED upstream error' });
     }
 
     const maxAge = getCacheMaxAge(series);
@@ -78,6 +89,7 @@ export default async function handler(req, res) {
   } catch (e) {
     // 오류 원문에는 요청 주소(키 포함)가 섞일 수 있어 내보내지 않는다
     console.error('fred proxy failed:', series, e.name);
+    res.setHeader('Cache-Control', 'no-store');
     res.status(500).json({ error: 'upstream request failed' });
   }
 }

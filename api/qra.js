@@ -28,9 +28,13 @@ function auctionRate(x, type) {
 // (2026-11-05 실측: 마지막 경매 10/22·예정표는 10/29에서 멈춤).
 // 그러면 이번 분기 합계가 덜 잡혀 '발행 지연' 오경보가 뜨고 예정 경매가 비어 보인다.
 // TreasuryDirect는 같은 날 낙찰·공고가 반영되지만 CORS가 없어 서버에서만 부를 수 있다.
-// 단 `auctioned`는 아직 만기 안 된 빌만 돌려줘(2026-11 기준 빌은 직전 6개월분 + 52주물뿐)
-// 과거 분기 집계에는 못 쓴다 → 과거는 fiscaldata, fiscaldata가 못 따라온 최근 구간만 덮어쓴다.
+// 과거는 fiscaldata, fiscaldata가 못 따라온 최근 구간만 TreasuryDirect로 덮어쓴다.
+//
+// 반드시 `announced`를 쓴다. `auctioned`는 이미 만기된 빌을 빼고 돌려줘, fiscaldata가 한 달 넘게 멈추면
+// 그 사이의 4·6주물이 통째로 사라진다 (2026-12-22 실측: 빌·CMB 11건 1,000B$ 누락 → 4분기 합계 6,737 / 실제 7,737B$).
+// `announced`는 만기와 무관하게 전부 주고, 아직 낙찰 전인 공고 행도 섞여 온다(낙찰 지표가 비어 있다).
 const TD = 'https://www.treasurydirect.gov/TA_WS/securities';
+const TD_DAYS = 200;   // fiscaldata가 이만큼 멈춰도 빈 구간이 생기지 않는다 (응답 약 1.7MB·3초)
 
 // TreasuryDirect 행 → fiscaldata 행 모양으로 변환 (아래 집계 코드를 그대로 쓰기 위함)
 function tdToFiscal(x) {
@@ -105,7 +109,7 @@ export default async function handler(req, res) {
     // 잔액 비중은 참고 값이라 실패해도 경매 응답은 그대로 보내고, 늦어지면 8초에서 끊는다.
     const [fdRes, tdAuctRes, tdUpRes, mspdRes] = await Promise.allSettled([
       getJson(url),
-      getJson(`${TD}/auctioned?format=json&days=75`),
+      getJson(`${TD}/announced?format=json&days=${TD_DAYS}`),
       getJson(`${TD}/upcoming?format=json`),
       getJson(mspdUrl, AbortSignal.timeout(8000))
     ]);
@@ -119,7 +123,7 @@ export default async function handler(req, res) {
       .filter(x => auctionRate(x, classify(x)).v != null)
       .reduce((m, x) => x.auction_date > m ? x.auction_date : m, '');
 
-    let tdOk = false, tdLast = '';
+    let tdOk = false, tdLast = '', gap = false;
     if (tdAuctRes.status === 'fulfilled' && Array.isArray(tdAuctRes.value) && tdAuctRes.value.length) {
       tdOk = true;
       const tdRows = tdAuctRes.value.map(tdToFiscal).filter(x => x.offering_amt);
@@ -127,6 +131,9 @@ export default async function handler(req, res) {
       // fiscaldata 마지막 낙찰일 '이후'만 교체: 그 구간의 fiscaldata 행(공고만 올라온 행 포함)을 버리고 TD 행으로 대체.
       // 같은 날짜 안에서 일부만 반영된 경우를 피하려 fdLast 당일도 TD 기준으로 다시 깐다.
       if (tdLast > fdLast) {
+        // TD가 시작되는 날이 fiscaldata가 끝난 날보다 늦으면 그 사이 경매가 비어 있다 → 합계를 믿지 않게 알린다
+        const tdFirst = tdRows.reduce((m, x) => x.auction_date < m ? x.auction_date : m, '9999-12-31');
+        gap = !!fdLast && tdFirst > fdLast;
         const cut = fdLast || '0000-00-00';
         rows = rows.filter(x => x.auction_date < cut)
                    .concat(tdRows.filter(x => x.auction_date >= cut));
@@ -148,14 +155,14 @@ export default async function handler(req, res) {
             reopening: x.reopening === 'Yes'
           };
         })
-        .filter(x => x.date > todayStr || (x.date === todayStr))
+        .filter(x => x.date >= todayStr)
         .sort((a, b) => a.date.localeCompare(b.date));
       upSrc = 'td';
     }
     if (upSrc === 'none') {
       try {
         const upUrl = `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/upcoming_auctions`
-          + `?filter=auction_date:gt:${todayStr}&sort=auction_date&page[size]=100`;
+          + `?filter=auction_date:gte:${todayStr}&sort=auction_date&page[size]=100`;
         const upData = await getJson(upUrl);
         upcoming = (upData.data || []).map(x => {
           const amt = parseFloat(x.offering_amt);
@@ -225,7 +232,7 @@ export default async function handler(req, res) {
     const past30 = new Date(today.getTime()-30*24*3600*1000).toISOString().slice(0,10);
     // 최신순으로 내려보낸다 — 화면에서 상위 N건만 자르는 표가 있어 오름차순이면 가장 오래된 건만 보인다
     const recent = rows
-      .filter(x => x.auction_date >= past30 && x.auction_date <= todayStr && x._src !== 'td-upcoming')
+      .filter(x => x.auction_date >= past30 && x.auction_date <= todayStr && auctionRate(x, classify(x)).v != null)
       .map(x => {
         const type = classify(x);
         const rate = auctionRate(x, type);
@@ -256,7 +263,8 @@ export default async function handler(req, res) {
       fiscaldataLast: fdLast || null,
       upcomingSource: upSrc,
       // 평일 기준 4일(주말 포함 안전폭)을 넘겨 낙찰이 없으면 뒤처진 것으로 본다
-      stale: lagDays == null || lagDays > 4
+      stale: lagDays == null || lagDays > 4 || gap,
+      gap
     };
 
     const billShare = mspdRes.status === 'fulfilled'

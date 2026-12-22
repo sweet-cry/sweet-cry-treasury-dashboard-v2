@@ -53,7 +53,7 @@ export default async function handler(req, res) {
       + `?fields=${fields}&filter=operation_date:gte:${past}`
       + `&sort=-operation_date&page[size]=300`;
 
-    const r = await fetch(url, { headers: { Accept: 'application/json' } });
+    const r = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
     if (!r.ok) throw new Error(`fiscaldata ${r.status}`);
     const d = await r.json();
     const rows = d.data || [];

@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   const count = Math.min(parseInt(url.searchParams.get('count') || '520', 10) || 520, 1000);
   if (!['tgcr', 'sofr', 'bgcr'].includes(type)) return res.status(400).json({ error: 'type must be tgcr|sofr|bgcr' });
   try {
-    const r = await fetch(`https://markets.newyorkfed.org/api/rates/secured/${type}/last/${count}.json`);
+    const r = await fetch(`https://markets.newyorkfed.org/api/rates/secured/${type}/last/${count}.json`, { signal: AbortSignal.timeout(15000) });
     if (!r.ok) return res.status(502).json({ error: 'NY Fed ' + r.status });
     const d = await r.json();
     res.setHeader('Access-Control-Allow-Origin', '*');

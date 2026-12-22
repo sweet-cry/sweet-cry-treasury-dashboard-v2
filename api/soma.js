@@ -21,7 +21,7 @@ function mbsAgencyOf(cusip) {
 }
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': 'FedLiquidityDashboard/1.0' } });
+  const r = await fetch(url, { headers: { 'User-Agent': 'FedLiquidityDashboard/1.0' }, signal: AbortSignal.timeout(25000) });
   const t = await r.text();
   if (!r.ok || !t) throw new Error(`${url.split('/api/soma/')[1]} → HTTP ${r.status} (${t.length}B)`);
   return JSON.parse(t);

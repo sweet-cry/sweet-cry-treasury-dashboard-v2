@@ -45,7 +45,7 @@ a{color:var(--blue);text-decoration:none}
 .cv{font-size:21px;font-weight:600;color:var(--tx);letter-spacing:-.02em;line-height:1.2}
 .cs{font-size:11px;color:var(--muted);margin-top:4px}
 .up{color:var(--green)}.dn{color:var(--red)}
-.cs.warn{color:var(--amber)}
+.cs.warn,.cv.mid{color:var(--amber)}
 
 /* chart card */
 .cc{background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:16px;margin-bottom:14px}
@@ -305,11 +305,21 @@ tr:hover td{background:var(--surf2)}
       <div class="chg-hd">
         <div>
           <div class="chg-ti" id="chgTitle">📋 업데이트 내역</div>
-          <div class="chg-sub">2026-05-21 ~ 12-13 · 최근 주요 작업 중심</div>
+          <div class="chg-sub">2026-05-21 ~ 12-22 · 최근 주요 작업 중심</div>
         </div>
         <button class="chg-x" onclick="chgClose()" aria-label="닫기">✕ 닫기</button>
       </div>
       <div class="chg-bd">
+
+        <div class="chg-day"><span class="chg-date">2026-12-22</span><span class="chg-cnt">8건</span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">이번 분기 국채 발행액이 1조$ 적게 잡히던 것<span class="chg-why">이미 만기가 지난 단기물·현금관리 증권이 경매 목록에서 빠져 있었다. 4분기 6,737B$ → 7,737B$. 두 출처 사이에 빈 구간이 생기면 이제 화면에 알린다.</span></span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">금리를 바꾼 다음 날 SOFR−IORB 신호가 빨강으로 튀던 것<span class="chg-why">날짜가 다른 두 금리를 빼고 있었다. 같은 날짜끼리 빼고, 카드 색도 신호등과 같은 기준(−3bp 이하 초록·+5bp 초과 빨강)으로 맞췄다.</span></span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">NL 차트의 앞쪽 1년에 최신 RRP가 들어가던 것<span class="chg-why">RRP를 90일치만 받아 그 앞을 최신값으로 메우고 있었다. 전 기간을 받고, 자료가 없는 날은 비워 둔다. 30일 표 마지막 행의 가짜 0도 고쳤다.</span></span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">차트 단위를 십억$로 통일, 가로축에 연도 표시<span class="chg-why">NL·구성 분해·UST·MBS·할인창구 차트가 백만$로 그려져 카드와 1,000배 달라 보였다. 1년이 넘는 차트의 가로축에는 월·일만 있어 어느 해인지 알 수 없었다.</span></span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">장기 추이 차트의 기준금리선이 앞부분에서 끊기던 것<span class="chg-why">정책금리·IORB·SOFR 거래량을 더 길게 받고, 끝나지 않은 분기에 찍히던 분기말 표시를 없앴다.</span></span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">H.4.1 발표 당일 「1주 지연」·재정 캘린더 공휴일<span class="chg-why">다음 발표 전까지는 정상으로 본다. 연방공휴일을 규칙으로 계산해 발표일·국채 만기 이월에 반영하고, 지난 일정은 「N일 전」으로 적는다.</span></span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">한 자료가 실패하면 NL 전체가 비던 것<span class="chg-why">S&P 500이나 준비금만 실패해도 NL을 계산한다. 서버 쪽은 응답 시간 제한을 두고 실패 응답을 저장하지 않게 했다.</span></span></div>
+        <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">낡은 설명 문구<span class="chg-why">TIC 보유액은 받은 자료로 채우고, BTFP 종료·할인창구 금리·IORB·MBS 재투자·SRF 금리 설명을 현재 기준으로 고쳤다.</span></span></div>
 
         <div class="chg-day"><span class="chg-date">2026-12-13</span><span class="chg-cnt">11건</span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">SRF 이용액이 1,000분의 1로 보이던 것<span class="chg-why">원천 값이 이미 10억$ 단위인데 한 번 더 1,000으로 나눠 220억$가 0.02B로 보였고, 이용액만으로는 빨강이 켜지지 않았다. 국채 담보분만 보던 것도 담보 전체 합계로 바꿨다. 1억$ 미만 시험 거래는 이용으로 보지 않는다.</span></span></div>
@@ -443,7 +453,7 @@ tr:hover td{background:var(--surf2)}
         <div style="position:relative;height:260px"><canvas id="nlChart"></canvas></div>
       </div>
       <div class="cc">
-        <div class="ct">NL 구성 분해 <button class="ib" onclick="tip('sofr_chart',this)">i</button></div>
+        <div class="ct">NL 구성 분해 <span style="font-size:10px;color:#484f58">(B$)</span> <button class="ib" onclick="tip('nl-comp',this)">i</button></div>
         <div class="leg">
           <span><span class="ld" style="background:#58a6ff"></span>WALCL</span>
           <span><span class="ld" style="background:#f85149"></span>TGA</span>
@@ -466,7 +476,7 @@ tr:hover td{background:var(--surf2)}
         <thead><tr><th>날짜</th><th>WALCL (B)<span style="font-size:9px;color:var(--muted)"> *주간</span><br><span id="th-walcl" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>TGA (B)<span id="th-tga-freq" style="font-size:9px;color:var(--muted)"> 일간</span><br><span id="th-tga" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>RRP (B)<span style="font-size:9px;color:var(--muted)"> 일간</span><br><span id="th-rrp" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>NL (B)</th><th id="th-nl-delta">DoD</th></tr></thead>
         <tbody id="nlTbody"><tr><td colspan="6" class="loading">로딩 중...</td></tr></tbody>
       </table></div>
-      <div style="font-size:10px;color:var(--muted);margin-top:6px;padding:0 4px">* WALCL은 주간 발표(매주 수요일). 발표일 사이 행은 직전 주간값 유지.</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;padding:0 4px">* WALCL은 수요일 기준으로 목요일에 발표된다. 그 사이 날짜의 행은 직전 주간값을 유지한다.</div>
     </div>
   </div>
 
@@ -537,7 +547,7 @@ tr:hover td{background:var(--surf2)}
     <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">SOFR 산출 기준 일일 레포 거래량(FRED SOFRVOL, 십억$ → 조$ 환산). 분기말에 일시 급증하는 패턴이 반복되며, 추세 하락은 담보 자금 수요 위축 신호.</div>
     <div class="ct" style="margin-top:14px">SRF 일일 이용액 (90일)</div>
     <div style="position:relative;height:140px"><canvas id="srfUtilChart"></canvas></div>
-    <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">초록 = 평시 $0 / 노랑 = $0 초과 / 빨강 = $10B 초과. 분기말(quarter-end) $5~30B 일시 발생은 정상 범위.</div>
+    <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">초록 = $0.1B 미만(시험 거래 포함) / 노랑 = $0.1B 이상 / 빨강 = $10B 초과. 분기말(quarter-end) $5~30B 일시 발생은 정상 범위.</div>
   </div>
 
   </div>
@@ -545,7 +555,7 @@ tr:hover td{background:var(--surf2)}
   <!-- ── H41 ── -->
   <div id="t-h41" style="display:none">
 
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">H41</div><div><div class="tdesc-title">H.4.1 — 연준 대차대조표 상세</div><div class="tdesc-src">TREAST · WSHOMCB · H41RESPPALDKNWW · WLCFLPCL · FRED 주간</div></div></div><div class="tdesc-body">매주 수요일 기준 대차대조표, 목요일 16:30 ET 발표 (FRED 반영은 통상 목 저녁~금 오전). UST·MBS 보유 변화로 QT 종료(2025-12-01) 이후 대차대조표 방향 확인. BTFP는 2023년 SVB 사태 대응 긴급 창구로 현재 잔액 소멸 진행 중. Discount Window 잔액 급등 시 특정 은행의 유동성 압박 또는 광범위한 시장 스트레스 신호.</div><div class="tdesc-tags"><span class="tdesc-tag b">보유 추이 주시</span><span class="tdesc-tag g">BTFP 만료 확인</span><span class="tdesc-tag r">DW 급증 = 위기</span><span class="tdesc-tag ">MBS 감소 완만</span><span class="tdesc-tag a">주간 발표</span></div><div class="tdesc-rels"><span><span style="color:#58a6ff">→</span> UST 증가 = 준비금 공급 확대</span><span><span style="color:#f85149">→</span> DW 급등 = 은행 스트레스</span><span><span style="color:#3fb950">→</span> BTFP 0 = 은행권 안정</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/TREAST" target="_blank">TREAST ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WSHOMCB" target="_blank">WSHOMCB ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/H41RESPPALDKNWW" target="_blank">BTFP ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WLCFLPCL" target="_blank">WLCFLPCL ↗</a><a class="tdesc-link" href="https://www.federalreserve.gov/releases/h41/" target="_blank">H.4.1 원문 ↗</a></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">H41</div><div><div class="tdesc-title">H.4.1 — 연준 대차대조표 상세</div><div class="tdesc-src">TREAST · WSHOMCB · H41RESPPALDKNWW · WLCFLPCL · FRED 주간</div></div></div><div class="tdesc-body">매주 수요일 기준 대차대조표, 목요일 16:30 ET 발표 (FRED 반영은 통상 목 저녁~금 오전). UST·MBS 보유 변화로 QT 종료(2025-12-01) 이후 대차대조표 방향 확인. BTFP는 2023년 SVB 사태 때 연 긴급 창구로, 2024-03 신규 대출을 마치고 2025-03 만기로 끝났다. Discount Window 잔액 급등 시 특정 은행의 유동성 압박 또는 광범위한 시장 스트레스 신호.</div><div class="tdesc-tags"><span class="tdesc-tag b">보유 추이 주시</span><span class="tdesc-tag g">BTFP 종료</span><span class="tdesc-tag r">DW 급증 = 위기</span><span class="tdesc-tag ">MBS 감소 완만</span><span class="tdesc-tag a">주간 발표</span></div><div class="tdesc-rels"><span><span style="color:#58a6ff">→</span> UST 증가 = 준비금 공급 확대</span><span><span style="color:#f85149">→</span> DW 급등 = 은행 스트레스</span><span><span style="color:#3fb950">→</span> BTFP는 2025-03 종료</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/TREAST" target="_blank">TREAST ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WSHOMCB" target="_blank">WSHOMCB ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/H41RESPPALDKNWW" target="_blank">BTFP ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WLCFLPCL" target="_blank">WLCFLPCL ↗</a><a class="tdesc-link" href="https://www.federalreserve.gov/releases/h41/" target="_blank">H.4.1 원문 ↗</a></div></div>
     <div class="sec">
       <div class="stitle">H.4.1 — 연준 대차대조표</div>
       <div class="cards">
@@ -572,7 +582,7 @@ tr:hover td{background:var(--surf2)}
     </div>
     <div class="two">
       <div class="cc">
-        <div class="ct">UST · MBS 보유 추이 <span style="font-size:10px;color:#484f58">(전체 · 2009~)</span></div>
+        <div class="ct">UST · MBS 보유 추이 <span style="font-size:10px;color:#484f58">(전체 · 2009~ · B$)</span></div>
         <div class="leg"><span><span class="ld" style="background:#58a6ff"></span>UST</span><span><span class="ld" style="background:#3fb950"></span>MBS</span></div>
         <div style="position:relative;height:240px"><canvas id="ustChart"></canvas></div>
       </div>
@@ -587,7 +597,7 @@ tr:hover td{background:var(--surf2)}
       <div class="stitle">SOMA 보유 구조 <span class="badge badge-blue" style="margin-left:6px">NY Fed</span></div>
       <div style="display:flex;gap:10px;font-size:11px">
         <a href="https://www.newyorkfed.org/markets/soma-holdings" target="_blank" style="color:var(--blue);text-decoration:none">SOMA Holdings ↗</a>
-        <a href="https://markets.newyorkfed.org/soma/dataDownload.html" target="_blank" style="color:var(--muted);text-decoration:none">데이터 다운로드 ↗</a>
+        <a href="https://markets.newyorkfed.org/static/docs/markets-api.html" target="_blank" style="color:var(--muted);text-decoration:none">데이터 다운로드 ↗</a>
       </div>
     </div>
     <div class="two" style="margin-bottom:14px">
@@ -699,7 +709,7 @@ tr:hover td{background:var(--surf2)}
       <div style="position:relative;height:280px"><canvas id="dtsChart"></canvas></div>
     </div>
     <div class="cc">
-      <div class="ct">순수지 추이 <button class="ib" onclick="tip('dts-net',this)" data-x=" → TGA 증가 압력.')">i</button></div>
+      <div class="ct">순수지 추이 <button class="ib" onclick="tip('dts-net',this)">i</button></div>
       <div class="leg"><span><span class="ld" style="background:#58a6ff"></span>순수지 (B$)</span></div>
       <div style="position:relative;height:200px"><canvas id="dtsNetChart"></canvas></div>
     </div>
@@ -914,7 +924,7 @@ tr:hover td{background:var(--surf2)}
 
   <div class="two" style="margin-top:14px">
     <div class="cc full">
-      <div class="ct">최근 국채 경매 결과 (10일)</div>
+      <div class="ct">최근 국채 경매 결과 (10건)</div>
       <div class="tw"><table id="auction-table">
         <thead><tr><th>날짜 <button class="ib" onclick="tip('auc-date',this)">i</button></th><th>종류 <button class="ib" onclick="tip('auc-type',this)">i</button></th><th>만기 <button class="ib" onclick="tip('auc-term',this)">i</button></th><th>발행액 <button class="ib" onclick="tip('auc-offer',this)">i</button></th><th>응찰률 <button class="ib" onclick="tip('auc-btc',this)">i</button></th></tr></thead>
         <tbody id="auction-tbody"><tr><td colspan="5" class="loading">로딩 중...</td></tr></tbody>
@@ -942,7 +952,7 @@ tr:hover td{background:var(--surf2)}
 
   <div id="t-tic" style="display:none">
 
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">TIC</div><div><div class="tdesc-title">TIC — 국가별 미국채 보유</div><div class="tdesc-src">미 재무부 월간 · 약 6주 후행</div><div class="tdesc-links"><a class="tdesc-link" href="https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page" target="_blank">TIC 홈 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/news/press-releases" target="_blank">Treasury 보도 ↗</a><a class="tdesc-link" href="https://ticdata.treasury.gov/" target="_blank">TIC 데이터 ↗</a></div></div></div><div class="tdesc-body">외국 정부·기관의 미국채 보유 현황. 일본이 최대 보유국(약 $1.07T, 2026-08 기준)이고 영국($1.01T)이 바짝 뒤따르며, 중국은 약 $591B로 1년 새 약 $109B 줄었다. 보유 감소 = 달러 약세 + 미국채 금리 상승 압력. 중국 보유 감소가 전략적 매도인지 수탁국(벨기에·룩셈부르크 등) 이전인지는 이 통계로 구분되지 않아 미국채 무기화(전략적 매도) 우려가 시장 리스크로 부상.</div><div class="tdesc-tags"><span class="tdesc-tag b">일본 = 최대 보유국</span><span class="tdesc-tag r">중국 감소 추세</span><span class="tdesc-tag a">케이맨 과소집계</span><span class="tdesc-tag ">지정학 리스크</span><span class="tdesc-tag ">6주 후행 발표</span></div><div class="tdesc-rels"><span><span style="color:#f85149">→</span> 보유 감소 = 미국채 금리 상방 압력</span><span><span style="color:#58a6ff">→</span> 일본 BOJ 정책 변화와 연동</span><span><span style="color:#d29922">→</span> 중국 매도 = 달러 약세 동반</span></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">TIC</div><div><div class="tdesc-title">TIC — 국가별 미국채 보유</div><div class="tdesc-src">미 재무부 월간 · 약 6주 후행</div><div class="tdesc-links"><a class="tdesc-link" href="https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page" target="_blank">TIC 홈 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/news/press-releases" target="_blank">Treasury 보도 ↗</a><a class="tdesc-link" href="https://ticdata.treasury.gov/" target="_blank">TIC 데이터 ↗</a></div></div></div><div class="tdesc-body">외국 정부·기관의 미국채 보유 현황. <span id="tic-desc-now">나라별 최신 보유액은 아래 카드에 있다.</span> 보유 감소 = 달러 약세 + 미국채 금리 상승 압력. 중국 보유 감소가 전략적 매도인지 수탁국(벨기에·룩셈부르크 등) 이전인지는 이 통계로 구분되지 않아 미국채 무기화(전략적 매도) 우려가 시장 리스크로 부상.</div><div class="tdesc-tags"><span class="tdesc-tag b">일본 = 최대 보유국</span><span class="tdesc-tag r">중국 감소 추세</span><span class="tdesc-tag a">케이맨 과소집계</span><span class="tdesc-tag ">지정학 리스크</span><span class="tdesc-tag ">6주 후행 발표</span></div><div class="tdesc-rels"><span><span style="color:#f85149">→</span> 보유 감소 = 미국채 금리 상방 압력</span><span><span style="color:#58a6ff">→</span> 일본 BOJ 정책 변화와 연동</span><span><span style="color:#d29922">→</span> 중국 매도 = 달러 약세 동반</span></div></div>
     <div class="sec">
       <div class="stitle" id="ticDateLbl">TIC — 국가별 미국채 보유</div>
       <div class="cards" id="ticCards"><div class="loading">로딩 중...</div></div>
@@ -975,7 +985,7 @@ tr:hover td{background:var(--surf2)}
 
   <!-- ── CALENDAR ── -->
   <div id="t-cal" style="display:none">
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">CAL</div><div><div class="tdesc-title">재정 캘린더 — 유동성 이벤트 일정</div><div class="tdesc-src">FOMC · H.4.1 · QRA · Tax Day · 국채 만기</div></div></div><div class="tdesc-body">유동성에 영향을 미치는 주요 재정·통화 이벤트를 한눈에. FOMC → 금리 방향, H.4.1(매주 수요일) → 대차대조표 방향 확인, QRA → 발행 구성, Tax Day → TGA 급증.</div><div class="tdesc-tags"><span class="tdesc-tag b">FOMC</span><span class="tdesc-tag b">H.4.1 수요일</span><span class="tdesc-tag r">Tax Day</span><span class="tdesc-tag a">QRA 발표</span><span class="tdesc-tag g">국채 만기</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank">FOMC 일정 ↗</a><a class="tdesc-link" href="https://www.federalreserve.gov/releases/h41/" target="_blank">H.4.1 릴리스 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding" target="_blank">QRA 발표 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/federal-reserve-account-balance" target="_blank">TGA 잔액 ↗</a></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">CAL</div><div><div class="tdesc-title">재정 캘린더 — 유동성 이벤트 일정</div><div class="tdesc-src">FOMC · H.4.1 · QRA · Tax Day · 국채 만기</div></div></div><div class="tdesc-body">유동성에 영향을 미치는 주요 재정·통화 이벤트를 한눈에. FOMC → 금리 방향, H.4.1(매주 목요일 발표) → 대차대조표 방향 확인, QRA → 발행 구성, Tax Day → TGA 급증.</div><div class="tdesc-tags"><span class="tdesc-tag b">FOMC</span><span class="tdesc-tag b">H.4.1 목요일</span><span class="tdesc-tag r">Tax Day</span><span class="tdesc-tag a">QRA 발표</span><span class="tdesc-tag g">국채 만기</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank">FOMC 일정 ↗</a><a class="tdesc-link" href="https://www.federalreserve.gov/releases/h41/" target="_blank">H.4.1 릴리스 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding" target="_blank">QRA 발표 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/federal-reserve-account-balance" target="_blank">TGA 잔액 ↗</a></div></div>
   <div class="two">
     <div class="cal full" style="max-width:100%">
       <div class="cal-hdr"><h2>재정 캘린더</h2><div class="cal-nav"><button onclick="calMove(-1)">‹</button><span id="cal-month-label"></span><button onclick="calMove(1)">›</button></div></div>
@@ -1004,7 +1014,8 @@ tr:hover td{background:var(--surf2)}
 <script>
 const C={};
 const N=(v,d=0)=>v==null||isNaN(v)?'—':new Intl.NumberFormat('ko-KR',{maximumFractionDigits:d}).format(v);
-const B=v=>{if(!v||isNaN(v))return'—';const b=v/1e9;if(b>=1000)return(b/1000).toFixed(2)+'T$';if(b>=1)return Math.round(b)+'B$';return Math.round(v/1e6)+'M$';};
+// 0은 '값 없음'이 아니라 0이다 — RRP·할인창구는 실제로 0이 된다
+const B=v=>{if(v==null||isNaN(v))return'—';const b=v/1e9;if(v===0)return'0B$';if(b>=1000)return(b/1000).toFixed(2)+'T$';if(b>=1)return Math.round(b)+'B$';return Math.round(v/1e6)+'M$';};
 Chart.defaults.color='#c9d1d9';
 const gc='rgba(48,54,61,0.6)',tc='#8b949e';
 const sb={ticks:{maxTicksLimit:6,color:tc,font:{size:11}},grid:{color:gc}};
@@ -1015,7 +1026,9 @@ function mk(id,type,labels,datasets,ex={}){
   C[id]=new Chart(ctx,{type,data:{labels,datasets},options:{
     responsive:true,maintainAspectRatio:false,
     plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#21262d',borderColor:'#444c56',borderWidth:1,titleColor:'#e6edf3',bodyColor:'#8b949e',padding:10,cornerRadius:8}},
-    scales:{x:{...sb,ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0}},y:{...sb},
+    // 라벨이 온전한 날짜면 눈금은 YYYY-MM으로 줄인다(툴팁에는 날짜 그대로)
+    scales:{x:{...sb,ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0,autoSkipPadding:12,
+      ...(/^\d{4}-\d\d-\d\d$/.test(labels[0])?{callback(v){return this.getLabelForValue(v).slice(0,7);}}:{})}},y:{...sb},
       ...(ex.y2?{y2:{type:'linear',position:'right',ticks:{maxTicksLimit:6,color:tc,font:{size:11}},grid:{display:false}}}:{})},
     ...ex.opts}});
 }
@@ -1103,9 +1116,12 @@ async function loadNL(){
       fred('WALCL',90),
       // DTS가 죽어도 NL 전체가 죽지 않게 빈 응답으로 받고, 아래에서 주간 대체를 화면에 밝힌다.
       getApi('/api/dts').catch(e=>{console.error('NL dts:',e);return{};}),
-      fred('RRPONTSYD',90),
-      fred('SP500',500),
-      fred('WRESBAL',90)
+      // 주간 WALCL 90주(약 630일)를 덮으려면 영업일 계열은 600행이 필요하다. 90행이면 그 앞의 1년여가
+      // 최신 RRP로 채워져 과거 NL이 통째로 틀린다.
+      fred('RRPONTSYD',600),
+      // 아래 둘은 NL 계산에 안 쓰인다 — 실패해도 NL 전체를 죽이지 않는다.
+      fredSafe('SP500',500),
+      fredSafe('WRESBAL',90)
     ]);
 
     // RRPONTSYD의 FRED 단위는 '십억$'이고 WALCL·TGA·WRESBAL은 '백만$'다.
@@ -1120,7 +1136,7 @@ async function loadNL(){
       .sort((a,b)=>a.date.localeCompare(b.date));
 
     // 주간 TGA (차트용 fallback)
-    const tWeekly=await fred('WDTGAL',90);
+    const tWeekly=await fredSafe('WDTGAL',90);
     const tWeeklyArr=tWeekly.sort((a,b)=>a.date.localeCompare(b.date));
 
     const lw=last(w),lr=last(r);
@@ -1132,47 +1148,54 @@ async function loadNL(){
     // 주간 TGA forward-fill
     const getTga=date=>{
       if(tDailyMap[date]!==undefined)return tDailyMap[date];
-      const arr=tWeeklyArr.filter(x=>x.date<=date);
-      return arr.length?arr[arr.length-1].v:lt.v;
+      const a=last(tWeeklyArr.filter(x=>x.date<=date)), b=last(tDaily.filter(x=>x.date<=date));
+      const row=a&&b?(a.date>b.date?a:b):(a||b);
+      return row?row.v:null;   // 받은 범위보다 앞이면 최신값으로 메우지 않는다
     };
 
     // 주간 TGA map (차트용)
     const tM={};tWeeklyArr.forEach(x=>tM[x.date]=x.v);
 
     // 세 구성요소를 임의 날짜에서 맞춰주는 forward-fill 헬퍼 (WALCL은 주간이라 필수)
-    const getWalcl=date=>{const a=w.filter(x=>x.date<=date);return a.length?a[a.length-1].v:lw.v;};
-    const getRrp=date=>{const a=r.filter(x=>x.date<=date);return a.length?a[a.length-1].v:lr.v;};
-    const nlFromDate=date=>getWalcl(date)-getTga(date)-getRrp(date);
+    const rowAt=(a,date)=>last(a.filter(x=>x.date<=date));
+    const getWalcl=date=>{const x=rowAt(w,date);return x?x.v:null;};
+    const getRrp=date=>{const x=rowAt(r,date);return x?x.v:null;};
+    // 하나라도 없으면 NL도 없다 — null을 그냥 빼면 0으로 계산돼 NL이 부풀려진다
+    const nlFromDate=date=>{const a=getWalcl(date),b=getTga(date),c=getRrp(date);return a==null||b==null||c==null?null:a-b-c;};
 
     // 헤드라인 기준일 — 일간 구성요소(TGA·RRP)가 둘 다 존재하는 가장 최근 날짜.
     // 예전에는 NL을 WALCL 발표일로 계산하면서 카드에는 각 계열의 '최신값'을 따로 띄웠다.
     // 그래서 화면의 WALCL − TGA − RRP가 헤드라인 NL과 맞지 않았다(서로 다른 날짜의 값이라).
     const asOf=[lt.date,lr.date].sort()[0];
     const walclV=getWalcl(asOf), tgaV=getTga(asOf), rrpV=getRrp(asOf);
-    const nlV=walclV-tgaV-rrpV;
+    const nlV=nlFromDate(asOf);
 
     // 변화폭은 5영업일(=7일 전 대비). 1일 변화는 TGA 스윙만으로 중앙값 ±21B$를 오가 방향 신호로 못 쓴다.
     const [ay,am,ad]=asOf.split('-').map(Number);
     const pD=new Date(ay,am-1,ad-7);
     const p2d=n=>String(n).padStart(2,'0');
     const prevDate=pD.getFullYear()+'-'+p2d(pD.getMonth()+1)+'-'+p2d(pD.getDate());
-    const wow=nlV-nlFromDate(prevDate);
+    const nlPrev=nlFromDate(prevDate);
+    if(nlV==null||nlPrev==null){nlFail();return;}
+    const wow=nlV-nlPrev;
     // 기준일 TGA가 일간값인지. 아니면 getTga가 연준 주간값(WDTGAL)을 끌어온 것이다.
     const tgaDaily=tDailyMap[asOf]!==undefined;
     _sigData.nl={val:B(nlV*1e6),wow:wow/1000,asOf,tgaDaily};   // wow 단위: 십억$
     // QRA 현금잔액 경로 패널이 쓴다. 원값(백만$)을 그대로 넘긴다 — nl.val은 포맷된 문자열이라 재계산에 못 쓴다.
     // loadNL은 1단계, loadQRA는 2단계라 순서는 보장된다.
     _sigData.tga={v:tgaV,asOf,daily:tgaDaily};
-    nlNotice(tgaDaily?null:`⚠ ${tDaily.length?'기준일의 재무부 일간 TGA가 없어':'재무부 일간 데이터(DTS)를 불러오지 못해'} TGA를 연준 주간값(WDTGAL, 수요일)으로 대체했다. NL·TGA는 ${asOf} 기준이라 최신이 아닐 수 있다. 잠시 후 ↻ 새로고침.`);
+    nlNotice([tgaDaily?'':`⚠ ${tDaily.length?'기준일의 재무부 일간 TGA가 없어':'재무부 일간 데이터(DTS)를 불러오지 못해'} TGA를 연준 주간값(WDTGAL, 수요일)으로 대체했다. NL·TGA는 ${asOf} 기준이라 최신이 아닐 수 있다. 잠시 후 ↻ 새로고침.`,
+      s.length?'':'⚠ S&P 500을 불러오지 못해 차트에 SPX 선이 없다.'].filter(Boolean).join(' ')||null);
 
     document.getElementById('c-nl').textContent=B(nlV*1e6);
     const de=document.getElementById('c-nl-dod');
     de.textContent=(wow>=0?'▲':'▼')+B(Math.abs(wow)*1e6)+' 주간 · 기준 '+asOf+(tgaDaily?'':' · 주간 TGA');
     de.className='cs '+(wow>=0?'up':'dn');
     // 아래 세 카드는 모두 asOf 기준값 — 그래야 화면에서 WALCL − TGA − RRP = NL이 성립한다.
-    // WALCL만 주간 발표라 실제 관측일(lw.date)을 함께 밝힌다.
+    // WALCL만 주간 발표라 실제로 쓴 행의 관측일을 함께 밝힌다.
+    const wRow=rowAt(w,asOf);
     document.getElementById('c-walcl').textContent=B(walclV*1e6);
-    setText('c-walcl-d',lw.date+(lw.date!==asOf?' (주간·유지)':''),'cs');
+    setText('c-walcl-d',wRow.date+(wRow.date!==asOf?' (주간·유지)':''),'cs');
     const thW=document.getElementById('th-walcl');const thT=document.getElementById('th-tga');const thR=document.getElementById('th-rrp');
     if(thW)thW.textContent=lw.date.slice(5);
     if(thT)thT.textContent=lt.date.slice(5);
@@ -1182,7 +1205,7 @@ async function loadNL(){
     const lr2=last(res);
     if(lr2){
       const low=lr2.v<3000000;   // WRESBAL은 백만$ → 3T$ = 3,000,000
-      setText('c-res',B(lr2.v*1e6));
+      setText('c-res',N(Math.round(lr2.v/1000))+'B$');   // T$로 반올림하면 2,996이 '3.00T$ · 3T$ 미만'으로 어긋나 보인다
       setText('c-res-d',(low?'⚠ 3T$ 미만 · ':'')+lr2.date,low?'cs dn':'cs');
     }else{
       setText('c-res','—');setText('c-res-d','⚠ 조회 실패','cs warn');dropChart('resChart');
@@ -1191,17 +1214,18 @@ async function loadNL(){
     const spM={};s.forEach(x=>spM[x.date]=x.v);
     const spSorted=s.slice().sort((a,b)=>a.date.localeCompare(b.date));
     const getSpx=date=>{const f=spSorted.filter(x=>x.date<=date);return f.length?f[f.length-1].v:null;};
-    const wDates=w.map(x=>x.date.slice(5));
+    const wDates=w.map(x=>x.date);   // 1년이 넘는 축이라 연도가 있어야 한다 — mk가 눈금을 YYYY-MM으로 줄인다
+    const toB=v=>v==null?null:+(v/1000).toFixed(1);   // 백만$ → 십억$
     mk('nlChart','line',wDates,[
-      {label:'NL',data:w.map(x=>nlFromDate(x.date)),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
+      {label:'NL',data:w.map(x=>toB(nlFromDate(x.date))),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
       {label:'SPX',data:w.map(x=>getSpx(x.date)),borderColor:'#f85149',borderWidth:1.5,pointRadius:0,tension:0.3,yAxisID:'y2'}
     ],{y2:true});
     mk('compChart','line',wDates,[
-      {label:'WALCL',data:w.map(x=>x.v),borderColor:'#58a6ff',borderWidth:1.5,pointRadius:0,tension:0.3},
-      {label:'TGA',data:w.map(x=>getTga(x.date)),borderColor:'#f85149',borderWidth:1.5,pointRadius:0,tension:0.3},
-      {label:'RRP',data:w.map(x=>getRrp(x.date)),borderColor:'#d29922',borderWidth:1.5,pointRadius:0,tension:0.3}
+      {label:'WALCL',data:w.map(x=>toB(x.v)),borderColor:'#58a6ff',borderWidth:1.5,pointRadius:0,tension:0.3},
+      {label:'TGA',data:w.map(x=>toB(getTga(x.date))),borderColor:'#f85149',borderWidth:1.5,pointRadius:0,tension:0.3},
+      {label:'RRP',data:w.map(x=>toB(getRrp(x.date))),borderColor:'#d29922',borderWidth:1.5,pointRadius:0,tension:0.3}
     ]);
-    if(res.length)mk('resChart','line',res.map(x=>x.date.slice(5)),[
+    if(res.length)mk('resChart','line',res.map(x=>x.date),[
       {label:'준비금 (B$)',data:res.map(x=>+(x.v/1000).toFixed(1)),borderColor:'#3fb950',backgroundColor:'rgba(63,185,80,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
       {label:'LCLoR ~$3T (범위 2.8~3.2T)',data:res.map(()=>3000),borderColor:'#f85149',borderWidth:1,borderDash:[5,4],pointRadius:0}
     ]);
@@ -1209,9 +1233,8 @@ async function loadNL(){
     // 테이블: 일간 TGA 기준 (주말·공휴일 제외 영업일)
     const wMap={};w.forEach(x=>wMap[x.date]=x.v);
     // 일간 TGA가 있으면 일간, 없으면 주간 기준
-    const tDates=tDaily.length
-      ? tDaily.slice(-30).reverse()
-      : tWeeklyArr.slice(-30).reverse();
+    const tAll=(tDaily.length?tDaily:tWeeklyArr).slice().reverse();
+    const tDates=tAll.slice(0,30);
     // 대체 중에는 행 간격이 1주라 제목·열 이름도 함께 바꾼다.
     setText('nl-table-title',tDaily.length?'최근 30일 데이터':'최근 30주 데이터 (주간 TGA 대체)');
     setText('th-tga-freq',tDaily.length?' 일간':' 주간');
@@ -1221,12 +1244,12 @@ async function loadNL(){
       const tv=getTga(x.date);
       const rv=getRrp(x.date);
       const n2=wv-tv-rv;
-      const px=tDates[i+1];
-      const d2=px?n2-nlFromDate(px.date):0;
+      const px=tAll[i+1], pn=px?nlFromDate(px.date):null;   // 마지막 행도 31번째 값과 비교한다
+      const d2=pn==null?null:n2-pn;
       const walclMark=wMap[x.date]?'':'<span style="font-size:9px;color:var(--muted)">*</span>';
       const isDailyTga=tDailyMap[x.date]!==undefined;
       const tgaMark=isDailyTga?'':'<span style="font-size:9px;color:var(--muted)">*</span>';
-      return`<tr><td>${x.date}</td><td>${N(Math.round(wv/1000))}${walclMark}</td><td>${N(Math.round(tv/1000))}${tgaMark}</td><td>${N(Math.round(rv/1000))}</td><td><b>${N(Math.round(n2/1000))}</b></td><td class="${d2>=0?'up':'dn'}">${d2>=0?'▲':'▼'}${N(Math.abs(Math.round(d2/1000)))}</td></tr>`;
+      return`<tr><td>${x.date}</td><td>${N(Math.round(wv/1000))}${walclMark}</td><td>${N(Math.round(tv/1000))}${tgaMark}</td><td>${N(Math.round(rv/1000))}</td><td><b>${N(Math.round(n2/1000))}</b></td>${d2==null?'<td>—</td>':`<td class="${d2>=0?'up':'dn'}">${d2>=0?'▲':'▼'}${N(Math.abs(Math.round(d2/1000)))}</td>`}</tr>`;
     }).join('');
   }catch(e){
     console.error('NL:',e);
@@ -1248,7 +1271,7 @@ const fredSafe=(s,n,f)=>fred(s,n,f).catch(e=>{console.warn('FRED fail:',s,e);ret
 
 async function loadRates(){
   try{
-    const[sofr,iorb,tbill,effr,t10y2y]=await Promise.all([fredSafe('SOFR',90),fredSafe('IORB',90),fredSafe('DTB3',90),fredSafe('EFFR',90),fredSafe('T10Y2Y',90)]);
+    const[sofr,iorb,tbill,effr,t10y2y]=await Promise.all([fredSafe('SOFR',90),fredSafe('IORB',200),fredSafe('DTB3',100),fredSafe('EFFR',100),fredSafe('T10Y2Y',90)]);
     const ls=last(sofr),li=last(iorb),lt=last(tbill),le=last(effr);
     // 계열마다 발표 시차가 다르다(SOFR·DTB3·EFFR은 T+1, IORB는 당일 반영). 카드마다 실제
     // 관측일을 함께 적어 어느 날 값인지 감추지 않는다.
@@ -1265,7 +1288,8 @@ async function loadRates(){
     //    아래 추이 차트는 이미 iM[x.date]로 날짜를 맞대고 있다 — 카드도 같은 규칙을 쓴다.
     const spRow=[...sofr].reverse().find(x=>iM[x.date]!=null);
     const sp=spRow?(spRow.v-iM[spRow.date])*100:null;
-    rateCard('spread',sp==null?null:sp.toFixed(1)+'bp',spRow?'bp · '+spRow.date.slice(5)+' 기준':'',sp<0?'cv dn':'cv up');
+    rateCard('spread',sp==null?null:sp.toFixed(1)+'bp',spRow?'bp · '+spRow.date.slice(5)+' 기준':'',sp<=-3?'cv up':sp>5?'cv dn':'cv mid');   // 신호등과 같은 기준·색
+    if(spRow)_sigData.spread=+sp.toFixed(1);
     if(!sofr.length)dropChart('ratesChart');
     else     mk('ratesChart','line',sofr.map(x=>x.date.slice(5)),[
       {label:'SOFR',data:sofr.map(x=>x.v),borderColor:'#58a6ff',borderWidth:1.5,pointRadius:0,tension:0.2},
@@ -1297,11 +1321,11 @@ function h41Status(isoDate){
   const now=new Date();
   const daysOld=Math.floor((now-d)/86400000);
   // H.4.1: 매주 수요일 기준, 목요일 4:30PM ET 발표
-  // daysOld 0~2 = 신선, 3~7 = 이번 주 정상, 8+ = 지연
+  // 다음 주 값은 기준일 8일 뒤(목) 오후에 나온다 → 9일째부터가 지연이다
   let status='';
   if(daysOld<=2) status=' · 최신';
-  else if(daysOld<=7) status=' · 이번 주';
-  else if(daysOld<=14) status=' · 1주 지연';
+  else if(daysOld<=8) status=' · 이번 주';
+  else if(daysOld<=15) status=' · 1주 지연';
   else status=' · '+Math.floor(daysOld/7)+'주 지연';
   return isoDate+status;
 }
@@ -1357,24 +1381,17 @@ async function loadH41(){
         qtInterp.innerHTML='UST <b style="color:var(--amber)">-'+ustChgB.toFixed(0)+'B$</b> 순감소 (4주) — 보유 감소가 재개됐는지 확인 필요 · '+mbsTxt;
       }
     }
-    // 차트 — 연도 레이블 처리
-    const ustLabels=ust.map((x,i)=>{
-      if(i===0)return x.date.slice(0,4);
-      return ust[i-1].date.slice(0,4)!==x.date.slice(0,4)?x.date.slice(0,4):x.date.slice(5);
-    });
+    const ustLabels=ust.map(x=>x.date);
     const mbsM={};mbs.forEach(x=>mbsM[x.date]=x.v);
     if(!ust.length)dropChart('ustChart');
     else mk('ustChart','line',ustLabels,[
-      {label:'UST',data:ust.map(x=>x.v),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
-      {label:'MBS',data:ust.map(x=>mbsM[x.date]||null),borderColor:'#3fb950',backgroundColor:'rgba(63,185,80,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
+      {label:'UST',data:ust.map(x=>+(x.v/1000).toFixed(1)),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
+      {label:'MBS',data:ust.map(x=>mbsM[x.date]!=null?+(mbsM[x.date]/1000).toFixed(1):null),borderColor:'#3fb950',backgroundColor:'rgba(63,185,80,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
     ]);
-    const dwLabels=dw.map((x,i)=>{
-      if(i===0)return x.date.slice(0,4);
-      return dw[i-1].date.slice(0,4)!==x.date.slice(0,4)?x.date.slice(0,4):x.date.slice(5);
-    });
+    const dwLabels=dw.map(x=>x.date);
     if(!dw.length)dropChart('dwChart');
     else mk('dwChart','line',dwLabels,[
-      {label:'DW',data:dw.map(x=>x.v),borderColor:'#d29922',backgroundColor:'rgba(210,153,34,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
+      {label:'DW',data:dw.map(x=>+(x.v/1000).toFixed(2)),borderColor:'#d29922',backgroundColor:'rgba(210,153,34,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
     ]);
   }catch(e){console.error('h41:',e);}
 }
@@ -1460,7 +1477,7 @@ async function loadM2(){
     const p=m2.length>12?m2[m2.length-13]:null, yoy=p?(lm.v-p.v)/p.v*100:null;
     cardState('c-m2yoy','c-m2yoy-d',yoy!=null?yoy.toFixed(1)+'%':null,'전년 동월 대비',yoy>=0?'cv up':'cv dn');
     if(!m2.length)dropChart('m2Chart');
-    else     mk('m2Chart','line',m2.map(x=>x.date.slice(0,7)),[{label:'M2',data:m2.map(x=>x.v),borderColor:'#a371f7',backgroundColor:'rgba(163,113,247,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
+    else     mk('m2Chart','line',m2.slice(-24).map(x=>x.date.slice(0,7)),[{label:'M2',data:m2.slice(-24).map(x=>x.v),borderColor:'#a371f7',backgroundColor:'rgba(163,113,247,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
     if(m2.length<=13)dropChart('m2yoyChart');
     if(m2.length>13){
       const yd=m2.slice(12).map((x,i)=>({date:x.date.slice(0,7),v:(x.v-m2[i].v)/m2[i].v*100}));
@@ -1513,7 +1530,11 @@ const QRA_CASH={
   stmt:'2026-11-04', id:'sb0678',
   url:'https://home.treasury.gov/news/press-releases/sb0678',
   next:'2027-02-03',                                   // 성명 말미 "next quarterly refunding announcement will take place on Wednesday, February 3, 2027"
-  qEnd:850,  qEndLabel:'2026년 12월말',                 // "assuming an $850 billion cash balance at the end of December"
+  // 분기말 가정 — 지나간 분기말은 건너뛰고 다음 값을 쓴다
+  qEnds:[
+    {until:'2026-12-31', v:850,  label:'2026년 12월말'},  // "assuming an $850 billion cash balance at the end of December"
+    {until:'2027-03-31', v:1000, label:'2027년 3월말'}    // 11/2 차입 추정 표의 27/1분기말 잔액
+  ],
   peak:1025, peakBand:50,                              // "TGA could peak at $1.025 trillion (plus or minus $50 billion)" — 11월 말·1월 말
   peakLabel:'2026년 11월 말·2027년 1월 말', peakEnd:'2027-01-31',
   bills:'11월 말 단기 CMB 가능 → 12월 단기물 축소 → 1월 증액',   // 같은 성명의 빌 발행 계획 = 재축적 재원
@@ -1618,6 +1639,7 @@ async function loadQRA(){
     const nd=new Date();
     // toISOString()은 KST 자정을 전날로 밀어 스테일 판정을 하루 앞당긴다 → 로컬 조립
     const todayL=nd.getFullYear()+'-'+p2c(nd.getMonth()+1)+'-'+p2c(nd.getDate());
+    const qe=QRA_CASH.qEnds.find(x=>todayL<=x.until)||QRA_CASH.qEnds[QRA_CASH.qEnds.length-1];
     const staleMsg = todayL>QRA_CASH.next
       ? `${QRA_CASH.next} 리펀딩 성명이 이미 발표됐다 — 아래는 ${QRA_CASH.stmt}(${QRA_CASH.id}) 기준이라 갱신이 필요하다.`
       : todayL>QRA_CASH.peakEnd
@@ -1635,8 +1657,8 @@ async function loadQRA(){
 
     setT('c-tgapath-now',   nowB!=null?B(nowB*1e9):'—');
     setT('c-tgapath-now-d', tga?`${tga.daily?'DTS 일간':'⚠ 주간(WDTGAL) 대체'} · 기준 ${tga.asOf}`:'⚠ 현재 TGA 조회 실패');
-    setT('c-tgapath-qend',   B(QRA_CASH.qEnd*1e9));
-    setT('c-tgapath-qend-d', QRA_CASH.qEndLabel+' 가정');
+    setT('c-tgapath-qend',   B(qe.v*1e9));
+    setT('c-tgapath-qend-d', qe.label+' 가정');
     setT('c-tgapath-peak',   B(QRA_CASH.peak*1e9));
     setT('c-tgapath-peak-d', QRA_CASH.peakLabel+' · ±'+QRA_CASH.peakBand+'B$');
     setT('c-tgapath-gap',    gap==null?'—':(gap>=0?'+':'−')+N(Math.round(Math.abs(gap)))+'B$');
@@ -1650,10 +1672,10 @@ async function loadQRA(){
     if(band){band.style.left=bL+'%';band.style.width=(bR-bL)+'%';}
     const nowBar=document.getElementById('tgapath-now');
     if(nowBar)nowBar.style.width=(nowB!=null?pct(nowB):0)+'%';
-    const qt=document.getElementById('tgapath-qend-tick'); if(qt)qt.style.left=pct(QRA_CASH.qEnd)+'%';
+    const qt=document.getElementById('tgapath-qend-tick'); if(qt)qt.style.left=pct(qe.v)+'%';
     const pt=document.getElementById('tgapath-peak-tick'); if(pt)pt.style.left=pct(QRA_CASH.peak)+'%';
     setT('tgapath-leg-now',  nowB!=null?N(Math.round(nowB))+'B$':'—');
-    setT('tgapath-leg-qend', N(QRA_CASH.qEnd)+'B$');
+    setT('tgapath-leg-qend', N(qe.v)+'B$');
     setT('tgapath-leg-peak', N(QRA_CASH.peak)+'B$ (±'+QRA_CASH.peakBand+')');
 
     const interp=document.getElementById('c-tgapath-interp');
@@ -1723,7 +1745,7 @@ async function loadQRA(){
       // 빠지는 건 공고 전 물량뿐이라 진행 중인 분기 막대는 분기 말로 갈수록 채워진다.
       const curAnn=(d.quarters.find(q=>q.q===todayQ)||{}).announced||0;
       const frN=d.freshness||null;
-      const srcTxt=frN&&frN.lastAuction?` · 최신 낙찰 ${frN.lastAuction}${frN.stale?' (⚠ 데이터 지연)':''}`:'';
+      const srcTxt=frN&&frN.lastAuction?` · 최신 낙찰 ${frN.lastAuction}${frN.gap?' (⚠ 일부 경매 누락)':frN.stale?' (⚠ 데이터 지연)':''}`:'';
       document.getElementById('qraQtrNote').textContent = (curAnn>0
         ? `— 공고 기준 누계 · 이번 분기 미실시 공고분 ${Math.round(curAnn).toLocaleString()}B$ 포함`
         : '— 공고 기준 누계 · 공고 전 물량 미포함')+srcTxt;
@@ -1802,7 +1824,8 @@ async function loadQRA(){
         // 경매 데이터가 뒤처졌으면(fiscaldata 갱신 지연 등) 발행액이 덜 잡혀 '뒤처짐'이 가짜로 뜬다 → 판단 보류
         const fr=d.freshness||null;
         const qStale=!!(fr&&fr.stale);
-        const interp=qStale?`경매 데이터가 ${fr.lagDays==null?'':fr.lagDays+'일 '}지연돼 진행도 판단 보류 (최신 낙찰 ${fr.lastAuction||'—'})`
+        const interp=qStale&&fr.gap?'일부 경매가 자료에서 빠져 진행도 판단 보류'
+          :qStale?`경매 데이터가 ${fr.lagDays==null?'':fr.lagDays+'일 '}지연돼 진행도 판단 보류 (최신 낙찰 ${fr.lastAuction||'—'})`
           :diff>8?`발행 ${diff}%p 앞서 — 조기 발행 가속`:diff<-8?`발행 ${Math.abs(diff)}%p 뒤처짐 — 발행 지연 신호`:`정상 속도 (경과 기준 ±${Math.abs(diff)}%p)`;
         const interpColor=qStale?'#8b949e':diff>8?'#d29922':diff<-8?'#f85149':'#3fb950';
         const interpEl=document.getElementById('c-qra-prog-interp');
@@ -1870,6 +1893,7 @@ function ticClearCurrent(){
   const c=document.getElementById('ticCards');
   if(c)c.innerHTML='<div class="card"><div class="cv">—</div><div class="cs warn">⚠ 최신 보유액 조회 실패</div></div>';
   setText('ticChangePeriod','');
+  setText('tic-desc-now','나라별 최신 보유액은 지금 불러오지 못했다.');
   setText('ticShareNote','');
   const l=document.getElementById('ticShareLegend');if(l)l.innerHTML='';
 }
@@ -1922,6 +1946,16 @@ async function loadTIC(){
     const data=Object.entries(latestMap)
       .map(([k,v])=>({key:k,name:NM[k]||k,val:v.value,prev:v.prev}))
       .filter(x=>x.val>0).sort((a,b)=>b.val-a.val).slice(0,10);
+
+    // 설명 문구의 수치도 받은 자료로 채운다 — 적어 두면 매달 낡는다
+    if(live&&data.length>1){
+      const tx=v=>v>=1000?'$'+(v/1000).toFixed(2)+'T':'$'+Math.round(v)+'B';
+      const cn=latestMap['China, Mainland'], ya=curD.replace(/^\d{4}/,y=>y-1);
+      const cp=cn&&(histMap['China, Mainland'].find(x=>x.date===ya)||{}).value;
+      const cd=cp!=null?Math.round(cn.value-cp):null;
+      setText('tic-desc-now',`${fmtYm(curD)} 기준 최대 보유국은 ${data[0].name}(${tx(data[0].val)}), 다음은 ${data[1].name}(${tx(data[1].val)})이다.`
+        +(cn?` 중국은 ${tx(cn.value)}`+(cd!=null?`로 1년 새 $${Math.abs(cd)}B ${cd<0?'줄었다':'늘었다'}.`:'이다.'):''));
+    }
 
     // 카드 (상위 5) — 전월 대비 증감
     document.getElementById('ticCards').innerHTML=data.slice(0,5).map(x=>{
@@ -2071,16 +2105,17 @@ const TIPS={
 'rrp':['RRP — 역레포 잔액','FRED 일간','MMF가 Fed에 단기 예치하는 자금. 잔액 증가 = 시중 자금이 Fed로 흡수. T-Bill 금리 > RRP 금리 시 잔액 감소 → NL 증가.','RRP 잔액 $0 접근 = 유동성 추가 공급 여력 소진 신호. 잔액 재증가 = MMF가 Fed 선호 → 시장 유동성 축소.'],
 'wresbal':['WRESBAL — 은행 지급준비금','FRED 주간','시중은행이 Fed에 예치한 준비금. 최저 적정 준비금(LCLoR) ~$3T(범위 $2.8~3.2T의 가운데) 이하 시 repo 금리 급등 위험. 2019년 9월 repo 대란 사례.','준비금 감소 추세 + repo 스프레드 확대 = QT 한계 도달 신호. Fed QT 속도 조절·중단 검토 기준선.'],
 'sofr':['SOFR — 담보부 익일물 금리','FRED 일간','국채 담보 overnight repo 거래 가중 중앙값. LIBOR 공식 대체(2023). 파생상품·대출 기준금리로 광범위 사용.','SOFR < IORB 크게 하락 = 담보 수요 약화 → 유동성 완화. SOFR 급등 = repo 시장 경색 → 단기 자금 압박.'],
-'iorb':['IORB — 준비금 이자율','FRED','Fed가 은행 준비금에 지급하는 이자율. 사실상 Fed Funds Rate 하단. IORB 이하로 금리 하락 시 은행이 준비금 공급 확대.','IORB = 단기금리 바닥. SOFR < IORB 시 Fed 정책 의도 이탈. 금리 인하 시 IORB도 동일 폭 하향 조정.'],
+'iorb':['IORB — 준비금 이자율','FRED','Fed가 은행 준비금에 지급하는 이자율. 연방기금금리를 목표범위 안에 두는 주된 수단이며, 목표범위 하단보다 조금 높게 정한다.','SOFR < IORB = 담보자금 여유(정상). SOFR가 IORB를 넘어 벌어지면 현금이 귀해졌다는 신호. 정책금리를 바꾸면 IORB도 함께 바뀐다.'],
 'tbill':['T-Bill 3M — 3개월 국채','FRED 일간','만기 3개월 미국 국채 수익률(DTB3). RRP 금리보다 높을 때 MMF 자금이 T-Bill로 이동 → RRP 잔액 감소 → NL 증가.','T-Bill > RRP = MMF→시장 자금 이동 → 유동성 공급. T-Bill < RRP = MMF가 Fed 선호 → 시장 유동성 축소.'],
 'effr':['EFFR — 실효 연방기금금리','FRED 일간','Fed 기준금리 목표범위의 실제 거래 가중평균. FOMC 목표범위(±12.5bp) 내 유지가 정상.','EFFR 목표 상단 초과 = 시중 달러 부족 → 긴축 압력. FOMC 결정의 실행 결과물.'],
 'spread':['SOFR−IORB 스프레드','계산값','SOFR에서 IORB를 뺀 값(bp). 음수 확대 = repo 시장 자금 공급 과잉 → 유동성 완화 환경.','음수 심화 → 유동성 완화. 양수 급등 → repo 스트레스 → 2019년 9월 패턴 주의.'],
+'nl-comp':['NL 구성 분해','FRED 주간 · 재무부 DTS','NL을 만드는 세 값(WALCL·TGA·RRP)을 십억$로 나눠 그린 추이. WALCL에서 TGA와 RRP를 빼면 NL이다.','NL이 움직였을 때 원인을 찾는 용도. WALCL 증가 = NL 상승, TGA·RRP 증가 = NL 하락.'],
 'sofr_chart':['금리 4종 추이','FRED','SOFR·IORB·T-Bill·EFFR 동시 표시. 4개 금리 수렴 = 정책 의도대로 작동 중.','금리 간 스프레드 확대 = 시장 마찰 증가. SOFR 급등 = repo 경색 신호.'],
 'yield':['10Y−2Y 장단기 금리차','FRED 일간','10년물−2년물 금리 차이. 역전(음수) = 경기침체 선행지표. 역사적으로 역전 후 12~18개월 내 침체.','역전 해소(재역전) 후 실업률 상승 본격화 패턴. 현재 금리차 방향이 경기 사이클 위치 확인 핵심.'],
 'ust':['UST — 연준 미국채 보유','FRED H.4.1 주간','Fed 보유 미국채 총액(TREAST). QT는 2025-12-01 종료 — 이후 만기도래분 재투자 및 준비금 관리 매입으로 증가 전환 여부를 본다.','보유액 증가 = 준비금 공급 확대 → 시장 유동성 우호, 감소 재개 = NL 압박.'],
-'mbs':['MBS — 연준 주택저당증권','FRED H.4.1 주간','Fed 보유 MBS(MBST). 만기 도래분 재투자 중단으로 자연 감소. 능동 매각 없음.','MBS 감소 속도가 UST보다 느림. 30Y 모기지 금리와 연동.'],
+'mbs':['MBS — 연준 주택저당증권','FRED H.4.1 주간','Fed 보유 MBS(WSHOMCB). 상환된 원금은 MBS가 아니라 T-Bill에 재투자해 자연 감소한다(2025-12~). 능동 매각 없음.','감소 속도는 조기상환에 달려 있다 — 30Y 모기지 금리가 내리면 빨라진다.'],
 'btfp':['BTFP — Bank Term Funding','FRED','2023년 SVB 사태 후 긴급 은행 지원 창구. 국채·MBS 액면가 담보 1년 대출. 2024년 3월 만료.','잔액 0 수렴 = 은행 위기 완화 확인. 잔액 재증가 = 은행권 유동성 스트레스 재발 신호.'],
-'dw':['Discount Window — 재할인창구','FRED','Fed 최후 대출자. 담보 제공 후 단기 자금 조달. 정책금리 +0.1%. 사용 시 시장에 스트레스 신호.','DW 잔액 급증 = 은행 유동성 압박. 2023년 이후 낙인 효과 감소 중.'],
+'dw':['Discount Window — 재할인창구','FRED','Fed 최후 대출자. 담보 제공 후 단기 자금 조달. 금리는 정책금리 목표범위 상단과 같다. 사용 시 시장에 스트레스 신호.','DW 잔액 급증 = 은행 유동성 압박.'],
 'm2':['M2 통화량','FRED 월간','현금+요구불+저축성예금+MMF+소액 정기예금. YoY 성장률이 인플레이션 6~12개월 선행.','M2 YoY +5% 이상 = 인플레 상방 압력. 2022~2023 마이너스 = 통화 수축 → 경기 냉각 선행.'],
 'm2yoy':['M2 YoY 성장률','계산값','전년 동월 대비 M2 증감률. 정상 ±2~8%. -5% 이하는 1930년대 이후 처음(2023).','YoY 플러스 전환 = 통화 정상화 신호. 급격한 반등 시 인플레 재점화 우려.'],
 'dts-dep':['입금 (Deposits)','fiscaldata 일간','TGA로 들어온 총액(일일명세서 합계 행). 세금·관세 같은 수입과 국채 발행대금이 함께 들어 있다.','국채 발행대금이 대부분을 차지하는 날도 있어 입금 규모만으로 세수 강도를 판단할 수 없다. 방향은 순수지로 확인.'],
@@ -2091,7 +2126,7 @@ const TIPS={
 'qra-bond':['Bonds 발행 (20~30Y)','fiscaldata','20·30년 장기채. 보험·연기금·해외 중앙은행이 주 매수자. 발행 증가 시 장기금리 상방 압력.','30Y 금리 6% 접근 시 시장 흡수 한계 우려. 수급 불균형 → 장기금리 변동성 확대 → 밸류에이션 압박.'],
 'qra-total':['총 국채 발행','fiscaldata','T-Bill+Notes+Bonds 합계. 재정적자 + 만기 차환 수요 반영. 연간 $20T 이상 규모.','총 발행 증가 = 시장 자금 흡수 → 민간 투자 구축. 발행 구성(T-Bill vs 쿠폰채)의 NL 영향 차이 중요.'],
 'tic':['TIC — 국가별 미국채 보유','미 재무부 월간','Treasury International Capital. 외국 정부·기관 미국채 보유 현황. 약 6주 후행 발표.','일본·중국 보유 감소 = 달러 약세 + 미국채 금리 상승 압력. 지정학 위기 시 보유국 매도(무기화) 우려.'],
-'srf-daily':['SRF 일간 이용액','FRED RPONTTLD','Fed Standing Repo Facility 일일 이용액($B, 오전·오후 합계). 딜러가 국채·기관채·MBS를 담보로 Fed에서 레포 금리 상한가로 오버나잇 자금 조달. 2021.7 상설화.','$0.1B 미만 = 정상(시험 거래 수준) / 그 이상 = 시장 레포 금리가 SRF 상한(통상 IORB+2~5bp)을 건드렸다는 증거. $10B 초과 시 2019.9 재현 경고.'],
+'srf-daily':['SRF 일간 이용액','FRED RPONTTLD','Fed Standing Repo Facility 일일 이용액($B, 오전·오후 합계). 딜러가 국채·기관채·MBS를 담보로 Fed에서 레포 금리 상한가로 오버나잇 자금 조달. 2021.7 상설화.','$0.1B 미만 = 정상(시험 거래 수준) / 그 이상 = 시장 레포 금리가 SRF 금리(목표범위 상단 = 하단+25bp)를 건드렸다는 증거. $10B 초과 시 2019.9 재현 경고.'],
 'srf-7d':['SRF 7일 누적','계산값','최근 7영업일 SRF 이용 총액. 일회성 vs 구조적 압박 구분 용도.','단일일 $5B는 세금·경매일 영향일 수 있으나 7일 누적 $20B↑은 지속적 담보 희소성 신호.'],
 'sofr-iorb-bp':['SOFR − IORB 스프레드','FRED 계산','(SOFR - IORB) × 100 bp. IORB는 은행 예치금 하한, SOFR은 실거래 담보 금리.','정상 상태 = SOFR < IORB (담보 이점). 음수 -3~-5bp 건강 / 0 근접 경계 / 양수 레포 경직. 2019.9 직전 8월부터 +2~5bp 부풀림 패턴 주의.'],
 'sofr99-gap':['SOFR 99퍼센타일 갭','FRED SOFR99','SOFR 99퍼센타일 - 중앙값 (bp). SOFR 분포의 꼬리 압력 측정.','평균이 잠잠해도 상위 1% 거래 금리가 튀면 특정 딜러 대상 자금 경색. 5bp 이하 정상 / 10bp↑ 특정 참여자 제약 / 20bp↑ 시스템 위기 전조.'],
@@ -2174,9 +2209,10 @@ function updateSignalPanel(data,final){
       pct,col);
     scores.push(up?2:dn?0:1);
   }
-  if(data.sofr!=null&&data.iorb!=null){
+  if(data.sofr!=null&&data.spread!=null){
     const v=data.sofr;
-    const sp=+((v-data.iorb)*100).toFixed(1); // bp
+    // 최신 SOFR에서 최신 IORB를 빼면 안 된다 — 금리를 바꾼 다음 날 하루 동안 없는 25bp가 생긴다.
+    const sp=data.spread; // bp, 두 계열이 함께 있는 마지막 날짜 기준
     let col,desc,score;
     // 임계값은 '금리·자금시장' 탭 SRF 신호등과 같은 값을 쓴다(green≤-3 / red>+5).
     // 예전엔 여기만 +0bp 초과를 곧장 빨강으로 봐서, 같은 스프레드를 두고
@@ -2250,12 +2286,30 @@ const FIXED_EVENTS = [
   // ===== QRA는 하드코딩하지 않는다 → genQRAEvents() 참조 =====
 ];
 
-// 주말이면 다음 영업일로 이월 (토→월, 일→월)
+// 연준 휴무일 — 날짜를 적어 두지 않고 규칙으로 계산한다.
+// 일요일과 겹치면 월요일에 쉬고, 토요일과 겹치면 전날(금)은 정상 영업한다.
+const _fedHol = {};
+function isFedHoliday(dt) {
+  const y = dt.getFullYear();
+  if (!_fedHol[y]) {
+    const s = _fedHol[y] = new Set();
+    const add = x => s.add((x.getMonth()+1) + '-' + x.getDate());
+    [[1,1],[6,19],[7,4],[11,11],[12,25]].forEach(([m, d]) => {   // 신정·준틴스·독립기념일·재향군인의 날·성탄절
+      const x = new Date(y, m-1, d);
+      if (x.getDay() === 0) x.setDate(d + 1);
+      add(x);
+    });
+    const nth = (m, dow, n) => { const x = new Date(y, m-1, 1); x.setDate(1 + (dow - x.getDay() + 7) % 7 + (n-1)*7); add(x); };
+    nth(1,1,3); nth(2,1,3); nth(9,1,1); nth(10,1,2); nth(11,4,4);   // 킹 목사·대통령의 날·노동절·콜럼버스 데이·추수감사절
+    const mem = new Date(y, 5, 0); mem.setDate(mem.getDate() - (mem.getDay() + 6) % 7); add(mem);   // 현충일(5월 마지막 월요일)
+  }
+  return _fedHol[y].has((dt.getMonth()+1) + '-' + dt.getDate());
+}
+
+// 주말·공휴일이면 다음 영업일로 이월
 function nextBizDay(y, m, d) {
   const dt = new Date(y, m-1, d);
-  const dow = dt.getDay();
-  if (dow === 6) dt.setDate(dt.getDate() + 2);
-  else if (dow === 0) dt.setDate(dt.getDate() + 1);
+  while (dt.getDay() === 0 || dt.getDay() === 6 || isFedHoliday(dt)) dt.setDate(dt.getDate() + 1);
   return {y: dt.getFullYear(), m: dt.getMonth()+1, d: dt.getDate()};
 }
 
@@ -2274,24 +2328,14 @@ function genMaturityEvents(startY, endY) {
   return out;
 }
 
-// H.4.1은 매주 목요일 4:30pm ET 발표 (공휴일엔 금요일로 이월)
-// 2026년 공휴일 목요일: 1/1 (신정), 7/3(대체휴일 없음), 11/26(추수감사절), 11/27(공휴일 다음날 금요일 발표)
+// H.4.1은 매주 목요일 4:30pm ET 발표 (연방공휴일이면 금요일로 이월)
 function genH41Events(startY, endY) {
   const out = [];
-  const usHolidays = {
-    // yyyy-mm-dd 형식으로 연방공휴일 등록 (목요일과 겹치는 경우)
-    '2026-11-26': true, // Thanksgiving
-    '2027-11-25': true,
-    '2028-11-23': true,
-    '2029-11-22': true,
-    '2030-11-28': true
-  };
   for (let y = startY; y <= endY; y++) {
     let d = new Date(y, 0, 1);
     while (d.getFullYear() === y) {
       if (d.getDay() === 4) { // Thursday
-        const key = y + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-        if (usHolidays[key]) {
+        if (isFedHoliday(d)) {
           // 다음 금요일로 이월
           const nd = new Date(d.getTime() + 86400000);
           out.push({y:nd.getFullYear(), m:nd.getMonth()+1, d:nd.getDate(), type:'h41', name:'H.4.1 발표 (공휴일 이월, 금요일)', badge:'eb-h41'});
@@ -2390,7 +2434,7 @@ function renderCal(){
   evList.innerHTML=upcoming.map(e=>{
     const d=new Date(e.y,e.m-1,e.d);
     const diff=Math.round((d-today2)/(86400000));
-    const diffStr=diff===0?'오늘':diff===1?'내일':diff+'일 후';
+    const diffStr=diff===0?'오늘':diff===1?'내일':diff===-1?'어제':diff<0?-diff+'일 전':diff+'일 후';
     const col=e.type==='fomc'?'#a371f7':e.type==='tax'?'#f85149':e.type==='qra'?'#d29922':e.type==='h41'?'#58a6ff':'#3fb950';
     const label=e.type==='fomc'?'FOMC':e.type==='tax'?'Tax':e.type==='qra'?'QRA':e.type==='h41'?'H.4.1':'만기';
     return '<div class="ev-item"><span class="ev-date">'+e.m+'/'+e.d+'</span><span class="ev-dot2" style="background:'+col+'"></span><span class="ev-name">'+e.name+'</span><span class="ev-badge '+e.badge+'">'+label+'</span><span class="ev-days">'+diffStr+'</span></div>';
@@ -2405,7 +2449,7 @@ async function loadRatesSRF(){
   if(_srfData)return;
   try{
     const [srf,sofr,iorb,sofr99] = await Promise.all([
-      fredSafe('RPONTTLD',90), fredSafe('SOFR',90), fredSafe('IORB',90), fredSafe('SOFR99',90)
+      fredSafe('RPONTTLD',90), fredSafe('SOFR',90), fredSafe('IORB',200), fredSafe('SOFR99',90)
     ]);
     const iorbMap=Object.fromEntries(iorb.map(x=>[x.date,x.v]));
     const spread=sofr.filter(x=>iorbMap[x.date]!=null).map(x=>({date:x.date,bp:+((x.v-iorbMap[x.date])*100).toFixed(2)}));
@@ -2475,7 +2519,9 @@ async function loadRatesLong(){
   if(_longLoaded)return;
   try{
     const [tgcr,iorb,effr,rrp,floor,vol] = await Promise.all([
-      nyfedTGCR(520), fredSafe('IORB',520), fredSafe('EFFR',520), fredSafe('RRPONTSYAWARD',520), fredSafe('DFEDTARL',520), fredSafe('SOFRVOL',760)
+      // IORB·DFEDTARL은 주말에도 값이 있는 주 7일 계열 — 영업일 520행을 덮으려면 800행이 필요하다.
+      // EFFR·RRP 금리는 휴일의 빈 행도 개수에 들어가 넉넉히 받는다.
+      nyfedTGCR(520), fredSafe('IORB',800), fredSafe('EFFR',600), fredSafe('RRPONTSYAWARD',600), fredSafe('DFEDTARL',800), fredSafe('SOFRVOL',1000)
     ]);
     const mp=a=>Object.fromEntries(a.map(x=>[x.date,x.v]));
     const iM=mp(iorb), eM=mp(effr), rM=mp(rrp), fM=mp(floor);
@@ -2492,7 +2538,7 @@ async function loadRatesLong(){
         {label:'RRP',data:rows.map(x=>d3(rM[x.date],fM[x.date])),borderColor:'#d070d0',...lineBase},
         {label:'SRF 최소·FIMA 익일물',data:rows.map(()=>0.25),borderColor:'#3fb950',...lineBase,borderDash:[2,3]},
         {label:'FIMA 7일물',data:rows.map(()=>0.40),borderColor:'#79c0ff',...lineBase,borderDash:[2,3]}
-      ],{opts:{scales:{x:{...sb,ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0}},y:{...sb,min:0,suggestedMax:0.45}}}});
+      ],{opts:{scales:{x:{...sb,ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0}},y:{...sb,suggestedMin:0,suggestedMax:0.45}}}});
       const L=rows[rows.length-1];
       const el=document.getElementById('tgcr-last');
       if(el)el.textContent='최신 '+d3(L.v,fM[L.date]).toFixed(2)+' · '+L.date.slice(5)+' 기준';
@@ -2505,7 +2551,8 @@ async function loadRatesLong(){
     if(v.length){
       const lastOfMonth={};
       v.forEach(x=>{lastOfMonth[x.date.slice(0,7)]=x.date;});
-      const isQE=d=>{const m=+d.slice(5,7);return [3,6,9,12].includes(m)&&lastOfMonth[d.slice(0,7)]===d;};
+      const lastYm=v[v.length-1].date.slice(0,7);   // 아직 안 끝난 달의 최신일은 분기말이 아니다
+      const isQE=d=>{const m=+d.slice(5,7);return [3,6,9,12].includes(m)&&d.slice(0,7)<lastYm&&lastOfMonth[d.slice(0,7)]===d;};
       C['sofrVolChart']&&C['sofrVolChart'].destroy();
       mk('sofrVolChart','line',v.map(x=>x.date),[{
         label:'SOFR 거래량(조$)',data:v.map(x=>+(x.v/1000).toFixed(3)),
@@ -2653,7 +2700,7 @@ function switchLCLoR(mode,btn){
 
 async function loadAll(){
   document.getElementById('ts').textContent='업데이트 중...';
-  _sigData={};_srfData=null;
+  _sigData={};_srfData=null;_longLoaded=false;
   // 1단계: 핵심 지표 (NL·금리·H41) — 신호 패널에 필요
   if(document.getElementById('t-rates').style.display!=='none'){loadRatesSRF();loadRatesLong();}
   if(document.getElementById('t-m2').style.display!=='none')loadLCLoR();
