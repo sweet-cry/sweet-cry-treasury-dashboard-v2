@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fed Liquidity Dashboard</title>
+<title>연준 유동성 대시보드</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0d1117;--surf:#161b22;--surf2:#21262d;--bg2:#21262d;--brd:#30363d;
-  --tx:#e6edf3;--muted:#8b949e;
-  --blue:#58a6ff;--green:#3fb950;--red:#f85149;--amber:#d29922;--purple:#a371f7;
+  --bg:#0b1220;--surf:#111b2d;--surf2:#18243a;--bg2:#18243a;--brd:#24344d;
+  --tx:#eaf0f8;--muted:#9aa8bd;
+  --blue:#7fb0f2;--green:#5fc29a;--red:#ee7b7b;--amber:#dcae62;--purple:#a996e6;
   --r:8px;--rl:12px;
 }
 body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;font-size:14px;line-height:1.5}
@@ -34,13 +34,13 @@ a{color:var(--blue);text-decoration:none}
 .tab:hover{color:var(--tx)}
 
 /* section */
-.stitle{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.stitle{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
 .sec{margin-bottom:24px}
 
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
 .card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:14px 16px;transition:border-color .15s}
-.card:hover{border-color:#444c56}
+.card:hover{border-color:#34486a}
 .cl{font-size:11px;color:var(--muted);margin-bottom:5px;display:flex;align-items:center;gap:5px}
 .cv{font-size:21px;font-weight:600;color:var(--tx);letter-spacing:-.02em;line-height:1.2}
 .cs{font-size:11px;color:var(--muted);margin-top:4px}
@@ -68,23 +68,23 @@ canvas{max-width:100%}
 .tic-share{flex-wrap:wrap}
 
 /* info btn */
-.ib{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--brd);font-size:9px;color:var(--muted);cursor:pointer;background:transparent;flex-shrink:0;transition:all .15s}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--brd);font-size:11px;color:var(--muted);cursor:pointer;background:transparent;flex-shrink:0;transition:all .15s}
 .ib:hover{border-color:var(--blue);color:var(--blue)}
 
 /* tooltip */
-.tip{position:fixed;background:var(--surf2);border:1px solid #444c56;border-radius:var(--rl);padding:0;font-size:12px;color:var(--muted);max-width:300px;z-index:9999;display:none;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.tip{position:fixed;background:var(--surf2);border:1px solid #34486a;border-radius:var(--rl);padding:0;font-size:12px;color:var(--muted);max-width:300px;z-index:9999;display:none;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .tip-hd{padding:10px 14px 8px;border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:8px}
 .tip-name{font-size:12px;font-weight:600;color:var(--tx)}
-.tip-tag{font-size:9px;font-weight:500;padding:2px 7px;border-radius:4px;background:rgba(88,166,255,.15);color:var(--blue);flex-shrink:0}
+.tip-tag{font-size:11px;font-weight:500;padding:2px 7px;border-radius:4px;background:rgba(127,176,242,.15);color:var(--blue);flex-shrink:0}
 .tip-bd{padding:8px 14px;font-size:11px;color:var(--muted);line-height:1.7}
-.tip-insight{margin:6px 14px 10px;font-size:11px;color:#c9d1d9;background:rgba(88,166,255,.07);border-left:2px solid var(--blue);padding:6px 10px;border-radius:0 4px 4px 0;line-height:1.6}
+.tip-insight{margin:6px 14px 10px;font-size:11px;color:#c9d1d9;background:rgba(127,176,242,.07);border-left:2px solid var(--blue);padding:6px 10px;border-radius:0 4px 4px 0;line-height:1.6}
 
 /* table */
 .tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--brd)}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th{text-align:right;padding:8px 12px;background:var(--surf2);border-bottom:1px solid var(--brd);color:var(--muted);font-weight:500;white-space:nowrap;line-height:1.4}
 th:first-child{text-align:left}
-td{text-align:right;padding:7px 12px;border-bottom:1px solid #21262d;color:var(--tx);font-variant-numeric:tabular-nums}
+td{text-align:right;padding:7px 12px;border-bottom:1px solid #18243a;color:var(--tx);font-variant-numeric:tabular-nums}
 td:first-child{text-align:left;color:var(--muted)}
 tr:last-child td{border-bottom:none}
 tr:hover td{background:var(--surf2)}
@@ -98,12 +98,12 @@ tr:hover td{background:var(--surf2)}
 @media(max-width:600px){.tw table{font-size:11px}.tw th,.tw td{padding-left:4px;padding-right:4px}.tw th:first-child,.tw td:first-child{padding-left:8px}.tw td{white-space:nowrap}}
 
 /* badge */
-.badge{font-size:9px;padding:2px 6px;border-radius:4px;font-weight:500}
-.badge-green{background:rgba(63,185,80,.15);color:var(--green)}
-.badge-red{background:rgba(248,81,73,.15);color:var(--red)}
-.badge-blue{background:rgba(88,166,255,.15);color:var(--blue)}
-.badge-amber{background:rgba(210,153,34,.15);color:var(--amber)}
-.badge-purple{background:rgba(163,113,247,.15);color:var(--purple)}
+.badge{font-size:11px;padding:2px 6px;border-radius:4px;font-weight:500}
+.badge-green{background:rgba(95,194,154,.15);color:var(--green)}
+.badge-red{background:rgba(238,123,123,.15);color:var(--red)}
+.badge-blue{background:rgba(127,176,242,.15);color:var(--blue)}
+.badge-amber{background:rgba(220,174,98,.15);color:var(--amber)}
+.badge-purple{background:rgba(169,150,230,.15);color:var(--purple)}
 /* QT gauge */
 .qt-gauge{background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:16px 18px;margin-bottom:14px}
 .qt-title{font-size:12px;font-weight:600;color:var(--tx);margin-bottom:12px}
@@ -113,10 +113,10 @@ tr:hover td{background:var(--surf2)}
 .qt-val{font-size:12px;font-weight:600}
 .qt-bar-bg{height:9px;background:var(--surf2);border-radius:5px;overflow:hidden}
 .qt-bar-fill{height:100%;border-radius:5px;transition:width .5s}
-.qt-foot{display:flex;justify-content:space-between;font-size:10px;color:#484f58;margin-top:2px}
-.qt-interp{font-size:10px;color:var(--muted);background:var(--bg);border-radius:6px;padding:6px 10px;margin-top:8px;line-height:1.6;border-left:3px solid var(--brd)}
+.qt-foot{display:flex;justify-content:space-between;font-size:11px;color:#8191a8;margin-top:2px}
+.qt-interp{font-size:11px;color:var(--muted);background:var(--bg);border-radius:6px;padding:6px 10px;margin-top:8px;line-height:1.6;border-left:3px solid var(--brd)}
 .qt-bar-paused{border:1px dashed var(--red)!important;position:relative;}
-.qt-bar-paused::after{content:'QT 중단 — 순증가 중';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--red);font-weight:600;letter-spacing:.03em;white-space:nowrap;}
+.qt-bar-paused::after{content:'QT 중단 — 순증가 중';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--red);font-weight:600;letter-spacing:.03em;white-space:nowrap;}
 /* SOMA ladder */
 .ladder-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--surf2)}
 .ladder-row:last-child{border-bottom:none}
@@ -134,29 +134,29 @@ tr:hover td{background:var(--surf2)}
 .chg-box{background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);width:100%;max-width:680px;max-height:82vh;display:flex;flex-direction:column;box-shadow:0 16px 48px rgba(0,0,0,.55)}
 .chg-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--brd);flex-shrink:0}
 .chg-ti{font-size:14px;font-weight:600;color:var(--tx)}
-.chg-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.chg-sub{font-size:11px;color:var(--muted);margin-top:2px}
 .chg-x{background:transparent;border:1px solid var(--brd);border-radius:var(--r);color:var(--muted);cursor:pointer;font-size:13px;line-height:1;padding:6px 10px;flex-shrink:0}
 .chg-x:hover{background:var(--bg2);color:var(--tx)}
 .chg-bd{overflow-y:auto;overflow-x:hidden;padding:14px 16px 18px}
 .chg-day{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--brd)}
 .chg-day:first-child{margin-top:0;padding-top:0;border-top:0}
 .chg-date{font-size:12px;font-weight:600;color:var(--blue);white-space:nowrap}
-.chg-cnt{font-size:10px;color:var(--muted)}
-.chg-it{display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed rgba(48,54,61,.75)}
+.chg-cnt{font-size:11px;color:var(--muted)}
+.chg-it{display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed rgba(52,72,106,.75)}
 .chg-it:last-child{border-bottom:0}
-.chg-tag{flex-shrink:0;font-size:9.5px;font-weight:600;padding:2px 6px;border-radius:4px;margin-top:2px;height:fit-content;letter-spacing:.02em}
-.chg-tag.f{background:rgba(63,185,80,.14);color:var(--green)}
-.chg-tag.x{background:rgba(248,81,73,.13);color:var(--red)}
-.chg-tag.c{background:rgba(139,148,158,.15);color:var(--muted)}
+.chg-tag{flex-shrink:0;font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;margin-top:2px;height:fit-content;letter-spacing:.02em}
+.chg-tag.f{background:rgba(95,194,154,.14);color:var(--green)}
+.chg-tag.x{background:rgba(238,123,123,.13);color:var(--red)}
+.chg-tag.c{background:rgba(154,168,189,.15);color:var(--muted)}
 .chg-txt{min-width:0;font-size:12px;line-height:1.6;color:var(--tx);word-break:break-word}
 .chg-why{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.65}
-.chg-ft{font-size:10.5px;color:var(--muted);line-height:1.7;margin-top:16px;padding-top:12px;border-top:1px solid var(--brd)}
+.chg-ft{font-size:11px;color:var(--muted);line-height:1.7;margin-top:16px;padding-top:12px;border-top:1px solid var(--brd)}
 @media(max-width:480px){
   .chg-ov{padding:10px}
   .chg-box{max-height:88vh}
   .chg-bd{padding:12px 13px 16px}
   .chg-txt{font-size:11.5px}
-  .chg-why{font-size:10.5px}
+  .chg-why{font-size:11px}
 }
 
 @media(max-width:700px){
@@ -181,7 +181,7 @@ tr:hover td{background:var(--surf2)}
   .cc{padding:12px}
   .card{padding:10px 12px}
   .cv{font-size:16px}
-  .auction-explain{font-size:10px}
+  .auction-explain{font-size:11px}
 }
 @media(max-width:400px){
   .cards{grid-template-columns:minmax(0,1fr)}
@@ -197,25 +197,25 @@ tr:hover td{background:var(--surf2)}
 .sp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .sig{background:var(--surf2);border-radius:var(--r);padding:10px 12px}
 .sig-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-.sig-name{font-size:10px;color:var(--muted);font-weight:500}
+.sig-name{font-size:11px;color:var(--muted);font-weight:500}
 .sig-led{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .sig-val{font-size:16px;font-weight:600;color:var(--tx);letter-spacing:-.02em;margin-bottom:3px}
-.sig-desc{font-size:10px;color:var(--muted);line-height:1.5}
+.sig-desc{font-size:11px;color:var(--muted);line-height:1.5}
 .sig-bar{height:2px;background:var(--brd);border-radius:1px;margin-top:8px;overflow:hidden}
 .sig-bar-f{height:100%;border-radius:1px}
-.tdesc{background:rgba(88,166,255,0.04);border:1px solid rgba(88,166,255,0.18);border-radius:var(--rl);padding:14px 16px;margin-bottom:18px}
+.tdesc{background:rgba(127,176,242,0.04);border:1px solid rgba(127,176,242,0.18);border-radius:var(--rl);padding:14px 16px;margin-bottom:18px}
 .tdesc-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.tdesc-icon{width:30px;height:30px;border-radius:var(--r);background:rgba(88,166,255,0.12);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--blue);flex-shrink:0}
+.tdesc-icon{width:30px;height:30px;border-radius:var(--r);background:rgba(127,176,242,0.12);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--blue);flex-shrink:0}
 .tdesc-title{font-size:13px;font-weight:600;color:var(--tx)}
-.tdesc-src{font-size:10px;color:var(--blue);margin-top:2px}
+.tdesc-src{font-size:11px;color:var(--blue);margin-top:2px}
 .tdesc-body{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:10px}
 .tdesc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.tdesc-tag{font-size:10px;padding:2px 8px;border-radius:4px;background:var(--surf2);color:var(--muted);border:1px solid var(--brd)}
-.tdesc-tag.b{background:rgba(88,166,255,0.08);color:var(--blue);border-color:rgba(88,166,255,0.2)}
-.tdesc-tag.g{background:rgba(63,185,80,0.08);color:var(--green);border-color:rgba(63,185,80,0.2)}
-.tdesc-tag.r{background:rgba(248,81,73,0.08);color:var(--red);border-color:rgba(248,81,73,0.2)}
-.tdesc-tag.a{background:rgba(210,153,34,0.08);color:var(--amber);border-color:rgba(210,153,34,0.2)}
-.tdesc-rels{display:flex;flex-wrap:wrap;gap:14px;font-size:10px;color:var(--muted);padding-top:10px;border-top:1px solid var(--brd)}
+.tdesc-tag{font-size:11px;padding:2px 8px;border-radius:4px;background:var(--surf2);color:var(--muted);border:1px solid var(--brd)}
+.tdesc-tag.b{background:rgba(127,176,242,0.08);color:var(--blue);border-color:rgba(127,176,242,0.2)}
+.tdesc-tag.g{background:rgba(95,194,154,0.08);color:var(--green);border-color:rgba(95,194,154,0.2)}
+.tdesc-tag.r{background:rgba(238,123,123,0.08);color:var(--red);border-color:rgba(238,123,123,0.2)}
+.tdesc-tag.a{background:rgba(220,174,98,0.08);color:var(--amber);border-color:rgba(220,174,98,0.2)}
+.tdesc-rels{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--muted);padding-top:10px;border-top:1px solid var(--brd)}
 .cal{background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:12px 14px;margin-bottom:18px}
 .cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .cal-hdr h2{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
@@ -225,51 +225,51 @@ tr:hover td{background:var(--surf2)}
 .cal-nav button:hover{background:var(--surf2);color:var(--tx)}
 .cal-wrap{max-width:480px}
 .cal-dow-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-bottom:3px}
-.cal-dow{font-size:9px;color:var(--muted);text-align:center;padding:2px 0;font-weight:500}
+.cal-dow{font-size:11px;color:var(--muted);text-align:center;padding:2px 0;font-weight:500}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-bottom:10px}
-.cd{height:32px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:var(--muted);background:var(--surf2);cursor:default;position:relative}
+.cd{height:32px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted);background:var(--surf2);cursor:default;position:relative}
 .cd.empty{background:transparent}
 .cd.today{border:1px solid var(--blue);color:var(--blue);font-weight:600}
-.cd.fomc{background:rgba(163,113,247,0.2);color:#a371f7;font-weight:600}
-.cd.tax{background:rgba(248,81,73,0.2);color:var(--red);font-weight:600}
-.cd.qra{background:rgba(210,153,34,0.2);color:var(--amber);font-weight:600}
-.cd.matur{background:rgba(63,185,80,0.14);color:var(--green)}
-.cd.h41{background:rgba(88,166,255,0.1);color:var(--blue)}
+.cd.fomc{background:rgba(169,150,230,0.2);color:#a996e6;font-weight:600}
+.cd.tax{background:rgba(238,123,123,0.2);color:var(--red);font-weight:600}
+.cd.qra{background:rgba(220,174,98,0.2);color:var(--amber);font-weight:600}
+.cd.matur{background:rgba(95,194,154,0.14);color:var(--green)}
+.cd.h41{background:rgba(127,176,242,0.1);color:var(--blue)}
 .cd .ev{width:3px;height:3px;border-radius:50%;margin-top:1px}
 .cal-leg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.cl-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+.cl-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
 .cl-dot{width:7px;height:7px;border-radius:2px}
 .ev-list{display:flex;flex-direction:column;gap:4px;padding-top:10px;border-top:1px solid var(--brd)}
 .ev-item{display:flex;align-items:center;gap:7px;padding:6px 9px;background:var(--surf2);border-radius:6px}
-.ev-date{font-size:10px;color:var(--muted);width:34px;flex-shrink:0;font-weight:500}
+.ev-date{font-size:11px;color:var(--muted);width:34px;flex-shrink:0;font-weight:500}
 .ev-dot2{width:5px;height:5px;border-radius:50%;flex-shrink:0}
 .ev-name{font-size:11px;color:var(--tx);flex:1}
-.ev-badge{font-size:9px;padding:2px 5px;border-radius:3px;font-weight:500;flex-shrink:0}
-.eb-fomc{background:rgba(163,113,247,0.15);color:#a371f7}
-.eb-tax{background:rgba(248,81,73,0.15);color:var(--red)}
-.eb-qra{background:rgba(210,153,34,0.15);color:var(--amber)}
-.eb-matur{background:rgba(63,185,80,0.15);color:var(--green)}
-.eb-h41{background:rgba(88,166,255,0.12);color:var(--blue)}
-.ev-days{font-size:10px;color:var(--muted);flex-shrink:0}
+.ev-badge{font-size:11px;padding:2px 5px;border-radius:3px;font-weight:500;flex-shrink:0}
+.eb-fomc{background:rgba(169,150,230,0.15);color:#a996e6}
+.eb-tax{background:rgba(238,123,123,0.15);color:var(--red)}
+.eb-qra{background:rgba(220,174,98,0.15);color:var(--amber)}
+.eb-matur{background:rgba(95,194,154,0.15);color:var(--green)}
+.eb-h41{background:rgba(127,176,242,0.12);color:var(--blue)}
+.ev-days{font-size:11px;color:var(--muted);flex-shrink:0}
 .auction-explain{background:var(--surf2);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;font-size:11px;color:var(--muted);line-height:1.7}
 .auction-explain h3{font-size:11px;font-weight:600;color:var(--tx);margin-bottom:8px}
 .auction-step{display:flex;gap:10px;margin-bottom:6px}
-.auction-step-num{width:18px;height:18px;border-radius:50%;background:rgba(88,166,255,0.15);color:var(--blue);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.auction-step-num{width:18px;height:18px;border-radius:50%;background:rgba(127,176,242,0.15);color:var(--blue);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
 @media(max-width:700px){
   .sp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .cal-wrap{max-width:100%}
-  .cd{height:28px;font-size:9px}
+  .cd{height:28px;font-size:11px}
 }
 @media(max-width:400px){
   .sp-grid{grid-template-columns:minmax(0,1fr)}
-  .cd{height:24px;font-size:8px}
+  .cd{height:24px;font-size:11px}
 }
 
 /* SRF 신호등 */
-#srf-light{background:#30363d;transition:background .2s}
-#srf-light.green{background:#3fb950;box-shadow:0 0 12px rgba(63,185,80,0.4)}
-#srf-light.yellow{background:#d29922;box-shadow:0 0 12px rgba(210,153,34,0.4)}
-#srf-light.red{background:#f85149;box-shadow:0 0 12px rgba(248,81,73,0.4)}
+#srf-light{background:#24344d;transition:background .2s}
+#srf-light.green{background:#5fc29a;box-shadow:0 0 12px rgba(95,194,154,0.4)}
+#srf-light.yellow{background:#dcae62;box-shadow:0 0 12px rgba(220,174,98,0.4)}
+#srf-light.red{background:#ee7b7b;box-shadow:0 0 12px rgba(238,123,123,0.4)}
 /* 좁은 폭: 판정 사유가 세로로 눌리지 않게 기준 설명을 아랫줄로 */
 @media(max-width:600px){#srf-signal{flex-wrap:wrap}#srf-signal>div:last-child{flex:1 1 100%;max-width:none!important;border-left:0!important;border-top:1px solid var(--brd);padding:8px 0 0!important}}
 /* shock / lclor 토글 버튼 */
@@ -279,23 +279,77 @@ tr:hover td{background:var(--surf2)}
 
 .tdesc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--brd)}
 .tdesc-link{font-size:11px;color:var(--muted);text-decoration:none;padding:3px 8px;background:var(--bg2);border:1px solid var(--brd);border-radius:4px;transition:all .15s}
-.tdesc-link:hover{color:var(--tx);border-color:var(--blue);background:rgba(88,166,255,0.08)}
+.tdesc-link:hover{color:var(--tx);border-color:var(--blue);background:rgba(127,176,242,0.08)}
 
 /* TIC 국가 토글 버튼 */
 .tic-tog{font-size:11px;padding:4px 10px;border-radius:20px;cursor:pointer;transition:all .15s;background:transparent;font-family:inherit;}
 .tic-tog:hover{opacity:.85;}
+
+/* ── 짙은 네이비 보고서형 스타일(2026-12-23) — 위 기본 규칙을 덮어쓴다 ── */
+body{font-family:Pretendard,'Segoe UI Variable Text','Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased;background:#0b1220}
+.wrap{padding:28px 28px 56px}
+.hdr{border:0;padding:0;margin-bottom:24px}
+.hdr h1{font-size:22px;font-weight:650;letter-spacing:-.025em;line-height:1.3}
+.hsub{font-size:12px;color:var(--muted);margin-top:2px}
+.ts{font-size:12px;margin-right:6px}
+.rbtn{background:#111b2d;padding:7px 14px}
+.sp{padding:0;display:grid;grid-template-columns:264px minmax(0,1fr);overflow:hidden;margin-bottom:28px;border-radius:14px}
+.sp-hdr{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;margin:0;padding:24px;background:#14213a}
+.sp-hdr h2{font-size:12px;letter-spacing:0;text-transform:none;font-weight:500}
+.sp-overall{font-size:21px;font-weight:650;letter-spacing:-.03em;line-height:1.35;gap:10px;align-items:baseline;word-break:keep-all}
+.sp-dot{width:9px;height:9px}
+.sp-grid{gap:0}
+.sig{background:transparent;border-radius:0;padding:20px 18px;border-left:1px solid var(--brd);display:flex;flex-direction:column}
+.sig-name{font-size:12px}
+.sig-val{font-size:24px;font-weight:600;letter-spacing:-.035em;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.sig-desc{margin-bottom:12px;font-size:12px;line-height:1.55;word-break:keep-all}
+.sig-bar{margin-top:auto;height:3px;border-radius:2px}
+.tabs{gap:4px;margin-bottom:22px}
+.tab{font-size:14px;padding:10px 14px}
+.tab.on{font-weight:600;border-bottom-color:#eaf0f8}
+.tdesc{background:transparent;border:0;padding:0;margin-bottom:22px}
+.tdesc-icon{display:none}
+.tdesc-hdr{align-items:flex-end;justify-content:space-between;margin:0}
+.tdesc-title{font-size:18px;font-weight:650;letter-spacing:-.02em}
+.tdesc-src{font-size:12px;color:var(--muted)}
+.tdesc-body{font-size:13px;line-height:1.75;margin:14px 0 12px;color:#c3cede;max-width:82ch;word-break:keep-all}
+.tdesc:not(.open)>:not(.tdesc-hdr){display:none}
+.tdesc-tag,.tdesc-rels{font-size:12px}
+.tmore{flex-shrink:0;font:inherit;font-size:12px;color:var(--muted);background:transparent;border:1px solid var(--brd);border-radius:8px;padding:6px 12px;cursor:pointer;position:relative}
+.tmore::after{content:'';position:absolute;inset:-7px}
+.tmore:hover{color:var(--tx);border-color:#34486a}
+.stitle{font-size:14px;font-weight:600;color:var(--tx);letter-spacing:-.01em;text-transform:none;margin-bottom:10px}
+.cards{gap:1px;background:var(--surf);border:1px solid var(--brd);border-radius:14px;overflow:hidden}
+.card{border:0;border-radius:0;padding:18px 20px;box-shadow:0 0 0 1px var(--brd)}
+.card:hover{background:#14213a}
+.cl{font-size:12.5px}
+.cv{font-size:26px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.cs{font-size:12px;margin-top:6px}
+.cc,.qt-gauge,.cal{border-radius:14px;padding:20px}
+.ct{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.leg{font-size:12px;gap:16px}
+.ib{width:16px;height:16px;position:relative}.ib::after{content:'';position:absolute;inset:-10px}
+.tw{border-radius:14px}
+table{font-size:13px}
+th{background:#14213a;padding:10px 14px}
+td{padding:9px 14px;border-bottom-color:rgba(140,165,205,.09)}
+.shock-btn.on{color:#0b1220;font-weight:600}
+:focus-visible{outline:2px solid #7fb0f2;outline-offset:2px}
+@media(max-width:900px){.sp{grid-template-columns:minmax(0,1fr)}.sp-hdr{padding:18px}.sp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sig{border-left:0;box-shadow:0 0 0 .5px var(--brd);padding:14px}.sig-val{font-size:20px}}
+@media(max-width:700px){.wrap{padding:18px 14px 40px}.hdr h1{font-size:19px}.cv{font-size:21px}.card{padding:14px}.cc,.qt-gauge,.cal{padding:14px}.tab{font-size:13px;padding:10px 11px}.tdesc-title{font-size:16px}}
+@media(max-width:600px){.hdr>div:last-child{width:100%;justify-content:flex-start!important}.ts{width:100%;margin:0}.hdr .rbtn{flex:1;justify-content:center;text-align:center;padding:9px 6px}}
+@media(max-width:400px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-left">
-      <span class="dot"></span>
-      <h1>Fed Liquidity Dashboard</h1>
+      <div><h1>연준 유동성 대시보드</h1><div class="hsub">연준 · 재무부 · 뉴욕 연은 공개자료</div></div>
     </div>
     <div style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px">
       <span class="ts" id="ts">로딩 중...</span>
-      <a href="https://sweeet1-stock-agent.hf.space" target="_blank" rel="noopener" class="rbtn" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;color:var(--tx)">⚡ Stock Agent</a><button class="rbtn" onclick="chgOpen()">📋 업데이트 내역</button><button class="rbtn" onclick="loadAll()">↻ 새로고침</button>
+      <a href="https://sweeet1-stock-agent.hf.space" target="_blank" rel="noopener" class="rbtn" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;color:var(--tx)">Stock Agent</a><button class="rbtn" onclick="chgOpen()">업데이트 내역</button><button class="rbtn" onclick="loadAll()">↻ 새로고침</button>
     </div>
   </div>
 
@@ -304,12 +358,15 @@ tr:hover td{background:var(--surf2)}
     <div class="chg-box" role="dialog" aria-modal="true" aria-labelledby="chgTitle">
       <div class="chg-hd">
         <div>
-          <div class="chg-ti" id="chgTitle">📋 업데이트 내역</div>
-          <div class="chg-sub">2026-05-21 ~ 12-22 · 최근 주요 작업 중심</div>
+          <div class="chg-ti" id="chgTitle">업데이트 내역</div>
+          <div class="chg-sub">2026-05-21 ~ 12-23 · 최근 주요 작업 중심</div>
         </div>
         <button class="chg-x" onclick="chgClose()" aria-label="닫기">✕ 닫기</button>
       </div>
       <div class="chg-bd">
+
+        <div class="chg-day"><span class="chg-date">2026-12-23</span><span class="chg-cnt">1건</span></div>
+        <div class="chg-it"><span class="chg-tag c">UPDATE</span><span class="chg-txt">화면 디자인 전면 정리<span class="chg-why">색을 짙은 네이비로 통일하고 종합 판정을 맨 앞에 크게 두었다. 탭 설명은 접어 두고 「설명 펼치기」로 연다. 지표 숫자와 작은 글자를 키웠고, 경고가 아닌데 빨강이던 S&P 500·TGA 선과 TIC 2위 막대의 색을 바꿨다. 수치 계산은 그대로다.</span></span></div>
 
         <div class="chg-day"><span class="chg-date">2026-12-22</span><span class="chg-cnt">8건</span></div>
         <div class="chg-it"><span class="chg-tag x">FIX</span><span class="chg-txt">이번 분기 국채 발행액이 1조$ 적게 잡히던 것<span class="chg-why">이미 만기가 지난 단기물·현금관리 증권이 경매 목록에서 빠져 있었다. 4분기 6,737B$ → 7,737B$. 두 출처 사이에 빈 구간이 생기면 이제 화면에 알린다.</span></span></div>
@@ -415,11 +472,11 @@ tr:hover td{background:var(--surf2)}
 
   <!-- ── NL ── -->
   <div id="t-nl">
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">NL</div><div><div class="tdesc-title">Net Liquidity — 연준 실질 유동성</div><div class="tdesc-src">WALCL − TGA − RRP · FRED 주간/일간</div></div></div><div class="tdesc-body">Fed가 공급하는 유동성에서 재무부(TGA)와 MMF(RRP)가 흡수한 부분을 차감한 실질 시중 유동성. SPX와 약 0.7 상관관계. NL 방향 전환이 SPX 조정을 2~6주 선행. RRP가 $0에 수렴한 현재, NL 변화는 오직 WALCL(QT 속도)과 TGA(재정 수급)에 의해 결정됩니다.</div><div class="tdesc-tags"><span class="tdesc-tag b">QT 중단 시 NL↑</span><span class="tdesc-tag r">TGA 재충전 시 NL↓</span><span class="tdesc-tag g">RRP 소진 완료</span><span class="tdesc-tag ">부채한도 연동</span><span class="tdesc-tag a">Tax Day 계절성</span></div><div class="tdesc-rels"><span><span style="color:#58a6ff">→</span> NL↑ 시 SPX 우호</span><span><span style="color:#f85149">→</span> NL↓ 시 조정 선행</span><span><span style="color:#d29922">→</span> QRA 발행 구성과 연동</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WALCL" target="_blank">WALCL ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WDTGAL" target="_blank">TGA ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/RRPONTSYD" target="_blank">RRP ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WRESBAL" target="_blank">WRESBAL ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/SP500" target="_blank">SP500 ↗</a></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">NL</div><div><div class="tdesc-title">Net Liquidity — 연준 실질 유동성</div><div class="tdesc-src">WALCL − TGA − RRP · FRED 주간/일간</div></div></div><div class="tdesc-body">Fed가 공급하는 유동성에서 재무부(TGA)와 MMF(RRP)가 흡수한 부분을 차감한 실질 시중 유동성. SPX와 약 0.7 상관관계. NL 방향 전환이 SPX 조정을 2~6주 선행. RRP가 $0에 수렴한 현재, NL 변화는 오직 WALCL(QT 속도)과 TGA(재정 수급)에 의해 결정됩니다.</div><div class="tdesc-tags"><span class="tdesc-tag b">QT 중단 시 NL↑</span><span class="tdesc-tag r">TGA 재충전 시 NL↓</span><span class="tdesc-tag g">RRP 소진 완료</span><span class="tdesc-tag ">부채한도 연동</span><span class="tdesc-tag a">Tax Day 계절성</span></div><div class="tdesc-rels"><span><span style="color:#7fb0f2">→</span> NL↑ 시 SPX 우호</span><span><span style="color:#ee7b7b">→</span> NL↓ 시 조정 선행</span><span><span style="color:#dcae62">→</span> QRA 발행 구성과 연동</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WALCL" target="_blank">WALCL ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WDTGAL" target="_blank">TGA ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/RRPONTSYD" target="_blank">RRP ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WRESBAL" target="_blank">WRESBAL ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/SP500" target="_blank">SP500 ↗</a></div></div>
 
     <div class="sec">
       <div class="stitle">핵심 유동성 지표</div>
-      <div id="nl-fallback" style="display:none;font-size:11px;color:var(--amber);background:rgba(210,153,34,.1);border-left:3px solid var(--amber);border-radius:6px;padding:8px 10px;margin-bottom:10px;line-height:1.55"></div>
+      <div id="nl-fallback" style="display:none;font-size:11px;color:var(--amber);background:rgba(220,174,98,.1);border-left:3px solid var(--amber);border-radius:6px;padding:8px 10px;margin-bottom:10px;line-height:1.55"></div>
       <div class="cards">
         <div class="card">
           <div class="cl">Net Liquidity <button class="ib" onclick="tip('nl',this)">i</button></div>
@@ -447,25 +504,25 @@ tr:hover td{background:var(--surf2)}
       <div class="cc full">
         <div class="ct">NL vs S&P 500 <button class="ib" onclick="tip('nl',this)">i</button></div>
         <div class="leg">
-          <span><span class="ld" style="background:#58a6ff"></span>Net Liquidity (B$)</span>
-          <span><span class="ld" style="background:#f85149;height:2px;border-radius:0"></span>S&P 500</span>
+          <span><span class="ld" style="background:#7fb0f2"></span>Net Liquidity (B$)</span>
+          <span><span class="ld" style="background:#c9b48a;height:2px;border-radius:0"></span>S&P 500</span>
         </div>
         <div style="position:relative;height:260px"><canvas id="nlChart"></canvas></div>
       </div>
       <div class="cc">
-        <div class="ct">NL 구성 분해 <span style="font-size:10px;color:#484f58">(B$)</span> <button class="ib" onclick="tip('nl-comp',this)">i</button></div>
+        <div class="ct">NL 구성 분해 <span style="font-size:11px;color:#8191a8">(B$)</span> <button class="ib" onclick="tip('nl-comp',this)">i</button></div>
         <div class="leg">
-          <span><span class="ld" style="background:#58a6ff"></span>WALCL</span>
-          <span><span class="ld" style="background:#f85149"></span>TGA</span>
-          <span><span class="ld" style="background:#d29922"></span>RRP</span>
+          <span><span class="ld" style="background:#7fb0f2"></span>WALCL</span>
+          <span><span class="ld" style="background:#a08bd6"></span>TGA</span>
+          <span><span class="ld" style="background:#dcae62"></span>RRP</span>
         </div>
         <div style="position:relative;height:220px"><canvas id="compChart"></canvas></div>
       </div>
       <div class="cc">
         <div class="ct">지급준비금 (WRESBAL) <button class="ib" onclick="tip('wresbal',this)">i</button></div>
         <div class="leg">
-          <span><span class="ld" style="background:#3fb950"></span>준비금</span>
-          <span><span class="ld" style="background:#f85149;height:2px;border-radius:0"></span>LCLoR ~3T (범위 2.8~3.2T)</span>
+          <span><span class="ld" style="background:#5fc29a"></span>준비금</span>
+          <span><span class="ld" style="background:#ee7b7b;height:2px;border-radius:0"></span>LCLoR ~3T (범위 2.8~3.2T)</span>
         </div>
         <div style="position:relative;height:220px"><canvas id="resChart"></canvas></div>
       </div>
@@ -473,17 +530,17 @@ tr:hover td{background:var(--surf2)}
     <div class="sec">
       <div class="stitle" id="nl-table-title">최근 30일 데이터</div>
       <div class="tw"><table>
-        <thead><tr><th>날짜</th><th>WALCL (B)<span style="font-size:9px;color:var(--muted)"> *주간</span><br><span id="th-walcl" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>TGA (B)<span id="th-tga-freq" style="font-size:9px;color:var(--muted)"> 일간</span><br><span id="th-tga" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>RRP (B)<span style="font-size:9px;color:var(--muted)"> 일간</span><br><span id="th-rrp" style="font-size:9px;font-weight:400;color:var(--muted)">—</span></th><th>NL (B)</th><th id="th-nl-delta">DoD</th></tr></thead>
+        <thead><tr><th>날짜</th><th>WALCL (B)<span style="font-size:11px;color:var(--muted)"> *주간</span><br><span id="th-walcl" style="font-size:11px;font-weight:400;color:var(--muted)">—</span></th><th>TGA (B)<span id="th-tga-freq" style="font-size:11px;color:var(--muted)"> 일간</span><br><span id="th-tga" style="font-size:11px;font-weight:400;color:var(--muted)">—</span></th><th>RRP (B)<span style="font-size:11px;color:var(--muted)"> 일간</span><br><span id="th-rrp" style="font-size:11px;font-weight:400;color:var(--muted)">—</span></th><th>NL (B)</th><th id="th-nl-delta">DoD</th></tr></thead>
         <tbody id="nlTbody"><tr><td colspan="6" class="loading">로딩 중...</td></tr></tbody>
       </table></div>
-      <div style="font-size:10px;color:var(--muted);margin-top:6px;padding:0 4px">* WALCL은 수요일 기준으로 목요일에 발표된다. 그 사이 날짜의 행은 직전 주간값을 유지한다.</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;padding:0 4px">* WALCL은 수요일 기준으로 목요일에 발표된다. 그 사이 날짜의 행은 직전 주간값을 유지한다.</div>
     </div>
   </div>
 
   <!-- ── RATES ── -->
   <div id="t-rates" style="display:none">
 
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">IR</div><div><div class="tdesc-title">단기금리 · 스프레드 — 자금시장 온도계</div><div class="tdesc-src">SOFR · IORB · DTB3 · EFFR · T10Y2Y · FRED</div></div></div><div class="tdesc-body">Fed 정책금리가 실제 시장에서 어떻게 작동하는지 확인하는 탭. SOFR-IORB 스프레드가 음수 확대 시 담보 자금 공급 과잉(유동성 완화). 10Y-2Y 장단기 역전 해소 이후 실업률 본격 상승 패턴을 역사적으로 반복. 4개 금리가 좁은 범위에서 수렴하면 정책이 의도대로 작동 중.</div><div class="tdesc-tags"><span class="tdesc-tag b">SOFR = repo 기준</span><span class="tdesc-tag g">IORB = 금리 하단</span><span class="tdesc-tag a">역전 해소 주목</span><span class="tdesc-tag r">침체 선행지표</span><span class="tdesc-tag ">MMF 자금 방향</span></div><div class="tdesc-rels"><span><span style="color:#58a6ff">→</span> SOFR 급등 = repo 경색</span><span><span style="color:#f85149">→</span> 10Y-2Y 재역전 = 침체 신호</span><span><span style="color:#d29922">→</span> T-Bill > RRP = MMF 시장 이동</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/SOFR" target="_blank">SOFR ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/IORB" target="_blank">IORB ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/DTB3" target="_blank">DTB3 ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/EFFR" target="_blank">EFFR ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank">T10Y2Y ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/RPONTTLD" target="_blank">RPONTTLD ↗</a></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">IR</div><div><div class="tdesc-title">단기금리 · 스프레드 — 자금시장 온도계</div><div class="tdesc-src">SOFR · IORB · DTB3 · EFFR · T10Y2Y · FRED</div></div></div><div class="tdesc-body">Fed 정책금리가 실제 시장에서 어떻게 작동하는지 확인하는 탭. SOFR-IORB 스프레드가 음수 확대 시 담보 자금 공급 과잉(유동성 완화). 10Y-2Y 장단기 역전 해소 이후 실업률 본격 상승 패턴을 역사적으로 반복. 4개 금리가 좁은 범위에서 수렴하면 정책이 의도대로 작동 중.</div><div class="tdesc-tags"><span class="tdesc-tag b">SOFR = repo 기준</span><span class="tdesc-tag g">IORB = 금리 하단</span><span class="tdesc-tag a">역전 해소 주목</span><span class="tdesc-tag r">침체 선행지표</span><span class="tdesc-tag ">MMF 자금 방향</span></div><div class="tdesc-rels"><span><span style="color:#7fb0f2">→</span> SOFR 급등 = repo 경색</span><span><span style="color:#ee7b7b">→</span> 10Y-2Y 재역전 = 침체 신호</span><span><span style="color:#dcae62">→</span> T-Bill > RRP = MMF 시장 이동</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/SOFR" target="_blank">SOFR ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/IORB" target="_blank">IORB ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/DTB3" target="_blank">DTB3 ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/EFFR" target="_blank">EFFR ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank">T10Y2Y ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/RPONTTLD" target="_blank">RPONTTLD ↗</a></div></div>
     <div class="sec">
       <div class="stitle">단기금리 · 스프레드</div>
       <div class="cards">
@@ -497,16 +554,16 @@ tr:hover td{background:var(--surf2)}
     <div class="cc">
       <div class="ct">SOFR · IORB · T-Bill · EFFR 추이</div>
       <div class="leg">
-        <span><span class="ld" style="background:#58a6ff"></span>SOFR</span>
-        <span><span class="ld" style="background:#3fb950"></span>IORB</span>
-        <span><span class="ld" style="background:#d29922"></span>T-Bill 3M</span>
-        <span><span class="ld" style="background:#f85149"></span>EFFR</span>
+        <span><span class="ld" style="background:#7fb0f2"></span>SOFR</span>
+        <span><span class="ld" style="background:#5fc29a"></span>IORB</span>
+        <span><span class="ld" style="background:#dcae62"></span>T-Bill 3M</span>
+        <span><span class="ld" style="background:#ee7b7b"></span>EFFR</span>
       </div>
       <div style="position:relative;height:280px"><canvas id="ratesChart"></canvas></div>
     </div>
     <div class="cc">
       <div class="ct">10Y − 2Y 장단기 금리차 <button class="ib" onclick="tip('yield',this)">i</button><span id="yield-fail" style="font-weight:400;color:var(--amber);margin-left:6px"></span></div>
-      <div class="leg"><span><span class="ld" style="background:#58a6ff"></span>10Y−2Y (%)</span></div>
+      <div class="leg"><span><span class="ld" style="background:#7fb0f2"></span>10Y−2Y (%)</span></div>
       <div style="position:relative;height:200px"><canvas id="yieldChart"></canvas></div>
     </div>
   <!-- ── SRF (금리·자금시장 하단) ── -->
@@ -520,7 +577,7 @@ tr:hover td{background:var(--surf2)}
         <div id="srf-level" style="font-size:13px;font-weight:500;color:var(--tx)">—</div>
         <div id="srf-reason" style="font-size:11px;color:var(--muted)">로딩 중...</div>
       </div>
-      <div style="font-size:10px;color:var(--muted);line-height:1.5;max-width:240px;border-left:1px solid var(--brd);padding-left:10px">
+      <div style="font-size:11px;color:var(--muted);line-height:1.5;max-width:240px;border-left:1px solid var(--brd);padding-left:10px">
         GREEN: SRF&lt;$0.1B + 스프레드≤-3bp · 여유<br>
         YELLOW: SRF≥$0.1B 또는 스프레드&gt;-3bp · 주의<br>
         RED: SRF&gt;$10B 또는 스프레드&gt;+5bp · 경고
@@ -534,20 +591,20 @@ tr:hover td{background:var(--surf2)}
       <div class="card"><div class="cl">SOFR99 갭</div><div class="cv" id="c-sofr99-gap">—</div><div class="cs" id="s-sofr99-gap">bp · 꼬리압력</div></div>
     </div>
     <div class="ct" style="margin-top:18px">SOFR − IORB 스프레드 (90일) <button class="ib" onclick="tip('sofr-iorb-bp',this)">i</button></div>
-    <div class="leg"><span><span class="ld" style="background:#58a6ff"></span>SOFR-IORB (bp)</span></div>
+    <div class="leg"><span><span class="ld" style="background:#7fb0f2"></span>SOFR-IORB (bp)</span></div>
     <div style="position:relative;height:180px"><canvas id="srfSpreadChart"></canvas></div>
-    <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">0bp 기준선 돌파가 반복되면 레포 시장 경직 신호. 2019.9 스파이크 이전에도 8월부터 스프레드가 +2~5bp로 부풀어 있었음.</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5">0bp 기준선 돌파가 반복되면 레포 시장 경직 신호. 2019.9 스파이크 이전에도 8월부터 스프레드가 +2~5bp로 부풀어 있었음.</div>
     <div class="ct" style="margin-top:18px">TGCR − 기준금리 하단 (%p) <span id="tgcr-last" style="font-weight:400;color:var(--muted);margin-left:6px"></span></div>
-    <div class="leg"><span><span class="ld" style="background:#00b0f0"></span>TGCR</span><span><span class="ld" style="background:#f85149"></span>IORB</span><span><span class="ld" style="background:#f0883e"></span>EFFR</span><span><span class="ld" style="background:#d070d0"></span>RRP</span><span><span class="ld" style="background:#3fb950"></span>SRF 최소·FIMA 익일물 0.25</span><span><span class="ld" style="background:#79c0ff"></span>FIMA 7일물 0.40</span></div>
+    <div class="leg"><span><span class="ld" style="background:#6fd0e0"></span>TGCR</span><span><span class="ld" style="background:#ee7b7b"></span>IORB</span><span><span class="ld" style="background:#e8a06a"></span>EFFR</span><span><span class="ld" style="background:#cf93d6"></span>RRP</span><span><span class="ld" style="background:#5fc29a"></span>SRF 최소·FIMA 익일물 0.25</span><span><span class="ld" style="background:#a5caf7"></span>FIMA 7일물 0.40</span></div>
     <div style="position:relative;height:240px"><canvas id="tgcrFloorChart"></canvas></div>
-    <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">각 금리 − 연방기금 목표 하단(DFEDTARL, TGCR은 NY Fed).  TGCR이 IORB 점선(0.15) 위로 올라서면 담보 자금 압력, 0.25(SRF 최소) 근접 시 레포 경색 신호. 0.25·0.40 기준선은 하드코딩이라 FOMC 금리 변경 시 갱신 필요.</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5">각 금리 − 연방기금 목표 하단(DFEDTARL, TGCR은 NY Fed).  TGCR이 IORB 점선(0.15) 위로 올라서면 담보 자금 압력, 0.25(SRF 최소) 근접 시 레포 경색 신호. 0.25·0.40 기준선은 하드코딩이라 FOMC 금리 변경 시 갱신 필요.</div>
     <div class="ct" style="margin-top:18px">SOFR 거래량 (조 달러) <span id="sofrvol-last" style="font-weight:400;color:var(--muted);margin-left:6px"></span></div>
-    <div class="leg"><span><span class="ld" style="background:#4a9be0"></span>SOFR 거래량 (SOFRVOL)</span><span><span class="ld" style="background:#fff;border:1px solid #1f6f8b"></span>분기말 마지막 거래일</span></div>
+    <div class="leg"><span><span class="ld" style="background:#7fb0f2"></span>SOFR 거래량 (SOFRVOL)</span><span><span class="ld" style="background:#fff;border:1px solid #4a7cc4"></span>분기말 마지막 거래일</span></div>
     <div style="position:relative;height:220px"><canvas id="sofrVolChart"></canvas></div>
-    <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">SOFR 산출 기준 일일 레포 거래량(FRED SOFRVOL, 십억$ → 조$ 환산). 분기말에 일시 급증하는 패턴이 반복되며, 추세 하락은 담보 자금 수요 위축 신호.</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5">SOFR 산출 기준 일일 레포 거래량(FRED SOFRVOL, 십억$ → 조$ 환산). 분기말에 일시 급증하는 패턴이 반복되며, 추세 하락은 담보 자금 수요 위축 신호.</div>
     <div class="ct" style="margin-top:14px">SRF 일일 이용액 (90일)</div>
     <div style="position:relative;height:140px"><canvas id="srfUtilChart"></canvas></div>
-    <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">초록 = $0.1B 미만(시험 거래 포함) / 노랑 = $0.1B 이상 / 빨강 = $10B 초과. 분기말(quarter-end) $5~30B 일시 발생은 정상 범위.</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5">초록 = $0.1B 미만(시험 거래 포함) / 노랑 = $0.1B 이상 / 빨강 = $10B 초과. 분기말(quarter-end) $5~30B 일시 발생은 정상 범위.</div>
   </div>
 
   </div>
@@ -555,7 +612,7 @@ tr:hover td{background:var(--surf2)}
   <!-- ── H41 ── -->
   <div id="t-h41" style="display:none">
 
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">H41</div><div><div class="tdesc-title">H.4.1 — 연준 대차대조표 상세</div><div class="tdesc-src">TREAST · WSHOMCB · H41RESPPALDKNWW · WLCFLPCL · FRED 주간</div></div></div><div class="tdesc-body">매주 수요일 기준 대차대조표, 목요일 16:30 ET 발표 (FRED 반영은 통상 목 저녁~금 오전). UST·MBS 보유 변화로 QT 종료(2025-12-01) 이후 대차대조표 방향 확인. BTFP는 2023년 SVB 사태 때 연 긴급 창구로, 2024-03 신규 대출을 마치고 2025-03 만기로 끝났다. Discount Window 잔액 급등 시 특정 은행의 유동성 압박 또는 광범위한 시장 스트레스 신호.</div><div class="tdesc-tags"><span class="tdesc-tag b">보유 추이 주시</span><span class="tdesc-tag g">BTFP 종료</span><span class="tdesc-tag r">DW 급증 = 위기</span><span class="tdesc-tag ">MBS 감소 완만</span><span class="tdesc-tag a">주간 발표</span></div><div class="tdesc-rels"><span><span style="color:#58a6ff">→</span> UST 증가 = 준비금 공급 확대</span><span><span style="color:#f85149">→</span> DW 급등 = 은행 스트레스</span><span><span style="color:#3fb950">→</span> BTFP는 2025-03 종료</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/TREAST" target="_blank">TREAST ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WSHOMCB" target="_blank">WSHOMCB ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/H41RESPPALDKNWW" target="_blank">BTFP ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WLCFLPCL" target="_blank">WLCFLPCL ↗</a><a class="tdesc-link" href="https://www.federalreserve.gov/releases/h41/" target="_blank">H.4.1 원문 ↗</a></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">H41</div><div><div class="tdesc-title">H.4.1 — 연준 대차대조표 상세</div><div class="tdesc-src">TREAST · WSHOMCB · H41RESPPALDKNWW · WLCFLPCL · FRED 주간</div></div></div><div class="tdesc-body">매주 수요일 기준 대차대조표, 목요일 16:30 ET 발표 (FRED 반영은 통상 목 저녁~금 오전). UST·MBS 보유 변화로 QT 종료(2025-12-01) 이후 대차대조표 방향 확인. BTFP는 2023년 SVB 사태 때 연 긴급 창구로, 2024-03 신규 대출을 마치고 2025-03 만기로 끝났다. Discount Window 잔액 급등 시 특정 은행의 유동성 압박 또는 광범위한 시장 스트레스 신호.</div><div class="tdesc-tags"><span class="tdesc-tag b">보유 추이 주시</span><span class="tdesc-tag g">BTFP 종료</span><span class="tdesc-tag r">DW 급증 = 위기</span><span class="tdesc-tag ">MBS 감소 완만</span><span class="tdesc-tag a">주간 발표</span></div><div class="tdesc-rels"><span><span style="color:#7fb0f2">→</span> UST 증가 = 준비금 공급 확대</span><span><span style="color:#ee7b7b">→</span> DW 급등 = 은행 스트레스</span><span><span style="color:#5fc29a">→</span> BTFP는 2025-03 종료</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/TREAST" target="_blank">TREAST ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WSHOMCB" target="_blank">WSHOMCB ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/H41RESPPALDKNWW" target="_blank">BTFP ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/WLCFLPCL" target="_blank">WLCFLPCL ↗</a><a class="tdesc-link" href="https://www.federalreserve.gov/releases/h41/" target="_blank">H.4.1 원문 ↗</a></div></div>
     <div class="sec">
       <div class="stitle">H.4.1 — 연준 대차대조표</div>
       <div class="cards">
@@ -574,7 +631,7 @@ tr:hover td{background:var(--surf2)}
         <div class="qt-foot"><span>0</span><span>눈금 50B$</span></div>
       </div>
       <div class="qt-row">
-        <div class="qt-head"><span class="qt-label">MBS 감소 <span style="font-size:10px;color:#484f58">(자연감소)</span></span><span class="qt-val" id="c-qt-mbs-val" style="color:var(--green)">—</span></div>
+        <div class="qt-head"><span class="qt-label">MBS 감소 <span style="font-size:11px;color:#8191a8">(자연감소)</span></span><span class="qt-val" id="c-qt-mbs-val" style="color:var(--green)">—</span></div>
         <div class="qt-bar-bg"><div class="qt-bar-fill" id="qt-bar-mbs" style="width:0%;background:var(--green)"></div></div>
         <div class="qt-foot"><span>0</span><span>눈금 50B$</span></div>
       </div>
@@ -582,13 +639,13 @@ tr:hover td{background:var(--surf2)}
     </div>
     <div class="two">
       <div class="cc">
-        <div class="ct">UST · MBS 보유 추이 <span style="font-size:10px;color:#484f58">(전체 · 2009~ · B$)</span></div>
-        <div class="leg"><span><span class="ld" style="background:#58a6ff"></span>UST</span><span><span class="ld" style="background:#3fb950"></span>MBS</span></div>
+        <div class="ct">UST · MBS 보유 추이 <span style="font-size:11px;color:#8191a8">(전체 · 2009~ · B$)</span></div>
+        <div class="leg"><span><span class="ld" style="background:#7fb0f2"></span>UST</span><span><span class="ld" style="background:#5fc29a"></span>MBS</span></div>
         <div style="position:relative;height:240px"><canvas id="ustChart"></canvas></div>
       </div>
       <div class="cc">
-        <div class="ct">Discount Window 추이 <span style="font-size:10px;color:#484f58">(WLCFLPCL · 5년)</span></div>
-        <div class="leg"><span><span class="ld" style="background:#d29922"></span>DW (B$)</span></div>
+        <div class="ct">Discount Window 추이 <span style="font-size:11px;color:#8191a8">(WLCFLPCL · 5년)</span></div>
+        <div class="leg"><span><span class="ld" style="background:#dcae62"></span>DW (B$)</span></div>
         <div style="position:relative;height:240px"><canvas id="dwChart"></canvas></div>
       </div>
     </div>
@@ -602,21 +659,21 @@ tr:hover td{background:var(--surf2)}
     </div>
     <div class="two" style="margin-bottom:14px">
       <div class="cc">
-        <div class="ct">UST 잔존만기 구간별 분포 <span style="font-size:10px;color:#484f58">(B$)</span></div>
+        <div class="ct">UST 잔존만기 구간별 분포 <span style="font-size:11px;color:#8191a8">(B$)</span></div>
         <div style="margin-top:10px">
           <div class="ladder-row"><span class="ladder-lbl">~1Y</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-lt1y" style="width:0%;background:var(--amber)"></div></div><span class="ladder-amt" id="la-lt1y" style="color:var(--amber)">—</span></div>
           <div class="ladder-row"><span class="ladder-lbl">1~3Y</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-y1to3" style="width:0%;background:var(--blue)"></div></div><span class="ladder-amt" id="la-y1to3" style="color:var(--blue)">—</span></div>
           <div class="ladder-row"><span class="ladder-lbl">3~5Y</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-y3to5" style="width:0%;background:var(--blue)"></div></div><span class="ladder-amt" id="la-y3to5" style="color:var(--blue)">—</span></div>
-          <div class="ladder-row"><span class="ladder-lbl">5~7Y</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-y5to7" style="width:0%;background:#388bfd"></div></div><span class="ladder-amt" id="la-y5to7" style="color:#388bfd">—</span></div>
-          <div class="ladder-row"><span class="ladder-lbl">7~10Y</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-y7to10" style="width:0%;background:#388bfd"></div></div><span class="ladder-amt" id="la-y7to10" style="color:#388bfd">—</span></div>
-          <div class="ladder-row"><span class="ladder-lbl">10~20Y</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-y10to20" style="width:0%;background:#3d444d"></div></div><span class="ladder-amt" id="la-y10to20" style="color:var(--muted)">—</span></div>
-          <div class="ladder-row"><span class="ladder-lbl">20Y+</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-gt20y" style="width:0%;background:#3d444d"></div></div><span class="ladder-amt" id="la-gt20y" style="color:var(--muted)">—</span></div>
+          <div class="ladder-row"><span class="ladder-lbl">5~7Y</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-y5to7" style="width:0%;background:#5f8fd0"></div></div><span class="ladder-amt" id="la-y5to7" style="color:#5f8fd0">—</span></div>
+          <div class="ladder-row"><span class="ladder-lbl">7~10Y</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-y7to10" style="width:0%;background:#5f8fd0"></div></div><span class="ladder-amt" id="la-y7to10" style="color:#5f8fd0">—</span></div>
+          <div class="ladder-row"><span class="ladder-lbl">10~20Y</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-y10to20" style="width:0%;background:#48638f"></div></div><span class="ladder-amt" id="la-y10to20" style="color:var(--muted)">—</span></div>
+          <div class="ladder-row"><span class="ladder-lbl">20Y+</span><div class="ladder-bar-bg"><div class="ladder-bar-fill" id="lb-gt20y" style="width:0%;background:#48638f"></div></div><span class="ladder-amt" id="la-gt20y" style="color:var(--muted)">—</span></div>
         </div>
         <div class="qt-interp" id="c-soma-wam" style="margin-top:10px">가중평균 잔존만기: —</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px">
         <div class="cc" style="flex:1">
-          <div class="ct">향후 12개월 월별 만기 <span style="font-size:10px;color:#484f58">(B$)</span></div>
+          <div class="ct">향후 12개월 월별 만기 <span style="font-size:11px;color:#8191a8">(B$)</span></div>
           <div style="position:relative;height:160px"><canvas id="somaMonthlyChart"></canvas></div>
           <div class="qt-interp" id="c-soma-12m" style="margin-top:8px">12개월 합계: —</div>
         </div>
@@ -633,7 +690,7 @@ tr:hover td{background:var(--surf2)}
   <!-- ── M2 ── -->
   <div id="t-m2" style="display:none">
 
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">M2</div><div><div class="tdesc-title">M2 통화량 — 인플레이션 선행지표</div><div class="tdesc-src">M2SL · FRED 월간</div></div></div><div class="tdesc-body">광의 통화(현금+요구불+저축성예금+MMF+소액 정기예금). YoY 성장률이 인플레이션을 6~12개월 선행. 2022~2023년 사상 첫 마이너스 전환 이후 회복 중. 급격한 반등은 인플레 재점화 우려, 지속 부진은 경기 냉각 심화 신호.</div><div class="tdesc-tags"><span class="tdesc-tag r">YoY +5% = 인플레 우려</span><span class="tdesc-tag a">YoY 마이너스 = 수축</span><span class="tdesc-tag b">6~12개월 선행</span><span class="tdesc-tag g">Fed 정책 결과물</span></div><div class="tdesc-rels"><span><span style="color:#f85149">→</span> 급반등 시 인플레 재점화</span><span><span style="color:#58a6ff">→</span> 수축 지속 = 경기 냉각</span><span><span style="color:#d29922">→</span> 현재 회복 속도 주시</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/M2SL" target="_blank">M2SL ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/GDP" target="_blank">GDP ↗</a></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">M2</div><div><div class="tdesc-title">M2 통화량 — 인플레이션 선행지표</div><div class="tdesc-src">M2SL · FRED 월간</div></div></div><div class="tdesc-body">광의 통화(현금+요구불+저축성예금+MMF+소액 정기예금). YoY 성장률이 인플레이션을 6~12개월 선행. 2022~2023년 사상 첫 마이너스 전환 이후 회복 중. 급격한 반등은 인플레 재점화 우려, 지속 부진은 경기 냉각 심화 신호.</div><div class="tdesc-tags"><span class="tdesc-tag r">YoY +5% = 인플레 우려</span><span class="tdesc-tag a">YoY 마이너스 = 수축</span><span class="tdesc-tag b">6~12개월 선행</span><span class="tdesc-tag g">Fed 정책 결과물</span></div><div class="tdesc-rels"><span><span style="color:#ee7b7b">→</span> 급반등 시 인플레 재점화</span><span><span style="color:#7fb0f2">→</span> 수축 지속 = 경기 냉각</span><span><span style="color:#dcae62">→</span> 현재 회복 속도 주시</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fred.stlouisfed.org/series/M2SL" target="_blank">M2SL ↗</a><a class="tdesc-link" href="https://fred.stlouisfed.org/series/GDP" target="_blank">GDP ↗</a></div></div>
     <div class="sec">
       <div class="stitle">M2 통화량</div>
       <div class="cards">
@@ -643,12 +700,12 @@ tr:hover td{background:var(--surf2)}
     </div>
     <div class="cc">
       <div class="ct">M2 통화량 추이 (24개월)</div>
-      <div class="leg"><span><span class="ld" style="background:#a371f7"></span>M2 (B$)</span></div>
+      <div class="leg"><span><span class="ld" style="background:#a996e6"></span>M2 (B$)</span></div>
       <div style="position:relative;height:240px"><canvas id="m2Chart"></canvas></div>
     </div>
     <div class="cc">
       <div class="ct">M2 YoY 증감률</div>
-      <div class="leg"><span><span class="ld" style="background:#a371f7"></span>YoY (%)</span></div>
+      <div class="leg"><span><span class="ld" style="background:#a996e6"></span>YoY (%)</span></div>
       <div style="position:relative;height:200px"><canvas id="m2yoyChart"></canvas></div>
     </div>
   <!-- ── LCLoR (통화·준비금 하단) ── -->
@@ -661,15 +718,15 @@ tr:hover td{background:var(--surf2)}
       <button class="shock-btn" id="lclor-mode-gdp" onclick="switchLCLoR('reserves_gdp',this)">Reserves/GDP 8%</button>
       <span style="display:inline-flex;align-items:center;gap:10px"><button class="shock-btn" id="lclor-mode-bank" onclick="switchLCLoR('bank_assets',this)">은행자산 대비</button><button class="ib" onclick="tip('lclor-mode',this)">i</button></span>
     </div>
-    <div style="font-size:10px;color:var(--muted);margin-bottom:14px;line-height:1.5">기준마다 결과가 다를 수 있음: Fed 기준(절대 금액 $2.8~3.2T)은 파월이 명시한 밴드. Reserves/GDP 기준은 경제 규모 연동 — 명목 GDP 성장 시 LCLoR도 비례 증가. 은행자산 대비 기준은 은행 시스템 크기 연동 — 9·10·11% 구분은 시장분석가 Conks.Plumbing의 분류이며 연준 공식 기준이 아님. 교차 검증 권장.</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:14px;line-height:1.5">기준마다 결과가 다를 수 있음: Fed 기준(절대 금액 $2.8~3.2T)은 파월이 명시한 밴드. Reserves/GDP 기준은 경제 규모 연동 — 명목 GDP 성장 시 LCLoR도 비례 증가. 은행자산 대비 기준은 은행 시스템 크기 연동 — 9·10·11% 구분은 시장분석가 Conks.Plumbing의 분류이며 연준 공식 기준이 아님. 교차 검증 권장.</div>
     <!-- 게이지 (크게, 눈금 포함) -->
     <div style="display:flex;align-items:center;gap:28px;margin-bottom:20px;flex-wrap:wrap;padding:10px 0">
       <svg id="lclor-gauge" viewBox="0 0 200 120" style="width:200px;height:120px;flex-shrink:0">
-        <path d="M 20.0 100.0 A 80 80 0 0 1 180.0 100.0" fill="none" stroke="#21262d" stroke-width="18" stroke-linecap="round"/>
-        <path d="M 20.0 100.0 A 80 80 0 0 1 75.3 23.9" fill="none" stroke="#3fb950" stroke-width="18" stroke-linecap="butt"/>
-        <path d="M 75.3 23.9 A 80 80 0 0 1 147.0 35.3" fill="none" stroke="#d29922" stroke-width="18"/>
-        <path d="M 147.0 35.3 A 80 80 0 0 1 171.3 63.7" fill="none" stroke="#e3793a" stroke-width="18"/>
-        <path d="M 171.3 63.7 A 80 80 0 0 1 180.0 100.0" fill="none" stroke="#f85149" stroke-width="18" stroke-linecap="butt"/>
+        <path d="M 20.0 100.0 A 80 80 0 0 1 180.0 100.0" fill="none" stroke="#18243a" stroke-width="18" stroke-linecap="round"/>
+        <path d="M 20.0 100.0 A 80 80 0 0 1 75.3 23.9" fill="none" stroke="#5fc29a" stroke-width="18" stroke-linecap="butt"/>
+        <path d="M 75.3 23.9 A 80 80 0 0 1 147.0 35.3" fill="none" stroke="#dcae62" stroke-width="18"/>
+        <path d="M 147.0 35.3 A 80 80 0 0 1 171.3 63.7" fill="none" stroke="#e39a6a" stroke-width="18"/>
+        <path d="M 171.3 63.7 A 80 80 0 0 1 180.0 100.0" fill="none" stroke="#ee7b7b" stroke-width="18" stroke-linecap="butt"/>
         <line id="lclor-needle" x1="100" y1="100" x2="100" y2="28" stroke="var(--tx)" stroke-width="3" stroke-linecap="round"/>
         <circle cx="100" cy="100" r="5" fill="var(--tx)"/>
       </svg>
@@ -680,9 +737,9 @@ tr:hover td{background:var(--surf2)}
       </div>
     </div>
     <div class="ct"><span id="lclor-chart-title">Reserves/GDP 추이 (24개월)</span> <button class="ib" onclick="tip('lclor-calc',this)">i</button></div>
-    <div class="leg" id="lclor-leg"><span><span class="ld" style="background:#58a6ff"></span>Reserves/GDP %</span></div>
+    <div class="leg" id="lclor-leg"><span><span class="ld" style="background:#7fb0f2"></span>Reserves/GDP %</span></div>
     <div style="position:relative;height:180px"><canvas id="lclorChart"></canvas></div>
-    <div id="lclor-note" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">파란 실선이 8% scarce 기준선에 접근하면 준비금 부족 신호 — Fed는 2025-12-01 QT(대차대조표 축소)를 종료했고, 이 선에 가까워질수록 추가 준비금 공급 압력이 커진다.</div>
+    <div id="lclor-note" style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5">파란 실선이 8% scarce 기준선에 접근하면 준비금 부족 신호 — Fed는 2025-12-01 QT(대차대조표 축소)를 종료했고, 이 선에 가까워질수록 추가 준비금 공급 압력이 커진다.</div>
   </div>
 
   </div>
@@ -690,7 +747,7 @@ tr:hover td{background:var(--surf2)}
   <!-- ── DTS ── -->
   <div id="t-dts" style="display:none">
 
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">DTS</div><div><div class="tdesc-title">국채발행 — 일간 재정 입출금 + QRA</div><div class="tdesc-src">fiscaldata.treasury.gov 일간 + TreasuryDirect</div></div></div><div class="tdesc-body">일별 TGA 입출금 명세. 입금(Deposits)과 출금(Withdrawals)의 차이가 TGA 증감이고, 이것이 NL에 직접 영향. 입금에는 세금뿐 아니라 국채 발행대금이, 출금에는 재정 지출뿐 아니라 국채 상환액이 들어 있어 두 값은 세수·지출이 아니다. 4월 Tax Day·9월 분기세 납부일, 월초 이자·사회보장 지급일 같은 달력 요인은 순수지로 확인한다.</div><div class="tdesc-tags"><span class="tdesc-tag r">Tax Day = 세금 유입</span><span class="tdesc-tag a">월초 = 지급 집중</span><span class="tdesc-tag b">순수지 양수 = NL↓</span><span class="tdesc-tag g">달력 패턴 중요</span><span class="tdesc-tag ">부채한도와 연동</span></div><div class="tdesc-rels"><span><span style="color:#f85149">→</span> 세금 납부 집중 → TGA 증가 → NL 하락 압력</span><span><span style="color:#3fb950">→</span> 지급 집중기 = NL 상승 기회</span><span><span style="color:#d29922">→</span> 재정적자 확대 = 국채 추가 발행</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance-of-treasury-general-account" target="_blank">DTS 원문 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/federal-reserve-account-balance" target="_blank">TGA 잔액 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/upcoming-auctions/upcoming-auctions" target="_blank">QRA 경매 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding" target="_blank">QRA 발표 ↗</a><a class="tdesc-link" href="https://treasurydirect.gov/auctions/" target="_blank">TreasuryDirect ↗</a></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">DTS</div><div><div class="tdesc-title">국채발행 — 일간 재정 입출금 + QRA</div><div class="tdesc-src">fiscaldata.treasury.gov 일간 + TreasuryDirect</div></div></div><div class="tdesc-body">일별 TGA 입출금 명세. 입금(Deposits)과 출금(Withdrawals)의 차이가 TGA 증감이고, 이것이 NL에 직접 영향. 입금에는 세금뿐 아니라 국채 발행대금이, 출금에는 재정 지출뿐 아니라 국채 상환액이 들어 있어 두 값은 세수·지출이 아니다. 4월 Tax Day·9월 분기세 납부일, 월초 이자·사회보장 지급일 같은 달력 요인은 순수지로 확인한다.</div><div class="tdesc-tags"><span class="tdesc-tag r">Tax Day = 세금 유입</span><span class="tdesc-tag a">월초 = 지급 집중</span><span class="tdesc-tag b">순수지 양수 = NL↓</span><span class="tdesc-tag g">달력 패턴 중요</span><span class="tdesc-tag ">부채한도와 연동</span></div><div class="tdesc-rels"><span><span style="color:#ee7b7b">→</span> 세금 납부 집중 → TGA 증가 → NL 하락 압력</span><span><span style="color:#5fc29a">→</span> 지급 집중기 = NL 상승 기회</span><span><span style="color:#dcae62">→</span> 재정적자 확대 = 국채 추가 발행</span></div><div class="tdesc-links"><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance-of-treasury-general-account" target="_blank">DTS 원문 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/federal-reserve-account-balance" target="_blank">TGA 잔액 ↗</a><a class="tdesc-link" href="https://fiscaldata.treasury.gov/datasets/upcoming-auctions/upcoming-auctions" target="_blank">QRA 경매 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding" target="_blank">QRA 발표 ↗</a><a class="tdesc-link" href="https://treasurydirect.gov/auctions/" target="_blank">TreasuryDirect ↗</a></div></div>
     <div class="sec">
       <div class="stitle">DTS — 일별 입금 · 출금</div>
       <div class="cards">
@@ -703,14 +760,14 @@ tr:hover td{background:var(--surf2)}
     <div class="cc">
       <div class="ct">입금 · 출금 추이 (30일)</div>
       <div class="leg">
-        <span><span class="ld" style="background:#3fb950"></span>입금(Deposits, B$)</span>
-        <span><span class="ld" style="background:#f85149"></span>출금(Withdrawals, B$)</span>
+        <span><span class="ld" style="background:#5fc29a"></span>입금(Deposits, B$)</span>
+        <span><span class="ld" style="background:#ee7b7b"></span>출금(Withdrawals, B$)</span>
       </div>
       <div style="position:relative;height:280px"><canvas id="dtsChart"></canvas></div>
     </div>
     <div class="cc">
       <div class="ct">순수지 추이 <button class="ib" onclick="tip('dts-net',this)">i</button></div>
-      <div class="leg"><span><span class="ld" style="background:#58a6ff"></span>순수지 (B$)</span></div>
+      <div class="leg"><span><span class="ld" style="background:#7fb0f2"></span>순수지 (B$)</span></div>
       <div style="position:relative;height:200px"><canvas id="dtsNetChart"></canvas></div>
     </div>
     <div class="sec">
@@ -722,16 +779,16 @@ tr:hover td{background:var(--surf2)}
     </div>
   <!-- ── QRA (국채발행 하단) ── -->
   <div class="sec" style="margin-top:20px;padding-top:20px;border-top:1px solid var(--brd)">
-<div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">QRA</div><div><div class="tdesc-title">QRA — 분기 국채 발행 계획</div><div class="tdesc-src">fiscaldata.treasury.gov · 분기 발표</div></div></div><div class="tdesc-body">재무부 분기 차입 계획. 아래 발행 구성은 분기 총발행(차환 포함) 기준이라 만기가 짧은 T-Bill 비중이 크게 나온다. 유동성 우호·압박 판정에는 쓰지 않고 참고로만 본다. 발행·상환에 따른 TGA·RRP 변화는 Net Liquidity에 반영된다.</div><div class="tdesc-tags"><span class="tdesc-tag b">발행 구성 = 참고 지표</span><span class="tdesc-tag a">총발행 = 차환 포함</span><span class="tdesc-tag a">총 발행 $20T+/년</span><span class="tdesc-tag b">분기 발표 = 시장 이벤트</span><span class="tdesc-tag ">재정적자 반영</span></div><div class="tdesc-rels"><span><span style="color:#58a6ff">→</span> 잔액 비중 = 재무부 부채 구성 (월말 기준)</span><span><span style="color:#58a6ff">→</span> 쿠폰채 발행 확대 = 중·장기물 공급 증가</span><span><span style="color:#d29922">→</span> QRA 발표일 = 시장 변동성 주의</span></div></div>
+<div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">QRA</div><div><div class="tdesc-title">QRA — 분기 국채 발행 계획</div><div class="tdesc-src">fiscaldata.treasury.gov · 분기 발표</div></div></div><div class="tdesc-body">재무부 분기 차입 계획. 아래 발행 구성은 분기 총발행(차환 포함) 기준이라 만기가 짧은 T-Bill 비중이 크게 나온다. 유동성 우호·압박 판정에는 쓰지 않고 참고로만 본다. 발행·상환에 따른 TGA·RRP 변화는 Net Liquidity에 반영된다.</div><div class="tdesc-tags"><span class="tdesc-tag b">발행 구성 = 참고 지표</span><span class="tdesc-tag a">총발행 = 차환 포함</span><span class="tdesc-tag a">총 발행 $20T+/년</span><span class="tdesc-tag b">분기 발표 = 시장 이벤트</span><span class="tdesc-tag ">재정적자 반영</span></div><div class="tdesc-rels"><span><span style="color:#7fb0f2">→</span> 잔액 비중 = 재무부 부채 구성 (월말 기준)</span><span><span style="color:#7fb0f2">→</span> 쿠폰채 발행 확대 = 중·장기물 공급 증가</span><span><span style="color:#dcae62">→</span> QRA 발표일 = 시장 변동성 주의</span></div></div>
     <!-- 1·2차 QRA · TBAC 역할 해설 (QRA 탭 도입부) -->
     <div class="sec" style="margin-top:14px">
       <div class="stitle">1차·2차 QRA와 TBAC의 역할</div>
       <div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:14px 16px;font-size:12px;line-height:1.7;color:var(--tx)">
         <div><b>TBAC</b> (Treasury Borrowing Advisory Committee) — 재무부가 초청한 민간 자문위원회. 딜러·자산운용사·헤지펀드 등이 참여해 "어떤 만기로 얼마나 빌릴지"에 시장 의견을 낸다. 권고는 구속력이 없고 최종 결정은 재무부가 한다.</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px">
-          <div style="background:var(--surf2);border-radius:8px;padding:9px 11px"><div style="color:#58a6ff;font-weight:600">① 1차 QRA · 월요일</div><div style="color:var(--muted);margin-top:3px">"얼마나 빌릴지" — Treasury Announces Marketable Borrowing Estimates. 분기 차입 규모와 분기말 TGA 가정을 발표한다.</div></div>
-          <div style="background:var(--surf2);border-radius:8px;padding:9px 11px"><div style="color:#d29922;font-weight:600">② TBAC · 화요일</div><div style="color:var(--muted);margin-top:3px">"어떻게(어떤 만기로) 빌릴지" — TBAC Recommended Financing Schedule. 시장 전문가 권고를 재무부에 제출한다.</div></div>
-          <div style="background:var(--surf2);border-radius:8px;padding:9px 11px"><div style="color:#3fb950;font-weight:600">③ 2차 QRA · 수요일</div><div style="color:var(--muted);margin-top:3px">TBAC 의견을 참고해 최종 경매 계획(쿠폰 규모·빌 비중)을 발표한다. 이번 분기: 11/2(월) 1차, 11/4(수) 2차.</div></div>
+          <div style="background:var(--surf2);border-radius:8px;padding:9px 11px"><div style="color:#7fb0f2;font-weight:600">① 1차 QRA · 월요일</div><div style="color:var(--muted);margin-top:3px">"얼마나 빌릴지" — Treasury Announces Marketable Borrowing Estimates. 분기 차입 규모와 분기말 TGA 가정을 발표한다.</div></div>
+          <div style="background:var(--surf2);border-radius:8px;padding:9px 11px"><div style="color:#dcae62;font-weight:600">② TBAC · 화요일</div><div style="color:var(--muted);margin-top:3px">"어떻게(어떤 만기로) 빌릴지" — TBAC Recommended Financing Schedule. 시장 전문가 권고를 재무부에 제출한다.</div></div>
+          <div style="background:var(--surf2);border-radius:8px;padding:9px 11px"><div style="color:#5fc29a;font-weight:600">③ 2차 QRA · 수요일</div><div style="color:var(--muted);margin-top:3px">TBAC 의견을 참고해 최종 경매 계획(쿠폰 규모·빌 비중)을 발표한다. 이번 분기: 11/2(월) 1차, 11/4(수) 2차.</div></div>
         </div>
       </div>
     </div>
@@ -739,10 +796,10 @@ tr:hover td{background:var(--surf2)}
     <div class="cc" style="margin-top:14px">
       <div class="ct">분기별 국채 발행 추이 <span id="qraQtrNote" style="font-size:11px;color:var(--muted);font-weight:400"></span></div>
       <div class="leg">
-        <span><span class="ld" style="background:#58a6ff"></span>T-Bill</span>
-        <span><span class="ld" style="background:#3fb950"></span>Notes</span>
-        <span><span class="ld" style="background:#d29922"></span>Bonds</span>
-        <span><span class="ld" style="background:#79c0ff"></span>TIPS/FRN</span>
+        <span><span class="ld" style="background:#7fb0f2"></span>T-Bill</span>
+        <span><span class="ld" style="background:#5fc29a"></span>Notes</span>
+        <span><span class="ld" style="background:#dcae62"></span>Bonds</span>
+        <span><span class="ld" style="background:#a5caf7"></span>TIPS/FRN</span>
       </div>
       <div style="position:relative;height:260px"><canvas id="qraQtrChart"></canvas></div>
     </div>
@@ -755,36 +812,36 @@ tr:hover td{background:var(--surf2)}
           <div style="font-size:11px;color:var(--muted)">총 발행</div>
           <div style="font-size:28px;font-weight:600;color:var(--tx);margin:2px 0" id="c-qra-total">—</div>
           <div style="font-size:11px;color:var(--muted)" id="c-qra-total-cs">시장 흡수 규모</div>
-          <div style="margin-top:12px;padding:8px 10px;background:var(--surf);border-radius:8px;border-left:3px solid #484f58;max-width:230px;line-height:1.5" id="c-qra-signal-box">
-            <div style="font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px">참고 · 잔액 기준 T-Bill 비중 <button class="ib" onclick="tip('qra-billshare',this)">i</button></div>
+          <div style="margin-top:12px;padding:8px 10px;background:var(--surf);border-radius:8px;border-left:3px solid #8191a8;max-width:230px;line-height:1.5" id="c-qra-signal-box">
+            <div style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px">참고 · 잔액 기준 T-Bill 비중 <button class="ib" onclick="tip('qra-billshare',this)">i</button></div>
             <div style="font-size:18px;font-weight:600;margin-top:2px" id="c-qra-signal-label">—</div>
-            <div style="font-size:10px;color:var(--muted);margin-top:2px" id="c-qra-signal-desc">—</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px" id="c-qra-signal-desc">—</div>
           </div>
         </div>
         <!-- 우: 직선 바 게이지 -->
         <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px;padding-top:2px">
-          <div style="font-size:11px;color:#8b949e;font-weight:500;margin-bottom:2px">발행 구성 · 총발행 기준(차환 포함)</div>
+          <div style="font-size:11px;color:#9aa8bd;font-weight:500;margin-bottom:2px">발행 구성 · 총발행 기준(차환 포함)</div>
           <div style="display:flex;align-items:center;gap:10px">
-            <div style="width:68px;font-size:12px;color:#58a6ff">T-Bill</div>
-            <div style="flex:1;height:10px;background:#21262d;border-radius:5px;overflow:hidden"><div id="qra-bar-bill" style="height:100%;background:#58a6ff;border-radius:5px;width:0%;transition:width .5s ease"></div></div>
-            <div style="width:38px;text-align:right;font-size:12px;font-weight:600;color:#58a6ff" id="c-qra-billpct">—</div>
+            <div style="width:68px;font-size:12px;color:#7fb0f2">T-Bill</div>
+            <div style="flex:1;height:10px;background:#18243a;border-radius:5px;overflow:hidden"><div id="qra-bar-bill" style="height:100%;background:#7fb0f2;border-radius:5px;width:0%;transition:width .5s ease"></div></div>
+            <div style="width:38px;text-align:right;font-size:12px;font-weight:600;color:#7fb0f2" id="c-qra-billpct">—</div>
           </div>
           <div style="display:flex;align-items:center;gap:10px">
-            <div style="width:68px;font-size:12px;color:#3fb950">Notes</div>
-            <div style="flex:1;height:10px;background:#21262d;border-radius:5px;overflow:hidden"><div id="qra-bar-note" style="height:100%;background:#3fb950;border-radius:5px;width:0%;transition:width .5s ease"></div></div>
-            <div style="width:38px;text-align:right;font-size:12px;font-weight:600;color:#3fb950" id="c-qra-notepct">—</div>
+            <div style="width:68px;font-size:12px;color:#5fc29a">Notes</div>
+            <div style="flex:1;height:10px;background:#18243a;border-radius:5px;overflow:hidden"><div id="qra-bar-note" style="height:100%;background:#5fc29a;border-radius:5px;width:0%;transition:width .5s ease"></div></div>
+            <div style="width:38px;text-align:right;font-size:12px;font-weight:600;color:#5fc29a" id="c-qra-notepct">—</div>
           </div>
           <div style="display:flex;align-items:center;gap:10px">
-            <div style="width:68px;font-size:12px;color:#d29922">Bonds</div>
-            <div style="flex:1;height:10px;background:#21262d;border-radius:5px;overflow:hidden"><div id="qra-bar-bond" style="height:100%;background:#d29922;border-radius:5px;width:0%;transition:width .5s ease"></div></div>
-            <div style="width:38px;text-align:right;font-size:12px;font-weight:600;color:#d29922" id="c-qra-bondpct">—</div>
+            <div style="width:68px;font-size:12px;color:#dcae62">Bonds</div>
+            <div style="flex:1;height:10px;background:#18243a;border-radius:5px;overflow:hidden"><div id="qra-bar-bond" style="height:100%;background:#dcae62;border-radius:5px;width:0%;transition:width .5s ease"></div></div>
+            <div style="width:38px;text-align:right;font-size:12px;font-weight:600;color:#dcae62" id="c-qra-bondpct">—</div>
           </div>
           <div style="display:flex;align-items:center;gap:10px">
-            <div style="width:68px;font-size:12px;color:#79c0ff">TIPS/FRN</div>
-            <div style="flex:1;height:10px;background:#21262d;border-radius:5px;overflow:hidden"><div id="qra-bar-tips" style="height:100%;background:#79c0ff;border-radius:5px;width:0%;transition:width .5s ease"></div></div>
-            <div style="width:38px;text-align:right;font-size:12px;font-weight:600;color:#79c0ff" id="c-qra-tipspct">—</div>
+            <div style="width:68px;font-size:12px;color:#a5caf7">TIPS/FRN</div>
+            <div style="flex:1;height:10px;background:#18243a;border-radius:5px;overflow:hidden"><div id="qra-bar-tips" style="height:100%;background:#a5caf7;border-radius:5px;width:0%;transition:width .5s ease"></div></div>
+            <div style="width:38px;text-align:right;font-size:12px;font-weight:600;color:#a5caf7" id="c-qra-tipspct">—</div>
           </div>
-          <div style="font-size:10px;color:var(--muted);padding-top:6px;border-top:1px solid var(--brd)">
+          <div style="font-size:11px;color:var(--muted);padding-top:6px;border-top:1px solid var(--brd)">
             T-Bill <span id="c-qra-bill">—</span> · 쿠폰채 <span id="c-qra-note">—</span>
           </div>
           <!-- 진행도 -->
@@ -792,32 +849,32 @@ tr:hover td{background:var(--surf2)}
             <!-- ① 분기 경과 -->
             <div style="display:flex;flex-direction:column;gap:3px">
               <div style="display:flex;justify-content:space-between;align-items:baseline">
-                <span style="font-size:11px;color:#8b949e">① 분기 경과</span>
+                <span style="font-size:11px;color:#9aa8bd">① 분기 경과</span>
                 <span style="font-size:12px;font-weight:600;color:#c9d1d9" id="c-qra-qprog-label">—</span>
               </div>
-              <div style="height:6px;background:#21262d;border-radius:3px;overflow:hidden;position:relative">
-                <div id="qra-prog-q" style="height:100%;background:linear-gradient(90deg,#30363d,#484f58);border-radius:3px;width:0%;transition:width .6s ease"></div>
+              <div style="height:6px;background:#18243a;border-radius:3px;overflow:hidden;position:relative">
+                <div id="qra-prog-q" style="height:100%;background:linear-gradient(90deg,#24344d,#8191a8);border-radius:3px;width:0%;transition:width .6s ease"></div>
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:10px;color:#484f58" id="c-qra-qprog-foot">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8191a8" id="c-qra-qprog-foot">
                 <span id="c-qra-qstart">—</span><span id="c-qra-qend">—</span>
               </div>
             </div>
             <!-- ② 발행 진행도 -->
             <div style="display:flex;flex-direction:column;gap:3px">
               <div style="display:flex;justify-content:space-between;align-items:baseline">
-                <span style="font-size:11px;color:#8b949e">② 발행 진행도 <span style="color:#484f58">vs 전분기 평균</span></span>
-                <span style="font-size:12px;font-weight:600;color:#58a6ff" id="c-qra-iprog-label">—</span>
+                <span style="font-size:11px;color:#9aa8bd">② 발행 진행도 <span style="color:#8191a8">vs 전분기 평균</span></span>
+                <span style="font-size:12px;font-weight:600;color:#7fb0f2" id="c-qra-iprog-label">—</span>
               </div>
-              <div style="height:6px;background:#21262d;border-radius:3px;overflow:hidden;position:relative">
-                <div id="qra-prog-i" style="height:100%;background:#58a6ff;opacity:0.85;border-radius:3px;width:0%;transition:width .6s ease"></div>
-                <div id="qra-prog-marker" style="position:absolute;top:0;bottom:0;width:2px;background:#d29922;opacity:0.9;border-radius:1px;left:0%;transition:left .6s ease"></div>
+              <div style="height:6px;background:#18243a;border-radius:3px;overflow:hidden;position:relative">
+                <div id="qra-prog-i" style="height:100%;background:#7fb0f2;opacity:0.85;border-radius:3px;width:0%;transition:width .6s ease"></div>
+                <div id="qra-prog-marker" style="position:absolute;top:0;bottom:0;width:2px;background:#dcae62;opacity:0.9;border-radius:1px;left:0%;transition:left .6s ease"></div>
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:10px;color:#484f58">
-                <span>0B$</span><span style="color:#d29922">┆ 경과 기준</span><span id="c-qra-avg-label">평균 —B$</span>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8191a8">
+                <span>0B$</span><span style="color:#dcae62">┆ 경과 기준</span><span id="c-qra-avg-label">평균 —B$</span>
               </div>
             </div>
             <!-- 해석 -->
-            <div style="font-size:10px;color:#8b949e;background:var(--bg);border-radius:6px;padding:5px 8px;line-height:1.6" id="c-qra-prog-interp">—</div>
+            <div style="font-size:11px;color:#9aa8bd;background:var(--bg);border-radius:6px;padding:5px 8px;line-height:1.6" id="c-qra-prog-interp">—</div>
           </div>
         </div>
       </div>
@@ -825,7 +882,7 @@ tr:hover td{background:var(--surf2)}
     <!-- 재무부 현금잔액(TGA) 경로 — QRA 성명 가이던스 -->
     <div class="sec" style="margin-top:14px">
       <div class="stitle">재무부 현금잔액(TGA) 경로 — 성명 가이던스</div>
-      <div id="qra-cash-stale" style="display:none;font-size:11px;color:#f85149;background:rgba(248,81,73,.08);border-left:3px solid #f85149;border-radius:6px;padding:8px 10px;margin-bottom:10px;line-height:1.55"></div>
+      <div id="qra-cash-stale" style="display:none;font-size:11px;color:#ee7b7b;background:rgba(238,123,123,.08);border-left:3px solid #ee7b7b;border-radius:6px;padding:8px 10px;margin-bottom:10px;line-height:1.55"></div>
       <div class="cards">
         <div class="card">
           <div class="cl">현재 TGA</div>
@@ -839,7 +896,7 @@ tr:hover td{background:var(--surf2)}
         </div>
         <div class="card">
           <div class="cl">고점 전망</div>
-          <div class="cv" style="color:#d29922" id="c-tgapath-peak">—</div>
+          <div class="cv" style="color:#dcae62" id="c-tgapath-peak">—</div>
           <div class="cs" id="c-tgapath-peak-d">—</div>
         </div>
         <div class="card">
@@ -849,20 +906,20 @@ tr:hover td{background:var(--surf2)}
         </div>
       </div>
       <div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:14px 16px">
-        <div style="position:relative;height:14px;background:#21262d;border-radius:7px;overflow:hidden">
-          <div id="tgapath-band" style="position:absolute;top:0;bottom:0;left:0;width:0;background:rgba(210,153,34,.25)"></div>
-          <div id="tgapath-now" style="position:absolute;top:0;bottom:0;left:0;width:0;background:linear-gradient(90deg,#1f6feb,#58a6ff);border-radius:7px;transition:width .6s ease"></div>
-          <div id="tgapath-qend-tick" style="position:absolute;top:0;bottom:0;left:0;width:2px;background:#8b949e"></div>
-          <div id="tgapath-peak-tick" style="position:absolute;top:0;bottom:0;left:0;width:2px;background:#d29922"></div>
+        <div style="position:relative;height:14px;background:#18243a;border-radius:7px;overflow:hidden">
+          <div id="tgapath-band" style="position:absolute;top:0;bottom:0;left:0;width:0;background:rgba(220,174,98,.25)"></div>
+          <div id="tgapath-now" style="position:absolute;top:0;bottom:0;left:0;width:0;background:linear-gradient(90deg,#4a7cc4,#7fb0f2);border-radius:7px;transition:width .6s ease"></div>
+          <div id="tgapath-qend-tick" style="position:absolute;top:0;bottom:0;left:0;width:2px;background:#9aa8bd"></div>
+          <div id="tgapath-peak-tick" style="position:absolute;top:0;bottom:0;left:0;width:2px;background:#dcae62"></div>
         </div>
         <div class="leg" style="margin-top:9px;margin-bottom:0">
-          <span><span class="ld" style="background:#58a6ff"></span>현재 <b id="tgapath-leg-now" style="color:var(--tx)">—</b></span>
-          <span><span class="ld" style="background:#8b949e"></span>분기말 가정 <b id="tgapath-leg-qend" style="color:var(--tx)">—</b></span>
-          <span><span class="ld" style="background:#d29922"></span>고점 전망 <b id="tgapath-leg-peak" style="color:var(--tx)">—</b></span>
+          <span><span class="ld" style="background:#7fb0f2"></span>현재 <b id="tgapath-leg-now" style="color:var(--tx)">—</b></span>
+          <span><span class="ld" style="background:#9aa8bd"></span>분기말 가정 <b id="tgapath-leg-qend" style="color:var(--tx)">—</b></span>
+          <span><span class="ld" style="background:#dcae62"></span>고점 전망 <b id="tgapath-leg-peak" style="color:var(--tx)">—</b></span>
         </div>
-        <div id="c-tgapath-interp" style="font-size:11px;line-height:1.65;margin-top:11px;padding-top:11px;border-top:1px solid var(--brd);color:#8b949e">—</div>
+        <div id="c-tgapath-interp" style="font-size:11px;line-height:1.65;margin-top:11px;padding-top:11px;border-top:1px solid var(--brd);color:#9aa8bd">—</div>
         <div id="c-tgapath-buyback" style="display:none;font-size:11px;line-height:1.65;margin-top:10px;padding-top:10px;border-top:1px dashed var(--brd)"></div>
-        <div id="c-tgapath-note" style="font-size:10px;color:var(--muted);line-height:1.65;margin-top:8px">—</div>
+        <div id="c-tgapath-note" style="font-size:11px;color:var(--muted);line-height:1.65;margin-top:8px">—</div>
       </div>
     </div>
     <!-- 자금조달 표 + 쿠폰 경매 규모 -->
@@ -871,38 +928,38 @@ tr:hover td{background:var(--surf2)}
       <div class="tw"><table class="qt">
         <thead><tr><th style="text-align:center">분기</th><th style="text-align:left">발표일</th><th>자금조달 필요액<br>(1)</th><th>국채발행<br>(2)</th><th>기타<br>(3)</th><th>전체<br>(4)=(2)+(3)</th><th>TGA 변화<br>(5)=(4)-(1)</th><th>분기말 TGA<br>(6)</th></tr></thead>
         <tbody>
-            <tr><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">26/3분기</td><td style="text-align:left">2026-08-03</td><td style="background:rgba(210,153,34,.16)">633</td><td style="background:rgba(31,111,235,.18)">739</td><td>-75</td><td>664</td><td>31</td><td style="background:rgba(31,111,235,.18)">950</td></tr>
-            <tr><td style="text-align:left">실제</td><td style="background:rgba(210,153,34,.16);color:#f85149">596</td><td style="background:rgba(31,111,235,.18)">742</td><td>-82</td><td>660</td><td>65</td><td style="background:rgba(31,111,235,.18)">984</td></tr>
-            <tr><td style="text-align:left;color:var(--muted)">수정</td><td style="background:rgba(210,153,34,.16);color:#f85149">-37</td><td style="background:rgba(31,111,235,.18)">+4</td><td>-7</td><td>-3</td><td>+34</td><td style="background:rgba(31,111,235,.18)">+34</td></tr>
-            <tr style="border-top:2px solid var(--brd)"><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">26/4분기</td><td style="text-align:left">2026-08-03</td><td style="background:rgba(210,153,34,.16)">646</td><td style="background:rgba(63,185,80,.14)">628</td><td>-81</td><td>546</td><td style="background:rgba(139,148,158,.18)">-100</td><td style="background:rgba(31,111,235,.18)">850</td></tr>
-            <tr><td style="text-align:left">2026-11-02</td><td style="background:rgba(210,153,34,.16)">666</td><td style="background:rgba(63,185,80,.14)">618</td><td>-86</td><td>532</td><td style="background:rgba(139,148,158,.18)">-134</td><td style="background:rgba(31,111,235,.18)">850</td></tr>
-            <tr><td style="text-align:left;color:var(--muted)">수정</td><td style="background:rgba(210,153,34,.16);color:#f85149">-20</td><td style="background:rgba(63,185,80,.14);color:#f85149">-10</td><td style="color:#f85149">-5</td><td style="color:#f85149">-14</td><td style="background:rgba(139,148,158,.18);color:#f85149">-34</td><td style="background:rgba(31,111,235,.18)">0</td></tr>
-            <tr style="border-top:2px solid var(--brd)"><td rowspan="1" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">27/1분기</td><td style="text-align:left">2026-11-02</td><td style="background:rgba(210,153,34,.16)">564</td><td style="background:rgba(63,185,80,.14)">800</td><td>-86</td><td>714</td><td style="background:rgba(139,148,158,.18)">150</td><td style="background:rgba(31,111,235,.18)">1000</td></tr>
+            <tr><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">26/3분기</td><td style="text-align:left">2026-08-03</td><td style="background:rgba(220,174,98,.16)">633</td><td style="background:rgba(127,176,242,.18)">739</td><td>-75</td><td>664</td><td>31</td><td style="background:rgba(127,176,242,.18)">950</td></tr>
+            <tr><td style="text-align:left">실제</td><td style="background:rgba(220,174,98,.16);color:#ee7b7b">596</td><td style="background:rgba(127,176,242,.18)">742</td><td>-82</td><td>660</td><td>65</td><td style="background:rgba(127,176,242,.18)">984</td></tr>
+            <tr><td style="text-align:left;color:var(--muted)">수정</td><td style="background:rgba(220,174,98,.16);color:#ee7b7b">-37</td><td style="background:rgba(127,176,242,.18)">+4</td><td>-7</td><td>-3</td><td>+34</td><td style="background:rgba(127,176,242,.18)">+34</td></tr>
+            <tr style="border-top:2px solid var(--brd)"><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">26/4분기</td><td style="text-align:left">2026-08-03</td><td style="background:rgba(220,174,98,.16)">646</td><td style="background:rgba(95,194,154,.14)">628</td><td>-81</td><td>546</td><td style="background:rgba(154,168,189,.18)">-100</td><td style="background:rgba(127,176,242,.18)">850</td></tr>
+            <tr><td style="text-align:left">2026-11-02</td><td style="background:rgba(220,174,98,.16)">666</td><td style="background:rgba(95,194,154,.14)">618</td><td>-86</td><td>532</td><td style="background:rgba(154,168,189,.18)">-134</td><td style="background:rgba(127,176,242,.18)">850</td></tr>
+            <tr><td style="text-align:left;color:var(--muted)">수정</td><td style="background:rgba(220,174,98,.16);color:#ee7b7b">-20</td><td style="background:rgba(95,194,154,.14);color:#ee7b7b">-10</td><td style="color:#ee7b7b">-5</td><td style="color:#ee7b7b">-14</td><td style="background:rgba(154,168,189,.18);color:#ee7b7b">-34</td><td style="background:rgba(127,176,242,.18)">0</td></tr>
+            <tr style="border-top:2px solid var(--brd)"><td rowspan="1" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">27/1분기</td><td style="text-align:left">2026-11-02</td><td style="background:rgba(220,174,98,.16)">564</td><td style="background:rgba(95,194,154,.14)">800</td><td>-86</td><td>714</td><td style="background:rgba(154,168,189,.18)">150</td><td style="background:rgba(127,176,242,.18)">1000</td></tr>
         </tbody>
       </table></div>
-      <div style="font-size:10px;color:var(--muted);line-height:1.65;margin-top:6px">출처: 재무부 분기 리펀딩 자료(8/3·11/2 발표). 값은 직접 입력한 하드코딩이며 다음 발표(2027-02) 때 갱신 필요. 반올림으로 합계가 ±1 어긋날 수 있다. 26/3분기 실제는 9월말 TGA가 추정(950)보다 +34 높아(984) 26/4분기 TGA 소진(-134)의 배경이 된다.</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.65;margin-top:6px">출처: 재무부 분기 리펀딩 자료(8/3·11/2 발표). 값은 직접 입력한 하드코딩이며 다음 발표(2027-02) 때 갱신 필요. 반올림으로 합계가 ±1 어긋날 수 있다. 26/3분기 실제는 9월말 TGA가 추정(950)보다 +34 높아(984) 26/4분기 TGA 소진(-134)의 배경이 된다.</div>
     </div>
     <div class="sec" style="margin-top:14px">
       <div class="stitle">쿠폰 경매 규모 — 입찰 월별 (10억 달러)</div>
       <div class="tw"><table class="qt">
         <thead>
           <tr><th rowspan="2" style="text-align:center">분기</th><th rowspan="2" style="text-align:left">입찰 월</th><th colspan="5" style="text-align:center">Notes</th><th colspan="2" style="text-align:center">Bonds</th><th colspan="3" style="text-align:center">TIPS</th><th rowspan="2">FRN</th><th rowspan="2" style="text-align:center">분기 합</th></tr>
-          <tr><th>2</th><th>3</th><th>5</th><th>7</th><th>10</th><th style="color:#f85149">20</th><th>30</th><th>5</th><th>10</th><th>30</th></tr>
+          <tr><th>2</th><th>3</th><th>5</th><th>7</th><th>10</th><th style="color:#ee7b7b">20</th><th>30</th><th>5</th><th>10</th><th>30</th></tr>
         </thead>
         <tbody>
-            <tr><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">26 Q3</td><td style="text-align:left;background:rgba(210,153,34,.13)">2026-07</td><td style="background:rgba(210,153,34,.13)">69</td><td style="background:rgba(210,153,34,.13)">58</td><td style="background:rgba(210,153,34,.13)">70</td><td style="background:rgba(210,153,34,.13)">44</td><td style="background:rgba(210,153,34,.13)">39</td><td style="background:rgba(210,153,34,.13);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">13</td><td style="background:rgba(210,153,34,.13)">22</td><td style="background:rgba(210,153,34,.13)"></td><td style="background:rgba(210,153,34,.13)">21</td><td style="background:rgba(210,153,34,.13)"></td><td style="background:rgba(210,153,34,.13)">30</td><td rowspan="3" style="text-align:center;font-weight:700;background:var(--surf2);border-left:1px solid var(--brd)">1088</td></tr>
-            <tr><td style="text-align:left;background:rgba(210,153,34,.13)">2026-08</td><td style="background:rgba(210,153,34,.13)">69</td><td style="background:rgba(210,153,34,.13)">58</td><td style="background:rgba(210,153,34,.13)">70</td><td style="background:rgba(210,153,34,.13)">44</td><td style="background:rgba(210,153,34,.13)">42</td><td style="background:rgba(210,153,34,.13);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">16</td><td style="background:rgba(210,153,34,.13)">25</td><td style="background:rgba(210,153,34,.13)"></td><td style="background:rgba(210,153,34,.13)"></td><td style="background:rgba(210,153,34,.13)">8</td><td style="background:rgba(210,153,34,.13)">28</td></tr>
-            <tr><td style="text-align:left;background:rgba(210,153,34,.13)">2026-09</td><td style="background:rgba(210,153,34,.13)">69</td><td style="background:rgba(210,153,34,.13)">58</td><td style="background:rgba(210,153,34,.13)">70</td><td style="background:rgba(210,153,34,.13)">44</td><td style="background:rgba(210,153,34,.13)">39</td><td style="background:rgba(210,153,34,.13);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">13</td><td style="background:rgba(210,153,34,.13)">22</td><td style="background:rgba(210,153,34,.13)"></td><td style="background:rgba(210,153,34,.13)">19</td><td style="background:rgba(210,153,34,.13)"></td><td style="background:rgba(210,153,34,.13)">28</td></tr>
-            <tr><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">26 Q4</td><td style="text-align:left;background:rgba(31,111,235,.13)">2026-10</td><td style="background:rgba(31,111,235,.13)">69</td><td style="background:rgba(31,111,235,.13)">58</td><td style="background:rgba(31,111,235,.13)">70</td><td style="background:rgba(31,111,235,.13)">44</td><td style="background:rgba(31,111,235,.13)">39</td><td style="background:rgba(31,111,235,.13);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">13</td><td style="background:rgba(31,111,235,.13)">22</td><td style="background:rgba(31,111,235,.13)">26</td><td style="background:rgba(31,111,235,.13)"></td><td style="background:rgba(31,111,235,.13)"></td><td style="background:rgba(31,111,235,.13)">30</td><td rowspan="3" style="text-align:center;font-weight:700;background:var(--surf2);border-left:1px solid var(--brd)">1109</td></tr>
-            <tr><td style="text-align:left;background:rgba(31,111,235,.13)">2026-11</td><td style="background:rgba(31,111,235,.13)">69</td><td style="background:rgba(31,111,235,.13)">58</td><td style="background:rgba(31,111,235,.13)">70</td><td style="background:rgba(31,111,235,.13)">44</td><td style="background:rgba(31,111,235,.13)">42</td><td style="background:rgba(31,111,235,.13);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">16</td><td style="background:rgba(31,111,235,.13)">25</td><td style="background:rgba(31,111,235,.13)"></td><td style="background:rgba(31,111,235,.13)">19</td><td style="background:rgba(31,111,235,.13)"></td><td style="background:rgba(31,111,235,.13)">28</td></tr>
-            <tr><td style="text-align:left;background:rgba(31,111,235,.13)">2026-12</td><td style="background:rgba(31,111,235,.13)">69</td><td style="background:rgba(31,111,235,.13)">58</td><td style="background:rgba(31,111,235,.13)">70</td><td style="background:rgba(31,111,235,.13)">44</td><td style="background:rgba(31,111,235,.13)">39</td><td style="background:rgba(31,111,235,.13);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">13</td><td style="background:rgba(31,111,235,.13)">22</td><td style="background:rgba(31,111,235,.13)">24</td><td style="background:rgba(31,111,235,.13)"></td><td style="background:rgba(31,111,235,.13)"></td><td style="background:rgba(31,111,235,.13)">28</td></tr>
-            <tr><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">27 Q1</td><td style="text-align:left;background:rgba(63,185,80,.11)">2027-01</td><td style="background:rgba(63,185,80,.11)">69</td><td style="background:rgba(63,185,80,.11)">58</td><td style="background:rgba(63,185,80,.11)">70</td><td style="background:rgba(63,185,80,.11)">44</td><td style="background:rgba(63,185,80,.11)">39</td><td style="background:rgba(63,185,80,.11);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">13</td><td style="background:rgba(63,185,80,.11)">22</td><td style="background:rgba(63,185,80,.11)"></td><td style="background:rgba(63,185,80,.11)">21</td><td style="background:rgba(63,185,80,.11)"></td><td style="background:rgba(63,185,80,.11)">30</td><td rowspan="3" style="text-align:center;font-weight:700;background:var(--surf2);border-left:1px solid var(--brd)">1089</td></tr>
-            <tr><td style="text-align:left;background:rgba(63,185,80,.11)">2027-02</td><td style="background:rgba(63,185,80,.11)">69</td><td style="background:rgba(63,185,80,.11)">58</td><td style="background:rgba(63,185,80,.11)">70</td><td style="background:rgba(63,185,80,.11)">44</td><td style="background:rgba(63,185,80,.11)">42</td><td style="background:rgba(63,185,80,.11);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">16</td><td style="background:rgba(63,185,80,.11)">25</td><td style="background:rgba(63,185,80,.11)"></td><td style="background:rgba(63,185,80,.11)"></td><td style="background:rgba(63,185,80,.11)">9</td><td style="background:rgba(63,185,80,.11)">28</td></tr>
-            <tr><td style="text-align:left;background:rgba(63,185,80,.11)">2027-03</td><td style="background:rgba(63,185,80,.11)">69</td><td style="background:rgba(63,185,80,.11)">58</td><td style="background:rgba(63,185,80,.11)">70</td><td style="background:rgba(63,185,80,.11)">44</td><td style="background:rgba(63,185,80,.11)">39</td><td style="background:rgba(63,185,80,.11);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">13</td><td style="background:rgba(63,185,80,.11)">22</td><td style="background:rgba(63,185,80,.11)"></td><td style="background:rgba(63,185,80,.11)">19</td><td style="background:rgba(63,185,80,.11)"></td><td style="background:rgba(63,185,80,.11)">28</td></tr>
-            <tr><td rowspan="1" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">27 Q2</td><td style="text-align:left;background:rgba(139,148,158,.10)">2027-04</td><td style="background:rgba(139,148,158,.10)">69</td><td style="background:rgba(139,148,158,.10)">58</td><td style="background:rgba(139,148,158,.10)">70</td><td style="background:rgba(139,148,158,.10)">44</td><td style="background:rgba(139,148,158,.10)">39</td><td style="background:rgba(139,148,158,.10);box-shadow:inset 0 0 0 1px rgba(248,81,73,.55)">13</td><td style="background:rgba(139,148,158,.10)">22</td><td style="background:rgba(139,148,158,.10)">26</td><td style="background:rgba(139,148,158,.10)"></td><td style="background:rgba(139,148,158,.10)"></td><td style="background:rgba(139,148,158,.10)">30</td><td style="background:var(--surf2)"></td></tr>
+            <tr><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">26 Q3</td><td style="text-align:left;background:rgba(220,174,98,.13)">2026-07</td><td style="background:rgba(220,174,98,.13)">69</td><td style="background:rgba(220,174,98,.13)">58</td><td style="background:rgba(220,174,98,.13)">70</td><td style="background:rgba(220,174,98,.13)">44</td><td style="background:rgba(220,174,98,.13)">39</td><td style="background:rgba(220,174,98,.13);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">13</td><td style="background:rgba(220,174,98,.13)">22</td><td style="background:rgba(220,174,98,.13)"></td><td style="background:rgba(220,174,98,.13)">21</td><td style="background:rgba(220,174,98,.13)"></td><td style="background:rgba(220,174,98,.13)">30</td><td rowspan="3" style="text-align:center;font-weight:700;background:var(--surf2);border-left:1px solid var(--brd)">1088</td></tr>
+            <tr><td style="text-align:left;background:rgba(220,174,98,.13)">2026-08</td><td style="background:rgba(220,174,98,.13)">69</td><td style="background:rgba(220,174,98,.13)">58</td><td style="background:rgba(220,174,98,.13)">70</td><td style="background:rgba(220,174,98,.13)">44</td><td style="background:rgba(220,174,98,.13)">42</td><td style="background:rgba(220,174,98,.13);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">16</td><td style="background:rgba(220,174,98,.13)">25</td><td style="background:rgba(220,174,98,.13)"></td><td style="background:rgba(220,174,98,.13)"></td><td style="background:rgba(220,174,98,.13)">8</td><td style="background:rgba(220,174,98,.13)">28</td></tr>
+            <tr><td style="text-align:left;background:rgba(220,174,98,.13)">2026-09</td><td style="background:rgba(220,174,98,.13)">69</td><td style="background:rgba(220,174,98,.13)">58</td><td style="background:rgba(220,174,98,.13)">70</td><td style="background:rgba(220,174,98,.13)">44</td><td style="background:rgba(220,174,98,.13)">39</td><td style="background:rgba(220,174,98,.13);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">13</td><td style="background:rgba(220,174,98,.13)">22</td><td style="background:rgba(220,174,98,.13)"></td><td style="background:rgba(220,174,98,.13)">19</td><td style="background:rgba(220,174,98,.13)"></td><td style="background:rgba(220,174,98,.13)">28</td></tr>
+            <tr><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">26 Q4</td><td style="text-align:left;background:rgba(127,176,242,.13)">2026-10</td><td style="background:rgba(127,176,242,.13)">69</td><td style="background:rgba(127,176,242,.13)">58</td><td style="background:rgba(127,176,242,.13)">70</td><td style="background:rgba(127,176,242,.13)">44</td><td style="background:rgba(127,176,242,.13)">39</td><td style="background:rgba(127,176,242,.13);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">13</td><td style="background:rgba(127,176,242,.13)">22</td><td style="background:rgba(127,176,242,.13)">26</td><td style="background:rgba(127,176,242,.13)"></td><td style="background:rgba(127,176,242,.13)"></td><td style="background:rgba(127,176,242,.13)">30</td><td rowspan="3" style="text-align:center;font-weight:700;background:var(--surf2);border-left:1px solid var(--brd)">1109</td></tr>
+            <tr><td style="text-align:left;background:rgba(127,176,242,.13)">2026-11</td><td style="background:rgba(127,176,242,.13)">69</td><td style="background:rgba(127,176,242,.13)">58</td><td style="background:rgba(127,176,242,.13)">70</td><td style="background:rgba(127,176,242,.13)">44</td><td style="background:rgba(127,176,242,.13)">42</td><td style="background:rgba(127,176,242,.13);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">16</td><td style="background:rgba(127,176,242,.13)">25</td><td style="background:rgba(127,176,242,.13)"></td><td style="background:rgba(127,176,242,.13)">19</td><td style="background:rgba(127,176,242,.13)"></td><td style="background:rgba(127,176,242,.13)">28</td></tr>
+            <tr><td style="text-align:left;background:rgba(127,176,242,.13)">2026-12</td><td style="background:rgba(127,176,242,.13)">69</td><td style="background:rgba(127,176,242,.13)">58</td><td style="background:rgba(127,176,242,.13)">70</td><td style="background:rgba(127,176,242,.13)">44</td><td style="background:rgba(127,176,242,.13)">39</td><td style="background:rgba(127,176,242,.13);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">13</td><td style="background:rgba(127,176,242,.13)">22</td><td style="background:rgba(127,176,242,.13)">24</td><td style="background:rgba(127,176,242,.13)"></td><td style="background:rgba(127,176,242,.13)"></td><td style="background:rgba(127,176,242,.13)">28</td></tr>
+            <tr><td rowspan="3" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">27 Q1</td><td style="text-align:left;background:rgba(95,194,154,.11)">2027-01</td><td style="background:rgba(95,194,154,.11)">69</td><td style="background:rgba(95,194,154,.11)">58</td><td style="background:rgba(95,194,154,.11)">70</td><td style="background:rgba(95,194,154,.11)">44</td><td style="background:rgba(95,194,154,.11)">39</td><td style="background:rgba(95,194,154,.11);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">13</td><td style="background:rgba(95,194,154,.11)">22</td><td style="background:rgba(95,194,154,.11)"></td><td style="background:rgba(95,194,154,.11)">21</td><td style="background:rgba(95,194,154,.11)"></td><td style="background:rgba(95,194,154,.11)">30</td><td rowspan="3" style="text-align:center;font-weight:700;background:var(--surf2);border-left:1px solid var(--brd)">1089</td></tr>
+            <tr><td style="text-align:left;background:rgba(95,194,154,.11)">2027-02</td><td style="background:rgba(95,194,154,.11)">69</td><td style="background:rgba(95,194,154,.11)">58</td><td style="background:rgba(95,194,154,.11)">70</td><td style="background:rgba(95,194,154,.11)">44</td><td style="background:rgba(95,194,154,.11)">42</td><td style="background:rgba(95,194,154,.11);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">16</td><td style="background:rgba(95,194,154,.11)">25</td><td style="background:rgba(95,194,154,.11)"></td><td style="background:rgba(95,194,154,.11)"></td><td style="background:rgba(95,194,154,.11)">9</td><td style="background:rgba(95,194,154,.11)">28</td></tr>
+            <tr><td style="text-align:left;background:rgba(95,194,154,.11)">2027-03</td><td style="background:rgba(95,194,154,.11)">69</td><td style="background:rgba(95,194,154,.11)">58</td><td style="background:rgba(95,194,154,.11)">70</td><td style="background:rgba(95,194,154,.11)">44</td><td style="background:rgba(95,194,154,.11)">39</td><td style="background:rgba(95,194,154,.11);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">13</td><td style="background:rgba(95,194,154,.11)">22</td><td style="background:rgba(95,194,154,.11)"></td><td style="background:rgba(95,194,154,.11)">19</td><td style="background:rgba(95,194,154,.11)"></td><td style="background:rgba(95,194,154,.11)">28</td></tr>
+            <tr><td rowspan="1" style="text-align:center;font-weight:600;background:var(--surf2);border-right:1px solid var(--brd)">27 Q2</td><td style="text-align:left;background:rgba(154,168,189,.10)">2027-04</td><td style="background:rgba(154,168,189,.10)">69</td><td style="background:rgba(154,168,189,.10)">58</td><td style="background:rgba(154,168,189,.10)">70</td><td style="background:rgba(154,168,189,.10)">44</td><td style="background:rgba(154,168,189,.10)">39</td><td style="background:rgba(154,168,189,.10);box-shadow:inset 0 0 0 1px rgba(238,123,123,.55)">13</td><td style="background:rgba(154,168,189,.10)">22</td><td style="background:rgba(154,168,189,.10)">26</td><td style="background:rgba(154,168,189,.10)"></td><td style="background:rgba(154,168,189,.10)"></td><td style="background:rgba(154,168,189,.10)">30</td><td style="background:var(--surf2)"></td></tr>
         </tbody>
       </table></div>
-      <div style="font-size:10px;color:var(--muted);line-height:1.65;margin-top:6px">11/4 성명 기준 쿠폰 규모는 현행 유지(10억 달러 기준 3년 58·10년 42·30년 25 등 기존과 동일). 분기 합은 Notes·Bonds·TIPS·FRN 월별 합계(1088/1109/1089 검산 완료). 2027-04는 일부 월만 공개. 하드코딩이며 다음 리펀딩 때 갱신 필요.</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.65;margin-top:6px">11/4 성명 기준 쿠폰 규모는 현행 유지(10억 달러 기준 3년 58·10년 42·30년 25 등 기존과 동일). 분기 합은 Notes·Bonds·TIPS·FRN 월별 합계(1088/1109/1089 검산 완료). 2027-04는 일부 월만 공개. 하드코딩이며 다음 리펀딩 때 갱신 필요.</div>
     </div>
     <!-- 향후 90일 예정 경매 -->
     <div class="sec" style="margin-top:14px">
@@ -952,7 +1009,7 @@ tr:hover td{background:var(--surf2)}
 
   <div id="t-tic" style="display:none">
 
-  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">TIC</div><div><div class="tdesc-title">TIC — 국가별 미국채 보유</div><div class="tdesc-src">미 재무부 월간 · 약 6주 후행</div><div class="tdesc-links"><a class="tdesc-link" href="https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page" target="_blank">TIC 홈 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/news/press-releases" target="_blank">Treasury 보도 ↗</a><a class="tdesc-link" href="https://ticdata.treasury.gov/" target="_blank">TIC 데이터 ↗</a></div></div></div><div class="tdesc-body">외국 정부·기관의 미국채 보유 현황. <span id="tic-desc-now">나라별 최신 보유액은 아래 카드에 있다.</span> 보유 감소 = 달러 약세 + 미국채 금리 상승 압력. 중국 보유 감소가 전략적 매도인지 수탁국(벨기에·룩셈부르크 등) 이전인지는 이 통계로 구분되지 않아 미국채 무기화(전략적 매도) 우려가 시장 리스크로 부상.</div><div class="tdesc-tags"><span class="tdesc-tag b">일본 = 최대 보유국</span><span class="tdesc-tag r">중국 감소 추세</span><span class="tdesc-tag a">케이맨 과소집계</span><span class="tdesc-tag ">지정학 리스크</span><span class="tdesc-tag ">6주 후행 발표</span></div><div class="tdesc-rels"><span><span style="color:#f85149">→</span> 보유 감소 = 미국채 금리 상방 압력</span><span><span style="color:#58a6ff">→</span> 일본 BOJ 정책 변화와 연동</span><span><span style="color:#d29922">→</span> 중국 매도 = 달러 약세 동반</span></div></div>
+  <div class="tdesc"><div class="tdesc-hdr"><div class="tdesc-icon">TIC</div><div><div class="tdesc-title">TIC — 국가별 미국채 보유</div><div class="tdesc-src">미 재무부 월간 · 약 6주 후행</div><div class="tdesc-links"><a class="tdesc-link" href="https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page" target="_blank">TIC 홈 ↗</a><a class="tdesc-link" href="https://home.treasury.gov/news/press-releases" target="_blank">Treasury 보도 ↗</a><a class="tdesc-link" href="https://ticdata.treasury.gov/" target="_blank">TIC 데이터 ↗</a></div></div></div><div class="tdesc-body">외국 정부·기관의 미국채 보유 현황. <span id="tic-desc-now">나라별 최신 보유액은 아래 카드에 있다.</span> 보유 감소 = 달러 약세 + 미국채 금리 상승 압력. 중국 보유 감소가 전략적 매도인지 수탁국(벨기에·룩셈부르크 등) 이전인지는 이 통계로 구분되지 않아 미국채 무기화(전략적 매도) 우려가 시장 리스크로 부상.</div><div class="tdesc-tags"><span class="tdesc-tag b">일본 = 최대 보유국</span><span class="tdesc-tag r">중국 감소 추세</span><span class="tdesc-tag a">케이맨 과소집계</span><span class="tdesc-tag ">지정학 리스크</span><span class="tdesc-tag ">6주 후행 발표</span></div><div class="tdesc-rels"><span><span style="color:#ee7b7b">→</span> 보유 감소 = 미국채 금리 상방 압력</span><span><span style="color:#7fb0f2">→</span> 일본 BOJ 정책 변화와 연동</span><span><span style="color:#dcae62">→</span> 중국 매도 = 달러 약세 동반</span></div></div>
     <div class="sec">
       <div class="stitle" id="ticDateLbl">TIC — 국가별 미국채 보유</div>
       <div class="cards" id="ticCards"><div class="loading">로딩 중...</div></div>
@@ -994,13 +1051,13 @@ tr:hover td{background:var(--surf2)}
         <div class="cal-grid" id="cal-grid"></div>
       </div>
       <div class="cal-leg">
-        <div class="cl-item"><span class="cl-dot" style="background:rgba(163,113,247,0.5)"></span>FOMC</div>
-        <div class="cl-item"><span class="cl-dot" style="background:rgba(248,81,73,0.5)"></span>Tax Day</div>
-        <div class="cl-item"><span class="cl-dot" style="background:rgba(210,153,34,0.5)"></span>QRA 발표</div>
-        <div class="cl-item"><span class="cl-dot" style="background:rgba(63,185,80,0.4)"></span>국채 만기</div>
-        <div class="cl-item"><span class="cl-dot" style="background:rgba(88,166,255,0.4)"></span>H.4.1</div>
+        <div class="cl-item"><span class="cl-dot" style="background:rgba(169,150,230,0.5)"></span>FOMC</div>
+        <div class="cl-item"><span class="cl-dot" style="background:rgba(238,123,123,0.5)"></span>Tax Day</div>
+        <div class="cl-item"><span class="cl-dot" style="background:rgba(220,174,98,0.5)"></span>QRA 발표</div>
+        <div class="cl-item"><span class="cl-dot" style="background:rgba(95,194,154,0.4)"></span>국채 만기</div>
+        <div class="cl-item"><span class="cl-dot" style="background:rgba(127,176,242,0.4)"></span>H.4.1</div>
       </div>
-      <div style="font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">다가오는 이벤트</div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">다가오는 이벤트</div>
       <div class="ev-list" id="ev-list"></div>
     </div>
   </div>
@@ -1017,7 +1074,7 @@ const N=(v,d=0)=>v==null||isNaN(v)?'—':new Intl.NumberFormat('ko-KR',{maximumF
 // 0은 '값 없음'이 아니라 0이다 — RRP·할인창구는 실제로 0이 된다
 const B=v=>{if(v==null||isNaN(v))return'—';const b=v/1e9;if(v===0)return'0B$';if(b>=1000)return(b/1000).toFixed(2)+'T$';if(b>=1)return Math.round(b)+'B$';return Math.round(v/1e6)+'M$';};
 Chart.defaults.color='#c9d1d9';
-const gc='rgba(48,54,61,0.6)',tc='#8b949e';
+const gc='rgba(140,165,205,0.10)',tc='#9aa8bd';
 const sb={ticks:{maxTicksLimit:6,color:tc,font:{size:11}},grid:{color:gc}};
 
 function mk(id,type,labels,datasets,ex={}){
@@ -1025,10 +1082,10 @@ function mk(id,type,labels,datasets,ex={}){
   const ctx=document.getElementById(id);if(!ctx)return;
   C[id]=new Chart(ctx,{type,data:{labels,datasets},options:{
     responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#21262d',borderColor:'#444c56',borderWidth:1,titleColor:'#e6edf3',bodyColor:'#8b949e',padding:10,cornerRadius:8}},
+    plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#18243a',borderColor:'#34486a',borderWidth:1,titleColor:'#eaf0f8',bodyColor:'#9aa8bd',padding:10,cornerRadius:8}},
     // 라벨이 온전한 날짜면 눈금은 YYYY-MM으로 줄인다(툴팁에는 날짜 그대로)
-    scales:{x:{...sb,ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0,autoSkipPadding:12,
-      ...(/^\d{4}-\d\d-\d\d$/.test(labels[0])?{callback(v){return this.getLabelForValue(v).slice(0,7);}}:{})}},y:{...sb},
+    scales:{x:{...sb,grid:{display:false},border:{display:false},ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0,autoSkipPadding:12,
+      ...(/^\d{4}-\d\d-\d\d$/.test(labels[0])?{callback(v){return this.getLabelForValue(v).slice(0,7);}}:{})}},y:{...sb,border:{display:false}},
       ...(ex.y2?{y2:{type:'linear',position:'right',ticks:{maxTicksLimit:6,color:tc,font:{size:11}},grid:{display:false}}}:{})},
     ...ex.opts}});
 }
@@ -1217,17 +1274,17 @@ async function loadNL(){
     const wDates=w.map(x=>x.date);   // 1년이 넘는 축이라 연도가 있어야 한다 — mk가 눈금을 YYYY-MM으로 줄인다
     const toB=v=>v==null?null:+(v/1000).toFixed(1);   // 백만$ → 십억$
     mk('nlChart','line',wDates,[
-      {label:'NL',data:w.map(x=>toB(nlFromDate(x.date))),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
-      {label:'SPX',data:w.map(x=>getSpx(x.date)),borderColor:'#f85149',borderWidth:1.5,pointRadius:0,tension:0.3,yAxisID:'y2'}
+      {label:'NL',data:w.map(x=>toB(nlFromDate(x.date))),borderColor:'#7fb0f2',backgroundColor:c=>{const a=c.chart.chartArea;if(!a)return'transparent';const g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,'rgba(127,176,242,0.26)');g.addColorStop(1,'rgba(127,176,242,0)');return g},borderWidth:2.25,pointRadius:0,fill:true,tension:0.3},
+      {label:'SPX',data:w.map(x=>getSpx(x.date)),borderColor:'#c9b48a',borderWidth:1.5,pointRadius:0,tension:0.3,yAxisID:'y2'}
     ],{y2:true});
     mk('compChart','line',wDates,[
-      {label:'WALCL',data:w.map(x=>toB(x.v)),borderColor:'#58a6ff',borderWidth:1.5,pointRadius:0,tension:0.3},
-      {label:'TGA',data:w.map(x=>toB(getTga(x.date))),borderColor:'#f85149',borderWidth:1.5,pointRadius:0,tension:0.3},
-      {label:'RRP',data:w.map(x=>toB(getRrp(x.date))),borderColor:'#d29922',borderWidth:1.5,pointRadius:0,tension:0.3}
+      {label:'WALCL',data:w.map(x=>toB(x.v)),borderColor:'#7fb0f2',borderWidth:1.5,pointRadius:0,tension:0.3},
+      {label:'TGA',data:w.map(x=>toB(getTga(x.date))),borderColor:'#a08bd6',borderWidth:1.5,pointRadius:0,tension:0.3},
+      {label:'RRP',data:w.map(x=>toB(getRrp(x.date))),borderColor:'#dcae62',borderWidth:1.5,pointRadius:0,tension:0.3}
     ]);
     if(res.length)mk('resChart','line',res.map(x=>x.date),[
-      {label:'준비금 (B$)',data:res.map(x=>+(x.v/1000).toFixed(1)),borderColor:'#3fb950',backgroundColor:'rgba(63,185,80,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
-      {label:'LCLoR ~$3T (범위 2.8~3.2T)',data:res.map(()=>3000),borderColor:'#f85149',borderWidth:1,borderDash:[5,4],pointRadius:0}
+      {label:'준비금 (B$)',data:res.map(x=>+(x.v/1000).toFixed(1)),borderColor:'#5fc29a',backgroundColor:'rgba(95,194,154,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
+      {label:'LCLoR ~$3T (범위 2.8~3.2T)',data:res.map(()=>3000),borderColor:'#ee7b7b',borderWidth:1,borderDash:[5,4],pointRadius:0}
     ]);
 
     // 테이블: 일간 TGA 기준 (주말·공휴일 제외 영업일)
@@ -1246,9 +1303,9 @@ async function loadNL(){
       const n2=wv-tv-rv;
       const px=tAll[i+1], pn=px?nlFromDate(px.date):null;   // 마지막 행도 31번째 값과 비교한다
       const d2=pn==null?null:n2-pn;
-      const walclMark=wMap[x.date]?'':'<span style="font-size:9px;color:var(--muted)">*</span>';
+      const walclMark=wMap[x.date]?'':'<span style="font-size:11px;color:var(--muted)">*</span>';
       const isDailyTga=tDailyMap[x.date]!==undefined;
-      const tgaMark=isDailyTga?'':'<span style="font-size:9px;color:var(--muted)">*</span>';
+      const tgaMark=isDailyTga?'':'<span style="font-size:11px;color:var(--muted)">*</span>';
       return`<tr><td>${x.date}</td><td>${N(Math.round(wv/1000))}${walclMark}</td><td>${N(Math.round(tv/1000))}${tgaMark}</td><td>${N(Math.round(rv/1000))}</td><td><b>${N(Math.round(n2/1000))}</b></td>${d2==null?'<td>—</td>':`<td class="${d2>=0?'up':'dn'}">${d2>=0?'▲':'▼'}${N(Math.abs(Math.round(d2/1000)))}</td>`}</tr>`;
     }).join('');
   }catch(e){
@@ -1292,10 +1349,10 @@ async function loadRates(){
     if(spRow)_sigData.spread=+sp.toFixed(1);
     if(!sofr.length)dropChart('ratesChart');
     else     mk('ratesChart','line',sofr.map(x=>x.date.slice(5)),[
-      {label:'SOFR',data:sofr.map(x=>x.v),borderColor:'#58a6ff',borderWidth:1.5,pointRadius:0,tension:0.2},
-      {label:'IORB',data:sofr.map(x=>iM[x.date]||null),borderColor:'#3fb950',borderWidth:1.5,pointRadius:0,tension:0.2,borderDash:[5,4]},
-      {label:'T-Bill',data:sofr.map(x=>tM[x.date]||null),borderColor:'#d29922',borderWidth:1.5,pointRadius:0,tension:0.2},
-      {label:'EFFR',data:sofr.map(x=>eM[x.date]||null),borderColor:'#f85149',borderWidth:1.5,pointRadius:0,tension:0.2,borderDash:[2,4]}
+      {label:'SOFR',data:sofr.map(x=>x.v),borderColor:'#7fb0f2',borderWidth:1.5,pointRadius:0,tension:0.2},
+      {label:'IORB',data:sofr.map(x=>iM[x.date]||null),borderColor:'#5fc29a',borderWidth:1.5,pointRadius:0,tension:0.2,borderDash:[5,4]},
+      {label:'T-Bill',data:sofr.map(x=>tM[x.date]||null),borderColor:'#dcae62',borderWidth:1.5,pointRadius:0,tension:0.2},
+      {label:'EFFR',data:sofr.map(x=>eM[x.date]||null),borderColor:'#ee7b7b',borderWidth:1.5,pointRadius:0,tension:0.2,borderDash:[2,4]}
     ]);
     setText('yield-fail',t10y2y.length?'':'⚠ 조회 실패');
     if(!t10y2y.length)dropChart('yieldChart');
@@ -1303,12 +1360,12 @@ async function loadRates(){
       if(C['yieldChart'])C['yieldChart'].destroy();
       const yctx=document.getElementById('yieldChart');
       if(yctx){C['yieldChart']=new Chart(yctx,{type:'line',
-        data:{labels:t10y2y.map(x=>x.date.slice(5)),datasets:[{label:'10Y-2Y',data:t10y2y.map(x=>x.v),borderColor:'#58a6ff',backgroundColor:t10y2y.map(x=>x.v<0?'rgba(248,81,73,0.12)':'rgba(88,166,255,0.06)'),borderWidth:1.5,pointRadius:0,fill:true,tension:0.2}]},
+        data:{labels:t10y2y.map(x=>x.date.slice(5)),datasets:[{label:'10Y-2Y',data:t10y2y.map(x=>x.v),borderColor:'#7fb0f2',backgroundColor:t10y2y.map(x=>x.v<0?'rgba(238,123,123,0.12)':'rgba(127,176,242,0.06)'),borderWidth:1.5,pointRadius:0,fill:true,tension:0.2}]},
         options:{responsive:true,maintainAspectRatio:false,
-          plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#21262d',borderColor:'#444c56',borderWidth:1,titleColor:'#e6edf3',bodyColor:'#8b949e',padding:10}},
+          plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#18243a',borderColor:'#34486a',borderWidth:1,titleColor:'#eaf0f8',bodyColor:'#9aa8bd',padding:10}},
           scales:{
-            x:{ticks:{color:'#8b949e',font:{size:10},maxRotation:0,maxTicksLimit:8},grid:{color:'rgba(48,54,61,0.6)'}},
-            y:{ticks:{color:'#8b949e',font:{size:10},maxTicksLimit:5},grid:{color:ctx=>ctx.tick.value===0?'rgba(139,148,158,0.7)':'rgba(48,54,61,0.6)'},border:{dash:ctx=>ctx.tick.value===0?[4,3]:[]}}
+            x:{ticks:{color:'#9aa8bd',font:{size:10},maxRotation:0,maxTicksLimit:8},grid:{color:'rgba(52,72,106,0.6)'}},
+            y:{ticks:{color:'#9aa8bd',font:{size:10},maxTicksLimit:5},grid:{color:ctx=>ctx.tick.value===0?'rgba(154,168,189,0.7)':'rgba(52,72,106,0.6)'},border:{dash:ctx=>ctx.tick.value===0?[4,3]:[]}}
           }}});}
     }
   }catch(e){console.error('rates:',e);}
@@ -1385,13 +1442,13 @@ async function loadH41(){
     const mbsM={};mbs.forEach(x=>mbsM[x.date]=x.v);
     if(!ust.length)dropChart('ustChart');
     else mk('ustChart','line',ustLabels,[
-      {label:'UST',data:ust.map(x=>+(x.v/1000).toFixed(1)),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
-      {label:'MBS',data:ust.map(x=>mbsM[x.date]!=null?+(mbsM[x.date]/1000).toFixed(1):null),borderColor:'#3fb950',backgroundColor:'rgba(63,185,80,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
+      {label:'UST',data:ust.map(x=>+(x.v/1000).toFixed(1)),borderColor:'#7fb0f2',backgroundColor:'rgba(127,176,242,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3},
+      {label:'MBS',data:ust.map(x=>mbsM[x.date]!=null?+(mbsM[x.date]/1000).toFixed(1):null),borderColor:'#5fc29a',backgroundColor:'rgba(95,194,154,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
     ]);
     const dwLabels=dw.map(x=>x.date);
     if(!dw.length)dropChart('dwChart');
     else mk('dwChart','line',dwLabels,[
-      {label:'DW',data:dw.map(x=>+(x.v/1000).toFixed(2)),borderColor:'#d29922',backgroundColor:'rgba(210,153,34,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
+      {label:'DW',data:dw.map(x=>+(x.v/1000).toFixed(2)),borderColor:'#dcae62',backgroundColor:'rgba(220,174,98,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}
     ]);
   }catch(e){console.error('h41:',e);}
 }
@@ -1443,7 +1500,7 @@ async function loadSOMA(){
       const key=d2.getFullYear()+'-'+String(d2.getMonth()+1).padStart(2,'0');
       const val=Math.round(monthly[key]||0);
       moLabels.push(String(d2.getMonth()+1).padStart(2,'0')+'/'+String(d2.getFullYear()).slice(2));
-      moData.push(val);moColors.push('#58a6ff');
+      moData.push(val);moColors.push('#7fb0f2');
     }
     mk('somaMonthlyChart','bar',moLabels,[{label:'만기(B$)',data:moData,backgroundColor:moColors,borderRadius:3,borderSkipped:false}]);
     const total12=moData.reduce((s,v)=>s+v,0);
@@ -1477,11 +1534,11 @@ async function loadM2(){
     const p=m2.length>12?m2[m2.length-13]:null, yoy=p?(lm.v-p.v)/p.v*100:null;
     cardState('c-m2yoy','c-m2yoy-d',yoy!=null?yoy.toFixed(1)+'%':null,'전년 동월 대비',yoy>=0?'cv up':'cv dn');
     if(!m2.length)dropChart('m2Chart');
-    else     mk('m2Chart','line',m2.slice(-24).map(x=>x.date.slice(0,7)),[{label:'M2',data:m2.slice(-24).map(x=>x.v),borderColor:'#a371f7',backgroundColor:'rgba(163,113,247,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
+    else     mk('m2Chart','line',m2.slice(-24).map(x=>x.date.slice(0,7)),[{label:'M2',data:m2.slice(-24).map(x=>x.v),borderColor:'#a996e6',backgroundColor:'rgba(169,150,230,0.06)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
     if(m2.length<=13)dropChart('m2yoyChart');
     if(m2.length>13){
       const yd=m2.slice(12).map((x,i)=>({date:x.date.slice(0,7),v:(x.v-m2[i].v)/m2[i].v*100}));
-      mk('m2yoyChart','bar',yd.map(x=>x.date),[{label:'YoY%',data:yd.map(x=>parseFloat(x.v.toFixed(2))),backgroundColor:yd.map(x=>x.v>=0?'rgba(163,113,247,0.7)':'rgba(248,81,73,0.7)'),borderWidth:0,borderRadius:3}]);
+      mk('m2yoyChart','bar',yd.map(x=>x.date),[{label:'YoY%',data:yd.map(x=>parseFloat(x.v.toFixed(2))),backgroundColor:yd.map(x=>x.v>=0?'rgba(169,150,230,0.7)':'rgba(238,123,123,0.7)'),borderWidth:0,borderRadius:3}]);
     }
   }catch(e){console.error('m2:',e);}
 }
@@ -1507,11 +1564,11 @@ async function loadDTS(){
     ne.className='cv '+(net>=0?'up':'dn');
     const cd=dates.slice(0,30).reverse();
     mk('dtsChart','bar',cd,[
-      {label:'입금',data:cd.map(x=>Math.round((dM[x]||0)/1000)),backgroundColor:'rgba(63,185,80,0.65)',borderWidth:0,borderRadius:3},
-      {label:'출금',data:cd.map(x=>Math.round((wM[x]||0)/1000)),backgroundColor:'rgba(248,81,73,0.65)',borderWidth:0,borderRadius:3}
+      {label:'입금',data:cd.map(x=>Math.round((dM[x]||0)/1000)),backgroundColor:'rgba(95,194,154,0.65)',borderWidth:0,borderRadius:3},
+      {label:'출금',data:cd.map(x=>Math.round((wM[x]||0)/1000)),backgroundColor:'rgba(238,123,123,0.65)',borderWidth:0,borderRadius:3}
     ]);
     const nd=cd.map(x=>(dM[x]||0)-(wM[x]||0));
-    mk('dtsNetChart','bar',cd,[{label:'순수지',data:nd.map(v=>Math.round(v/1000)),backgroundColor:nd.map(v=>v>=0?'rgba(88,166,255,0.7)':'rgba(248,81,73,0.7)'),borderWidth:0,borderRadius:3}]);
+    mk('dtsNetChart','bar',cd,[{label:'순수지',data:nd.map(v=>Math.round(v/1000)),backgroundColor:nd.map(v=>v>=0?'rgba(127,176,242,0.7)':'rgba(238,123,123,0.7)'),borderWidth:0,borderRadius:3}]);
     document.getElementById('dtsTbody').innerHTML=dates.slice(0,30).map(x=>{
       const dp=dM[x]||0,wd=wM[x]||0,nt=dp-wd;
       return`<tr><td>${x}</td><td>${N(Math.round(dp))}</td><td>${N(Math.round(wd))}</td><td class="${nt>=0?'up':'dn'}">${nt>=0?'+':''}${N(Math.round(nt))}</td></tr>`;
@@ -1568,7 +1625,7 @@ const QRA_CASH={
 async function loadBuybackOps(){
   const el=document.getElementById('c-tgapath-bbops');
   if(!el)return;
-  const warn=m=>{el.innerHTML='<b style="color:#58a6ff">실시</b> <span style="color:var(--muted)">'+m+'</span>';};
+  const warn=m=>{el.innerHTML='<b style="color:#7fb0f2">실시</b> <span style="color:var(--muted)">'+m+'</span>';};
   try{
     const r=await fetch('/api/buyback');
     if(!r.ok)throw new Error('HTTP '+r.status);
@@ -1593,27 +1650,27 @@ async function loadBuybackOps(){
       : `<b style="color:var(--tx)">${md(top.date)} ${bk(top.bucket)} 상한 ${amt(top.maxB)}</b> · 낙찰 ${amt(top.acceptedB)} `
         +`<span style="color:var(--muted)">(응찰 ${amt(top.offeredB)}${top.issues?' · '+top.issues+'종목':''})</span>`;
     const cmp = mult
-      ? ` · 상향 전 ${md(prev.date)} ${amt(prev.maxB)} 대비 <b style="color:#3fb950">${mult.toFixed(1)}배</b>`
+      ? ` · 상향 전 ${md(prev.date)} ${amt(prev.maxB)} 대비 <b style="color:#5fc29a">${mult.toFixed(1)}배</b>`
       : '';
 
     const rows=ops.slice(0,6).map(x=>{
       const up=x.date>=o.from;                            // 상향 발효 이후 실시분
       return `<tr>`
-        +`<td>${x.date}${up?' <span style="color:#3fb950">▲</span>':''}</td>`
+        +`<td>${x.date}${up?' <span style="color:#5fc29a">▲</span>':''}</td>`
         +`<td style="color:var(--muted)">${bk(x.bucket)}</td>`
-        +`<td style="color:${up?'#3fb950':'var(--tx)'};font-weight:${up?600:400}">${amt(x.maxB)}</td>`
+        +`<td style="color:${up?'#5fc29a':'var(--tx)'};font-weight:${up?600:400}">${amt(x.maxB)}</td>`
         +`<td>${x.pending?'<span style="color:var(--muted)">대기</span>':amt(x.acceptedB)}</td>`
         +`<td style="color:var(--muted)">${x.pending?'—':amt(x.offeredB)}</td>`
         +`</tr>`;
     }).join('');
 
     el.innerHTML=
-      `<div style="margin-bottom:6px"><b style="color:#58a6ff">실시</b> ${head}${cmp}</div>`
+      `<div style="margin-bottom:6px"><b style="color:#7fb0f2">실시</b> ${head}${cmp}</div>`
       +`<div class="tw" style="min-width:0"><table>`
         +`<thead><tr><th>실시일</th><th>만기대</th><th>회당 상한</th><th>낙찰</th><th>응찰</th></tr></thead>`
         +`<tbody>${rows}</tbody>`
       +`</table></div>`
-      +`<div style="font-size:10px;color:var(--muted);margin-top:5px;line-height:1.6">`
+      +`<div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6">`
         +`재무부 fiscaldata 바이백 실시 이력 · 30분 캐시 · ▲ = ${o.from} 상한 상향 발효 이후 · 결과 칸은 운영 마감(14:00 ET) 뒤에 채워진다`
       +`</div>`;
   }catch(e){
@@ -1664,7 +1721,7 @@ async function loadQRA(){
     setT('c-tgapath-gap',    gap==null?'—':(gap>=0?'+':'−')+N(Math.round(Math.abs(gap)))+'B$');
     setT('c-tgapath-gap-d',  gap==null?'—':gap>=0?'준비금 흡수 예상 규모':'고점 전망 상회 — 소진 여지');
     const gapEl=document.getElementById('c-tgapath-gap');
-    if(gapEl)gapEl.style.color = gap==null?'var(--tx)':gap>100?'#f85149':gap>0?'#d29922':'#3fb950';
+    if(gapEl)gapEl.style.color = gap==null?'var(--tx)':gap>100?'#ee7b7b':gap>0?'#dcae62':'#5fc29a';
 
     // 바: 밴드 음영 → 현재 잔액 → 가정·고점 눈금
     const bL=pct(QRA_CASH.peak-QRA_CASH.peakBand), bR=pct(QRA_CASH.peak+QRA_CASH.peakBand);
@@ -1682,40 +1739,40 @@ async function loadQRA(){
     if(interp){
       if(nowB==null){
         interp.textContent='현재 TGA를 불러오지 못했다 — 성명 가이던스만 표시한다.';
-        interp.style.color='#8b949e';
+        interp.style.color='#9aa8bd';
       }else{
         const dir=gap>0?`앞으로 ${N(Math.round(gap))}B$ 더 쌓아야 한다`
                        :`이미 고점 전망을 ${N(Math.round(-gap))}B$ 넘어섰다`;
         const eff=gap>0?'TGA 재축적은 그만큼 은행 준비금을 직접 흡수 → NL 하락 압력'
                        :'TGA 소진 여지 → NL 상승 요인';
         interp.textContent=`${tga.daily?'현재':'⚠ 주간값('+tga.asOf+') 기준'} ${N(Math.round(nowB))}B$ · ${QRA_CASH.peakLabel} 고점 전망 ${N(QRA_CASH.peak)}B$(±${QRA_CASH.peakBand}) → ${dir}. ${eff}.`;
-        interp.style.color=gap>100?'#f85149':gap>0?'#d29922':'#3fb950';
+        interp.style.color=gap>100?'#ee7b7b':gap>0?'#dcae62':'#5fc29a';
       }
     }
     const noteEl=document.getElementById('c-tgapath-note');
     if(noteEl)noteEl.innerHTML=`가정·전망치는 재무부 리펀딩 성명 원문 `
-      +`<a href="${QRA_CASH.url}" target="_blank" rel="noopener" style="color:#58a6ff;text-decoration:none">${QRA_CASH.stmt} ${QRA_CASH.id} ↗</a>`
+      +`<a href="${QRA_CASH.url}" target="_blank" rel="noopener" style="color:#7fb0f2;text-decoration:none">${QRA_CASH.stmt} ${QRA_CASH.id} ↗</a>`
       +` — 어떤 API도 제공하지 않아 분기마다 수기 갱신한다. 재축적 재원: ${QRA_CASH.bills}. 다음 성명 ${QRA_CASH.next}.`;
 
     // 반대 방향(소진) 단서 — 위 '재축적 → NL 하락' 해석의 균형. 공식·보도를 라벨로 구분한다.
     const bbEl=document.getElementById('c-tgapath-buyback');
     if(bbEl){
       const o=QRA_CASH.buyback.op, t=QRA_CASH.buyback.tgaFund, rc=QRA_CASH.buyback.reaction;
-      const lnk=(u,s)=>`<a href="${u}" target="_blank" rel="noopener" style="color:#58a6ff;text-decoration:none">${s} ↗</a>`;
+      const lnk=(u,s)=>`<a href="${u}" target="_blank" rel="noopener" style="color:#7fb0f2;text-decoration:none">${s} ↗</a>`;
       bbEl.style.display='block';
       bbEl.innerHTML=
         `<div style="color:var(--tx);font-weight:600;margin-bottom:6px">반대 방향 단서 — TGA 소진(바이백)</div>`
-        +`<div style="color:#8b949e;margin-bottom:5px">`
-          +`<b style="color:#3fb950">공식</b> 다음 분기 바이백 유동성지원 최대 $${o.liqTotal}B + 현금관리(${o.cashBucket}) 최대 $${o.cashTotal}B · 장기물(${o.sectors}) 회당 상한 $${o.sizeNew}B(9/9 이전 $${o.sizeOld}B) — ${lnk(o.schedUrl,'잠정 일정표')}(변경 가능) · ${lnk(o.url,o.date+' '+o.id)}`
+        +`<div style="color:#9aa8bd;margin-bottom:5px">`
+          +`<b style="color:#5fc29a">공식</b> 다음 분기 바이백 유동성지원 최대 $${o.liqTotal}B + 현금관리(${o.cashBucket}) 최대 $${o.cashTotal}B · 장기물(${o.sectors}) 회당 상한 $${o.sizeNew}B(9/9 이전 $${o.sizeOld}B) — ${lnk(o.schedUrl,'잠정 일정표')}(변경 가능) · ${lnk(o.url,o.date+' '+o.id)}`
         +`</div>`
-        +`<div id="c-tgapath-bbops" style="color:#8b949e;margin-bottom:5px">`
-          +`<b style="color:#58a6ff">실시</b> <span style="color:var(--muted)">이력 불러오는 중…</span>`
+        +`<div id="c-tgapath-bbops" style="color:#9aa8bd;margin-bottom:5px">`
+          +`<b style="color:#7fb0f2">실시</b> <span style="color:var(--muted)">이력 불러오는 중…</span>`
         +`</div>`
-        +`<div style="color:#8b949e;margin-bottom:5px">`
-          +`<b style="color:#f85149">시장</b> 확대에도 10년물 ${rc.y10}%(+${rc.bp}bp · ${rc.high}) — ${rc.view}. 바이백 확대가 곧 장기금리 하락은 아니다 · ${lnk(rc.url,rc.src+'·'+rc.date)}`
+        +`<div style="color:#9aa8bd;margin-bottom:5px">`
+          +`<b style="color:#ee7b7b">시장</b> 확대에도 10년물 ${rc.y10}%(+${rc.bp}bp · ${rc.high}) — ${rc.view}. 바이백 확대가 곧 장기금리 하락은 아니다 · ${lnk(rc.url,rc.src+'·'+rc.date)}`
         +`</div>`
-        +`<div style="color:#8b949e">`
-          +`<b style="color:#d29922">보도·미확정</b> 재무부 관계자, 바이백 가용 현금 기준 $${t.prevLo}~${t.prevHi}B → 최대 ~$${t.avail}B 검토(금액·시점 미정) · <b style="color:#d29922">11/4 성명 본문엔 언급 없음</b> → 실현 시 재축적 대신 <b style="color:#3fb950">소진 → NL 상승 요인</b> · ${lnk(t.url,t.src+'·'+t.date)}`
+        +`<div style="color:#9aa8bd">`
+          +`<b style="color:#dcae62">보도·미확정</b> 재무부 관계자, 바이백 가용 현금 기준 $${t.prevLo}~${t.prevHi}B → 최대 ~$${t.avail}B 검토(금액·시점 미정) · <b style="color:#dcae62">11/4 성명 본문엔 언급 없음</b> → 실현 시 재축적 대신 <b style="color:#5fc29a">소진 → NL 상승 요인</b> · ${lnk(t.url,t.src+'·'+t.date)}`
         +`</div>`;
       loadBuybackOps();   // innerHTML로 c-tgapath-bbops가 생긴 뒤라야 채울 수 있다
     }
@@ -1750,14 +1807,14 @@ async function loadQRA(){
         ? `— 공고 기준 누계 · 이번 분기 미실시 공고분 ${Math.round(curAnn).toLocaleString()}B$ 포함`
         : '— 공고 기준 누계 · 공고 전 물량 미포함')+srcTxt;
       try{mk('qraQtrChart','bar',qtrs.map(q=>q.q),[
-        {label:'T-Bill', data:qtrs.map(q=>Math.round(q.bill)), backgroundColor:'rgba(88,166,255,0.75)', stack:'s'},
-        {label:'Notes',  data:qtrs.map(q=>Math.round(q.note)), backgroundColor:'rgba(63,185,80,0.75)',  stack:'s'},
-        {label:'Bonds',  data:qtrs.map(q=>Math.round(q.bond)), backgroundColor:'rgba(210,153,34,0.75)', stack:'s'},
+        {label:'T-Bill', data:qtrs.map(q=>Math.round(q.bill)), backgroundColor:'rgba(127,176,242,0.75)', stack:'s'},
+        {label:'Notes',  data:qtrs.map(q=>Math.round(q.note)), backgroundColor:'rgba(95,194,154,0.75)',  stack:'s'},
+        {label:'Bonds',  data:qtrs.map(q=>Math.round(q.bond)), backgroundColor:'rgba(220,174,98,0.75)', stack:'s'},
         {label:'TIPS/FRN',data:qtrs.map(q=>Math.round(q.tips+q.frn)),backgroundColor:'rgba(121,192,255,0.6)',stack:'s'}
       ],{opts:{scales:{x:{stacked:true,ticks:{color:tc,font:{size:11}},grid:{color:gc}},
         y:{stacked:true,ticks:{maxTicksLimit:6,color:tc,font:{size:11},callback:v=>v+'B'},grid:{color:gc}}},
         plugins:{legend:{display:true,labels:{color:'#c9d1d9',font:{size:11},boxWidth:10,padding:10}},
-          tooltip:{backgroundColor:'#21262d',titleColor:'#e6edf3',bodyColor:'#8b949e',borderColor:'#30363d',borderWidth:1,
+          tooltip:{backgroundColor:'#18243a',titleColor:'#eaf0f8',bodyColor:'#9aa8bd',borderColor:'#24344d',borderWidth:1,
             callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}B$`}}}}}
       );}catch(e){console.error('qraChart:',e);}
 
@@ -1827,7 +1884,7 @@ async function loadQRA(){
         const interp=qStale&&fr.gap?'일부 경매가 자료에서 빠져 진행도 판단 보류'
           :qStale?`경매 데이터가 ${fr.lagDays==null?'':fr.lagDays+'일 '}지연돼 진행도 판단 보류 (최신 낙찰 ${fr.lastAuction||'—'})`
           :diff>8?`발행 ${diff}%p 앞서 — 조기 발행 가속`:diff<-8?`발행 ${Math.abs(diff)}%p 뒤처짐 — 발행 지연 신호`:`정상 속도 (경과 기준 ±${Math.abs(diff)}%p)`;
-        const interpColor=qStale?'#8b949e':diff>8?'#d29922':diff<-8?'#f85149':'#3fb950';
+        const interpColor=qStale?'#9aa8bd':diff>8?'#dcae62':diff<-8?'#ee7b7b':'#5fc29a';
         const interpEl=document.getElementById('c-qra-prog-interp');
         if(interpEl){interpEl.textContent=`분기 ${qPct}% 경과 · 발행 ${iPct}% 완료 → ${interp}`;interpEl.style.color=interpColor;}
         _sigData.qra={billPct,billShare:d.billShare||null,stale:qStale,lagDays:fr?fr.lagDays:null};
@@ -1840,7 +1897,7 @@ async function loadQRA(){
       document.getElementById('qraUpcoming').innerHTML=d.upcoming.map(x=>{
         // 발행액은 통상 경매 2일 전 공고 — 그전까지는 미정으로 온다
         const amt=x.amount!=null?x.amount+'B$':'<span style="color:var(--muted)">미공고</span>';
-        const term=x.term+(x.reopening?' <span style="font-size:10px;color:var(--muted)">재발행</span>':'');
+        const term=x.term+(x.reopening?' <span style="font-size:11px;color:var(--muted)">재발행</span>':'');
         return`<tr><td>${x.date}</td><td><span class="${typeBadge(x.type)}">${x.type}</span></td><td>${term}</td><td>${amt}</td></tr>`;
       }).join('');
     } else {
@@ -1859,7 +1916,7 @@ async function loadQRA(){
       if(v==null||isNaN(v))return'—';
       if(x.yieldKind==='margin')return(v*100).toFixed(1)+'bp';
       const tag=x.yieldKind==='real'?'실질':x.yieldKind==='bey'?'BEY':'';
-      return v.toFixed(3)+'%'+(tag?' <span style="font-size:9px;color:var(--muted)">'+tag+'</span>':'');
+      return v.toFixed(3)+'%'+(tag?' <span style="font-size:11px;color:var(--muted)">'+tag+'</span>':'');
     };
     document.getElementById('qraTbody').innerHTML=recent.map(x=>{
       const btc=x.btc&&x.btc!=='null'?parseFloat(x.btc).toFixed(2):'—';
@@ -1967,18 +2024,18 @@ async function loadTIC(){
 
     // 기존 바 차트 (상위 10)
     mk('ticChart','bar',data.map(x=>x.name),[
-      {label:'보유(B$)',data:data.map(x=>x.val),backgroundColor:data.map((_,i)=>i===0?'rgba(88,166,255,0.8)':i===1?'rgba(248,81,73,0.7)':'rgba(88,166,255,0.45)'),borderWidth:0,borderRadius:4}
+      {label:'보유(B$)',data:data.map(x=>x.val),backgroundColor:data.map((_,i)=>i===0?'rgba(127,176,242,0.8)':'rgba(127,176,242,0.45)'),borderWidth:0,borderRadius:4}
     ],{opts:{indexAxis:'y',scales:{y:{ticks:{autoSkip:false,color:tc,font:{size:11}},grid:{color:gc}},x:{ticks:{maxTicksLimit:6,color:tc,font:{size:11}},grid:{color:gc}}}}});
 
 
     // ② 추이 차트 (10개국 토글)
     const TC=[
-      {key:'Japan',name:'일본',color:'#58a6ff',on:true},
-      {key:'China, Mainland',name:'중국',color:'#f85149',on:true},
-      {key:'United Kingdom',name:'영국',color:'#3fb950',on:true},
-      {key:'Cayman Islands',name:'케이맨',color:'#d29922',on:true},
-      {key:'Canada',name:'캐나다',color:'#a371f7',on:false},
-      {key:'Belgium',name:'벨기에',color:'#79c0ff',on:false},
+      {key:'Japan',name:'일본',color:'#7fb0f2',on:true},
+      {key:'China, Mainland',name:'중국',color:'#ee7b7b',on:true},
+      {key:'United Kingdom',name:'영국',color:'#5fc29a',on:true},
+      {key:'Cayman Islands',name:'케이맨',color:'#dcae62',on:true},
+      {key:'Canada',name:'캐나다',color:'#a996e6',on:false},
+      {key:'Belgium',name:'벨기에',color:'#a5caf7',on:false},
       {key:'Luxembourg',name:'룩셈부르크',color:'#56d364',on:false},
       {key:'France',name:'프랑스',color:'#ffa657',on:false},
       {key:'Ireland',name:'아일랜드',color:'#ff7b72',on:false},
@@ -2017,7 +2074,7 @@ async function loadTIC(){
         x:{ticks:{maxTicksLimit:20,color:tc,font:{size:11},callback(v){const l=this.getLabelForValue(v);return l&&l.endsWith('-01')?'20'+l.slice(0,2):null}},grid:{color:gc}},
         y:{min:0,ticks:{maxTicksLimit:7,color:tc,font:{size:11},callback:v=>v+'B'},grid:{color:gc}}
       },
-      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#21262d',titleColor:'#e6edf3',bodyColor:'#8b949e',borderColor:'#30363d',borderWidth:1,
+      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#18243a',titleColor:'#eaf0f8',bodyColor:'#9aa8bd',borderColor:'#24344d',borderWidth:1,
         filter:i=>!i.dataset.hidden,callbacks:{label:ctx=>ctx.parsed.y!=null?` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}B$`:null}}}
     }});
     const togEl=document.getElementById('ticToggles');
@@ -2027,11 +2084,11 @@ async function loadTIC(){
         const btn=document.createElement('button');
         btn.textContent=c.name;btn.className='tic-tog';
         btn.style.border=`1.5px solid ${c.color}`;
-        btn.style.color=c.on?c.color:'#8b949e';
+        btn.style.color=c.on?c.color:'#9aa8bd';
         btn.style.background=c.on?c.color+'33':'transparent';
         btn.onclick=()=>{
           c.on=!c.on;
-          btn.style.color=c.on?c.color:'#8b949e';
+          btn.style.color=c.on?c.color:'#9aa8bd';
           btn.style.background=c.on?c.color+'33':'transparent';
           if(C['ticTrendChart']){C['ticTrendChart'].data.datasets[i].hidden=!c.on;C['ticTrendChart'].update();}
         };
@@ -2053,7 +2110,7 @@ async function loadTIC(){
     const chgShow=[...top5up,...top5dn.filter(x=>!top5up.includes(x))].slice(0,10);
     mk('ticChangeChart','bar',chgShow.map(x=>x.name),[
       {label:'변화(B$)',data:chgShow.map(x=>x.diff),
-       backgroundColor:chgShow.map(x=>x.diff>=0?'rgba(63,185,80,0.7)':'rgba(248,81,73,0.7)'),
+       backgroundColor:chgShow.map(x=>x.diff>=0?'rgba(95,194,154,0.7)':'rgba(238,123,123,0.7)'),
        borderWidth:0,borderRadius:4}
     ],{opts:{indexAxis:'y',scales:{y:{ticks:{color:tc,font:{size:11}},grid:{color:gc}},x:{ticks:{maxTicksLimit:5,color:tc,font:{size:11},callback:v=>(v>0?'+':'')+v+'B'},grid:{color:gc}}}}});
 
@@ -2064,22 +2121,22 @@ async function loadTIC(){
     const shareNote=document.getElementById('ticShareNote');
     if(shareNote) shareNote.textContent='('+fmtYm(curD)+' 표 수록 '+Object.keys(latestMap).length+'개국 합계 기준)';
     const othersVal=Math.round(grandTotal-top5.reduce((s,x)=>s+x.val,0));
-    const shareColors=['#58a6ff','#f85149','#3fb950','#d29922','#a371f7','#8b949e'];
+    const shareColors=['#7fb0f2','#ee7b7b','#5fc29a','#dcae62','#a996e6','#9aa8bd'];
     const shareLabels=[...top5.map(x=>x.name),'기타'];
     const shareVals=[...top5.map(x=>x.val),othersVal];
     mk('ticShareChart','doughnut',shareLabels,[
       {data:shareVals,
        backgroundColor:shareColors.map(c=>c+'cc'),
-       borderColor:'#161b22',borderWidth:2}
+       borderColor:'#111b2d',borderWidth:2}
     ],{opts:{cutout:'62%',scales:{},plugins:{legend:{display:false},
-      tooltip:{backgroundColor:'#21262d',titleColor:'#e6edf3',bodyColor:'#8b949e',borderColor:'#30363d',borderWidth:1,
+      tooltip:{backgroundColor:'#18243a',titleColor:'#eaf0f8',bodyColor:'#9aa8bd',borderColor:'#24344d',borderWidth:1,
         callbacks:{label:ctx=>` ${ctx.label}: ${ctx.parsed.toLocaleString()}B$ (${(ctx.parsed/grandTotal*100).toFixed(1)}%)`}}}}});
     // HTML 커스텀 범례
     const legEl=document.getElementById('ticShareLegend');
     if(legEl) legEl.innerHTML=shareLabels.map((lbl,i)=>`
       <div style="display:flex;align-items:center;gap:8px;padding:4px 8px;border:1.5px solid ${shareColors[i]};border-radius:6px;background:${shareColors[i]}1a">
-        <span style="color:#e6edf3;font-weight:500">${lbl}</span>
-        <span style="color:#8b949e;margin-left:auto">${shareVals[i].toLocaleString()}B</span>
+        <span style="color:#eaf0f8;font-weight:500">${lbl}</span>
+        <span style="color:#9aa8bd;margin-left:auto">${shareVals[i].toLocaleString()}B</span>
         <span style="color:${shareColors[i]};font-weight:600">${(shareVals[i]/grandTotal*100).toFixed(1)}%</span>
       </div>`).join('');
 
@@ -2187,7 +2244,7 @@ function setSig(id,val,desc,pct,color){
 // final=false는 1단계 직후 — 이때 QRA(참고 지표)만 아직 로딩 중이다. 점수에 쓰는 셋은 이미 끝나 있어 값이 없으면 실패다.
 function updateSignalPanel(data,final){
   const scores=[];
-  const OFF='#8b949e';
+  const OFF='#9aa8bd';
   const ok=x=>!!x&&!x.error;
   const sigOff=(id,why)=>setSig(id,'—',why+' · 종합 제외',0,OFF);
   if(!ok(data.nl))sigOff('nl','유동성 데이터 조회 실패');
@@ -2200,7 +2257,7 @@ function updateSignalPanel(data,final){
     // 임계 ±50B$는 최근 5영업일 변화폭 중앙값(|Δ|≈70B$) 아래로 잡아 방향은 잡되 잡음은 거른다.
     const wow=data.nl.wow||0;
     const up=wow>50, dn=wow<-50;
-    const col=up?'#3fb950':dn?'#f85149':'#d29922';
+    const col=up?'#5fc29a':dn?'#ee7b7b':'#dcae62';
     const pct=Math.min(100,Math.max(20,50+wow/3));   // ±150B$가 게이지 양 끝
     const sign=wow>=0?'+':'';
     setSig('nl',data.nl.val,
@@ -2218,7 +2275,7 @@ function updateSignalPanel(data,final){
     // 예전엔 여기만 +0bp 초과를 곧장 빨강으로 봐서, 같은 스프레드를 두고
     // 상단 신호판은 빨강·SRF 신호등은 노랑으로 갈리는 구간(0<sp≤5)이 있었다.
     // 월말·분기말엔 +1~2bp가 흔해 그 기준으로는 경보가 상시 켜진다.
-    col=sp<=-3?'#3fb950':sp>5?'#f85149':'#d29922';
+    col=sp<=-3?'#5fc29a':sp>5?'#ee7b7b':'#dcae62';
     desc=sp<=-3?'SOFR < IORB ('+sp+'bp). 담보자금 여유 — 정상.':sp>5?'SOFR > IORB (+'+sp+'bp). 레포 경직 — 경고.':(sp>0?'SOFR > IORB (+'+sp+'bp). 담보금리 상승 — 주의.':'SOFR ≈ IORB ('+sp+'bp). 스프레드 축소 — 주시.');
     score=sp<=-3?2:sp>5?0:1;
     setSig('rates',v.toFixed(2)+'%',desc,65,col);
@@ -2229,7 +2286,7 @@ function updateSignalPanel(data,final){
     const net=data.dts.net;
     // net은 백만$다. ±50B$ = 50000. 예전의 50은 50백만$라 사실상 부호만 보고 판정했다.
     const up=net>50000, dn=net<-50000;
-    const col=up?'#f85149':dn?'#3fb950':'#d29922';
+    const col=up?'#ee7b7b':dn?'#5fc29a':'#dcae62';
     const sign=net>0?'+':'';
     setSig('dts',sign+Math.round(net/1000)+'B$',up?'순입금 50B$ 초과. TGA 증가 → NL 압박.':dn?'순출금 50B$ 초과. TGA 감소 → NL 우호.':'당일 TGA 증감 ±50B$ 이내 — 중립.',net>0?40:70,col);
     scores.push(up?0:dn?2:1);
@@ -2249,7 +2306,7 @@ function updateSignalPanel(data,final){
   const avg=enough?scores.reduce((a,b)=>a+b,0)/n:null;
   const overall=document.getElementById('sp-overall');
   if(overall){
-    const col=!enough?OFF:avg>=1.5?'#3fb950':avg>=0.8?'#d29922':'#f85149';
+    const col=!enough?OFF:avg>=1.5?'#5fc29a':avg>=0.8?'#dcae62':'#ee7b7b';
     const label=!enough?`판정 보류 — 신호 ${n}/3개만 반영 가능`
       :avg>=1.5?'우호 — 유동성 공급 환경':avg>=0.8?'중립 — 혼재 신호':'주의 — 유동성 압박';
     overall.innerHTML='<span class="sp-dot" style="background:'+col+'"></span><span style="color:'+col+'">'+label+'</span>';
@@ -2414,7 +2471,7 @@ function renderCal(){
     else if(evs.some(e=>e.type==='qra'))cls+=' qra';
     else if(evs.some(e=>e.type==='matur'))cls+=' matur';
     else if(evs.some(e=>e.type==='h41'))cls+=' h41';
-    const typeColor=t=>t==='fomc'?'#a371f7':t==='tax'?'#f85149':t==='qra'?'#d29922':t==='h41'?'#58a6ff':'#3fb950';
+    const typeColor=t=>t==='fomc'?'#a996e6':t==='tax'?'#ee7b7b':t==='qra'?'#dcae62':t==='h41'?'#7fb0f2':'#5fc29a';
     const uniqueTypes=[...new Set(evs.map(e=>e.type))].slice(0,3);
     const dot=uniqueTypes.length?'<div style="display:flex;gap:2px;justify-content:center;margin-top:2px">'+uniqueTypes.map(t=>'<div class="ev" style="background:'+typeColor(t)+'"></div>').join('')+'</div>':'';
     html+='<div class="'+cls+'">'+d+dot+'</div>';
@@ -2435,7 +2492,7 @@ function renderCal(){
     const d=new Date(e.y,e.m-1,e.d);
     const diff=Math.round((d-today2)/(86400000));
     const diffStr=diff===0?'오늘':diff===1?'내일':diff===-1?'어제':diff<0?-diff+'일 전':diff+'일 후';
-    const col=e.type==='fomc'?'#a371f7':e.type==='tax'?'#f85149':e.type==='qra'?'#d29922':e.type==='h41'?'#58a6ff':'#3fb950';
+    const col=e.type==='fomc'?'#a996e6':e.type==='tax'?'#ee7b7b':e.type==='qra'?'#dcae62':e.type==='h41'?'#7fb0f2':'#5fc29a';
     const label=e.type==='fomc'?'FOMC':e.type==='tax'?'Tax':e.type==='qra'?'QRA':e.type==='h41'?'H.4.1':'만기';
     return '<div class="ev-item"><span class="ev-date">'+e.m+'/'+e.d+'</span><span class="ev-dot2" style="background:'+col+'"></span><span class="ev-name">'+e.name+'</span><span class="ev-badge '+e.badge+'">'+label+'</span><span class="ev-days">'+diffStr+'</span></div>';
   }).join('');
@@ -2492,13 +2549,13 @@ async function loadRatesSRF(){
     if(!spread.length)dropChart('srfSpreadChart');
     else if(sctx){
       if(srfSpreadChartObj)srfSpreadChartObj.destroy();
-      srfSpreadChartObj=mk('srfSpreadChart','line',spread.map(x=>x.date.slice(5)),[{label:'SOFR-IORB',data:spread.map(x=>x.bp),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.07)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
+      srfSpreadChartObj=mk('srfSpreadChart','line',spread.map(x=>x.date.slice(5)),[{label:'SOFR-IORB',data:spread.map(x=>x.bp),borderColor:'#7fb0f2',backgroundColor:'rgba(127,176,242,0.07)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
     }
     const uctx=document.getElementById('srfUtilChart');
     if(!srf.length)dropChart('srfUtilChart');
     else if(uctx){
       if(srfUtilChartObj)srfUtilChartObj.destroy();
-      srfUtilChartObj=mk('srfUtilChart','bar',srf.map(x=>x.date.slice(5)),[{label:'SRF($B)',data:srf.map(x=>x.v),backgroundColor:srf.map(x=>x.v>10?'#f85149':x.v>=SRF_USE_B?'#d29922':'#3fb950')}]);
+      srfUtilChartObj=mk('srfUtilChart','bar',srf.map(x=>x.date.slice(5)),[{label:'SRF($B)',data:srf.map(x=>x.v),backgroundColor:srf.map(x=>x.v>10?'#ee7b7b':x.v>=SRF_USE_B?'#dcae62':'#5fc29a')}]);
     }
   }catch(e){console.error('SRF load fail:',e);}
 }
@@ -2532,13 +2589,13 @@ async function loadRatesLong(){
       const lineBase={borderWidth:1.5,pointRadius:0,tension:0,fill:false};
       C['tgcrFloorChart']&&C['tgcrFloorChart'].destroy();
       mk('tgcrFloorChart','line',lab,[
-        {label:'TGCR',data:rows.map(x=>d3(x.v,fM[x.date])),borderColor:'#00b0f0',...lineBase,borderWidth:1.8},
-        {label:'IORB',data:rows.map(x=>d3(iM[x.date],fM[x.date])),borderColor:'#f85149',...lineBase,borderDash:[2,3]},
-        {label:'EFFR',data:rows.map(x=>d3(eM[x.date],fM[x.date])),borderColor:'#f0883e',...lineBase,stepped:true},
-        {label:'RRP',data:rows.map(x=>d3(rM[x.date],fM[x.date])),borderColor:'#d070d0',...lineBase},
-        {label:'SRF 최소·FIMA 익일물',data:rows.map(()=>0.25),borderColor:'#3fb950',...lineBase,borderDash:[2,3]},
-        {label:'FIMA 7일물',data:rows.map(()=>0.40),borderColor:'#79c0ff',...lineBase,borderDash:[2,3]}
-      ],{opts:{scales:{x:{...sb,ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0}},y:{...sb,suggestedMin:0,suggestedMax:0.45}}}});
+        {label:'TGCR',data:rows.map(x=>d3(x.v,fM[x.date])),borderColor:'#6fd0e0',...lineBase,borderWidth:1.8},
+        {label:'IORB',data:rows.map(x=>d3(iM[x.date],fM[x.date])),borderColor:'#ee7b7b',...lineBase,borderDash:[2,3]},
+        {label:'EFFR',data:rows.map(x=>d3(eM[x.date],fM[x.date])),borderColor:'#e8a06a',...lineBase,stepped:true},
+        {label:'RRP',data:rows.map(x=>d3(rM[x.date],fM[x.date])),borderColor:'#cf93d6',...lineBase},
+        {label:'SRF 최소·FIMA 익일물',data:rows.map(()=>0.25),borderColor:'#5fc29a',...lineBase,borderDash:[2,3]},
+        {label:'FIMA 7일물',data:rows.map(()=>0.40),borderColor:'#a5caf7',...lineBase,borderDash:[2,3]}
+      ],{opts:{scales:{x:{...sb,grid:{display:false},border:{display:false},ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0}},y:{...sb,suggestedMin:0,suggestedMax:0.45}}}});
       const L=rows[rows.length-1];
       const el=document.getElementById('tgcr-last');
       if(el)el.textContent='최신 '+d3(L.v,fM[L.date]).toFixed(2)+' · '+L.date.slice(5)+' 기준';
@@ -2556,9 +2613,9 @@ async function loadRatesLong(){
       C['sofrVolChart']&&C['sofrVolChart'].destroy();
       mk('sofrVolChart','line',v.map(x=>x.date),[{
         label:'SOFR 거래량(조$)',data:v.map(x=>+(x.v/1000).toFixed(3)),
-        borderColor:'#4a9be0',borderWidth:1.5,tension:0,fill:false,
-        pointRadius:v.map(x=>isQE(x.date)?4:0),pointBackgroundColor:'#ffffff',pointBorderColor:'#1f6f8b',pointBorderWidth:1.5
-      }],{opts:{scales:{x:{...sb,ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0}},y:{...sb}}}});
+        borderColor:'#7fb0f2',borderWidth:1.5,tension:0,fill:false,
+        pointRadius:v.map(x=>isQE(x.date)?4:0),pointBackgroundColor:'#ffffff',pointBorderColor:'#4a7cc4',pointBorderWidth:1.5
+      }],{opts:{scales:{x:{...sb,grid:{display:false},border:{display:false},ticks:{...sb.ticks,maxTicksLimit:8,maxRotation:0}},y:{...sb}}}});
       const L=v[v.length-1];
       const el=document.getElementById('sofrvol-last');
       if(el)el.textContent='최신 '+(L.v/1000).toFixed(3)+'조$ · '+L.date.slice(5)+' 기준';
@@ -2597,7 +2654,7 @@ function lclorChartText(bank){
   const ld=(c,t)=>'<span><span class="ld" style="background:'+c+'"></span>'+t+'</span>';
   const html=bank?[
     '(준비금+역레포) / 은행 총자산 (24개월)',
-    ld('#58a6ff','비율 %')+ld('#3fb950','11% 충분')+ld('#d29922','10%')+ld('#f85149','9% 희소'),
+    ld('#7fb0f2','비율 %')+ld('#5fc29a','11% 충분')+ld('#dcae62','10%')+ld('#ee7b7b','9% 희소'),
     '수요일 지급준비금 + 국내 역레포를 상업은행 총자산(직전 공표분)으로 나눈 값. 11% 아래가 곧 부족을 뜻하지는 않는다 — 구분선은 Conks.Plumbing의 분류이며 연준 공식 기준이 아니다.'
   ]:_lclorGdpText;
   ids.forEach((e,i)=>e.innerHTML=html[i]);
@@ -2633,8 +2690,8 @@ async function loadLCLoRBank(seq){
   lclorNeedle(pos);
   const line=(label,v,color)=>({label,data:series.map(()=>v),borderColor:color,borderWidth:1,borderDash:[5,4],pointRadius:0});
   mk('lclorChart','line',series.map(x=>x.date.slice(2)),[
-    {label:'비율%',data:series.map(x=>x.pct),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.07)',borderWidth:2,pointRadius:0,tension:0.3},
-    line('11% 충분',11,'#3fb950'),line('10%',10,'#d29922'),line('9% 희소',9,'#f85149')
+    {label:'비율%',data:series.map(x=>x.pct),borderColor:'#7fb0f2',backgroundColor:'rgba(127,176,242,0.07)',borderWidth:2,pointRadius:0,tension:0.3},
+    line('11% 충분',11,'#5fc29a'),line('10%',10,'#dcae62'),line('9% 희소',9,'#ee7b7b')
   ]);
 }
 
@@ -2684,7 +2741,7 @@ async function loadLCLoR(mode){
       dropChart('lclorChart');
       const tt=document.getElementById('lclor-chart-title');
       if(tt)tt.insertAdjacentHTML('beforeend',' <span style="color:var(--amber)">⚠ GDP 조회 실패</span>');
-    }else mk('lclorChart','line',series.map(x=>x.date.slice(2,7)),[{label:'Reserves/GDP%',data:series.map(x=>x.pct),borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,0.07)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
+    }else mk('lclorChart','line',series.map(x=>x.date.slice(2,7)),[{label:'Reserves/GDP%',data:series.map(x=>x.pct),borderColor:'#7fb0f2',backgroundColor:'rgba(127,176,242,0.07)',borderWidth:2,pointRadius:0,fill:true,tension:0.3}]);
   }catch(e){
     if(seq!==_lclorSeq)return;
     console.error('LCLoR load fail:',e);
@@ -2715,6 +2772,9 @@ async function loadAll(){
   renderCal();
 }
 loadAll();
+
+// 탭 설명은 접어 두고 버튼으로 연다
+document.querySelectorAll('.tdesc').forEach(d=>{const b=document.createElement('button');b.className='tmore';b.type='button';b.textContent='설명 펼치기';b.setAttribute('aria-expanded','false');b.onclick=()=>{const o=d.classList.toggle('open');b.textContent=o?'설명 접기':'설명 펼치기';b.setAttribute('aria-expanded',o)};d.querySelector('.tdesc-hdr').append(b)});
 </script>
 </body>
 </html>
