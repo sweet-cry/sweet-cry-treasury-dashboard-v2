@@ -60,7 +60,14 @@ export default async function handler(req, res) {
   if (!/^[1-9]\d{0,3}$/.test(count) || Number(count) > MAX_COUNT) return res.status(400).json({ error: 'bad count' });
   if (!ALLOWED_FREQ.has(freq)) return res.status(400).json({ error: 'bad freq' });
 
-  const KEY = '3d022b35a44eabf7bb45dbdd9a1cfa01';
+  // 키는 코드에 두지 않는다(공개 저장소) — Vercel 프로젝트 환경변수 FRED_API_KEY.
+  // ⚠️ 머지 전에 Vercel(Production·Preview)에 등록할 것: 없으면 이 화면과 이 중계를 쓰는 stock-agent가 함께 FRED 값을 못 받는다.
+  const KEY = process.env.FRED_API_KEY;
+  if (!KEY) {
+    console.error('FRED_API_KEY not set');
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(500).json({ error: 'FRED_API_KEY not configured' });
+  }
   let fredUrl = `https://api.stlouisfed.org/fred/series/observations?series_id=${series}&api_key=${KEY}&file_type=json&sort_order=desc&limit=${count}`;
   if (freq) fredUrl += `&frequency=${freq}`;
 
