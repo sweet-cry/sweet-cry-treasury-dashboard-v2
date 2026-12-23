@@ -1,0 +1,30 @@
+name: Smoke
+
+# index.html을 띄워 모든 탭을 열고 잡히지 않은 JS 예외를 찾는다(tests/test_smoke.py).
+# 외부 API는 전부 실패시키는 조건이라 키·네트워크 없이 돈다. 화면·API 파일이 바뀔 때만 실행(약 1~2분).
+on:
+  pull_request:
+    paths: ['index.html', 'api/**', 'tests/**', '.github/workflows/smoke.yml']
+  push:
+    branches: [main]
+    paths: ['index.html', 'api/**', 'tests/**', '.github/workflows/smoke.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install Playwright
+        run: |
+          pip install pytest playwright
+          python -m playwright install --with-deps chromium
+      - name: Run smoke tests
+        run: python -m pytest tests -q
